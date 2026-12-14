@@ -18,3 +18,5 @@
 - Centralized semantic dark/light palettes, layered charcoal surfaces, peach accent, status/input/focus/media tokens across Academy and Studio; original media colours preserved.
 - Added prepaint dark fallback, independent persistent optional light preference, dark missing-page screen and themed private setup gate. Learner records, uploads, revision/QC rules and cloud boundary unchanged.
 - Passed 15 unit tests, 16 browser tests, typecheck and production build; desktop/mobile surface audits and populated editor/history/task/error checks included. Hosted verification tracked below after deployment.
+
+- Dark app commit bbd9086 deployed to production (READY); fresh external fetch verified private gate. Hosted visual/computed-style inspection remains blocked by sandbox network restrictions and is explicitly pending in PRD.

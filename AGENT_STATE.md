@@ -43,3 +43,10 @@ Flow official documentation requires age 18+. Younger learner uses original pape
 
 ## UI-DARK-01 — implementation verified locally
 Semantic dark/light tokens in src/app/theme.css; default dark server HTML and prepaint preference bootstrap. Explicit light choice uses animation-academy-theme independently of learner records; legacy implicit light defaults to dark (decision 011). No database/storage/auth changes. All major Academy/Studio surfaces audited at 1440px and 390px, populated editor/history/tasks/missing-file states tested, dark 404 added. Palette contrast tests pass in both themes; this is not a complete accessibility certification. Typecheck/build pass, 15 unit and 16 browser tests pass. Hosted verification pending deployment of this commit; preserve fail-closed gate.
+
+### Hosted dark deployment evidence — 2026-12-14
+- App source commit: `bbd908691cfca7dbbe9ef7fb78ffe6f90d1384ff`, current Arena branch. Production deployment `dpl_BzXRVSZ4n3GdSjYxpavf61qjreNV` reached READY with alias assigned: https://animation-academy-phi.vercel.app .
+- After READY, fresh external retrieval (`?verification=dark-ready-bbd9086`) returned the expected private-setup gate and no Academy/Studio content. Gate remains intact; auth/cloud work is still incomplete.
+- Actual hosted browser navigation attempted via Chromium, but network returned `net::ERR_CONNECTION_CLOSED`. External page reader supplies text, not screenshot/computed styles. Therefore **hosted visual/computed-style dark verification is NOT complete**. Do not infer it from READY or the text response. UI-DARK-01 remains in_progress solely for this acceptance check.
+- Local production visual review covered dashboard and populated prompt-editor screenshot; all 16 browser tests passed again after extending the 404 light-persistence check. Palette tests: 15/15 unit. Existing workflows preserved.
+- Next: open the production alias in a browser with Vercel network access and inspect gate at desktop/mobile sizes, confirm charcoal backgrounds/light text, no white loading frame and explicit stored light preference. Do not remove gate to test hosted learner workflows.

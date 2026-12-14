@@ -52,3 +52,10 @@ Dedicated free Supabase project created. Six foundation tables applied, RLS enab
 Corrective deployment `dpl_EUWWuCSXCfU6UVU1BNLHAMHGmGPp` reached **READY** and was promoted to the production alias. A fresh external fetch to the alias with a non-secret verification query returned “A private space for your creative journey” and the message that learner sign-in/cloud workspaces are still being configured. It did not expose the interactive Academy. Earlier repeated URL fetches were cached by the retrieval tool; the fresh request confirmed the new response.
 
 Only the **private setup gate** is verified online. The actual academy remains a local working release, not a completed authenticated production platform.
+
+### Hosted dark deployment evidence — 2026-12-14
+- App source commit: `bbd908691cfca7dbbe9ef7fb78ffe6f90d1384ff`, current Arena branch. Production deployment `dpl_BzXRVSZ4n3GdSjYxpavf61qjreNV` reached READY with alias assigned: https://animation-academy-phi.vercel.app .
+- After READY, fresh external retrieval (`?verification=dark-ready-bbd9086`) returned the expected private-setup gate and no Academy/Studio content. Gate remains intact; auth/cloud work is still incomplete.
+- Actual hosted browser navigation attempted via Chromium, but network returned `net::ERR_CONNECTION_CLOSED`. External page reader supplies text, not screenshot/computed styles. Therefore **hosted visual/computed-style dark verification is NOT complete**. Do not infer it from READY or the text response. UI-DARK-01 remains in_progress solely for this acceptance check.
+- Local production visual review covered dashboard and populated prompt-editor screenshot; all 16 browser tests passed again after extending the 404 light-persistence check. Palette tests: 15/15 unit. Existing workflows preserved.
+- Next: open the production alias in a browser with Vercel network access and inspect gate at desktop/mobile sizes, confirm charcoal backgrounds/light text, no white loading frame and explicit stored light preference. Do not remove gate to test hosted learner workflows.

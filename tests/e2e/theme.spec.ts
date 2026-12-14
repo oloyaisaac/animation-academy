@@ -392,6 +392,11 @@ test("missing-page error inherits dark defaults and explicit light preference", 
     page.getByRole("heading", { name: "We can’t find this frame." }),
   ).toBeVisible();
   await auditSurfaces(page);
+  await page.evaluate(() =>
+    localStorage.setItem("animation-academy-theme", "light"),
+  );
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("link", { name: "Back to the academy" }).click();
-  await expectDark(page);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
