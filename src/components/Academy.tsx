@@ -58,9 +58,9 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
-  stages,
-  lessons,
-  recommendedLessons,
+  stages as bundledStages,
+  lessons as bundledLessons,
+  recommendedLessons as bundledRecommendedLessons,
   schedule,
   videos,
   tools,
@@ -98,6 +98,8 @@ import {
   type PracticeEvidence,
 } from "@/lib/learning-evidence";
 
+import type { Catalog } from "@/lib/curriculum/catalog";
+import type { Lesson } from "@/lib/curriculum";
 type Progress = {
   practiceEvidence?: Record<string, PracticeEvidence>;
   completed: string[];
@@ -169,7 +171,7 @@ const studioNav = [
   "Quality control",
   "publishing",
 ];
-const workspaceModule: Module = {
+const bundledWorkspaceModule: Module = {
   id: "workspace",
   title: "My workspace",
   singular: "learning project",
@@ -180,13 +182,13 @@ const workspaceModule: Module = {
       key: "stage",
       label: "Learning stage",
       type: "select",
-      options: stages.map((s) => `${s.id}. ${s.title}`),
+      options: bundledStages.map((s) => `${s.id}. ${s.title}`),
     },
     {
       key: "lesson",
       label: "Lesson",
       type: "select",
-      options: lessons.map((l) => `Day ${l.day}: ${l.title}`),
+      options: bundledLessons.map((l) => `Day ${l.day}: ${l.title}`),
     },
     {
       key: "category",
@@ -309,18 +311,35 @@ function FilePreview({ file }: { file: StoredFile }) {
 }
 export default function Academy({
   cloud,
+  curriculum,
 }: {
+  curriculum?: Catalog;
   cloud?: {
     initialState: State;
     onChange: (state: State) => void;
     names: Record<string, string>;
   };
 } = {}) {
+  const lessons = curriculum?.lessons || bundledLessons;
+  const stages = curriculum?.stages || bundledStages;
+  const recommendedLessons = curriculum
+    ? curriculum.order.map((id) => lessons.find((l) => l.id === id)!)
+    : bundledRecommendedLessons;
+  const workspaceModule: Module = {
+    ...bundledWorkspaceModule,
+    fields: bundledWorkspaceModule.fields.map((f) =>
+      f.key === "stage"
+        ? { ...f, options: stages.map((s) => `${s.id}. ${s.title}`) }
+        : f.key === "lesson"
+          ? { ...f, options: lessons.map((l) => `Day ${l.day}: ${l.title}`) }
+          : f,
+    ),
+  };
   const [state, setState] = useState<State>(cloud?.initialState || initial);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState("Dashboard");
   const [mode, setMode] = useState<"academy" | "studio">("academy");
-  const [day, setDay] = useState(1);
+  const [day, setDay] = useState(curriculum?.lessons[0]?.day || 1);
   const [search, setSearch] = useState("");
   const [mobile, setMobile] = useState(false);
   const [modal, setModal] = useState<{
@@ -394,8 +413,8 @@ export default function Academy({
   const next =
     recommendedLessons.find((l) => !progress.completed.includes(l.id)) ||
     lessons[lessons.length - 1];
-  const lesson = lessons[day - 1];
-  const stage = stages[lesson.stage - 1];
+  const lesson = lessons.find((l) => l.day === day) || lessons[0];
+  const stage = stages.find((s) => s.id === lesson.stage)!;
   const sequenceIndex = recommendedLessons.findIndex((l) => l.id === lesson.id);
   const evidenceOptions = eligibleEvidence(
     state.records,
@@ -905,7 +924,7 @@ export default function Academy({
                       <span style={{ width: `${pct}%` }} />
                     </div>
                     <span className="current-stage-name">
-                      {stages[next.stage - 1].title}
+                      {stages.find((s) => s.id === next.stage)?.title}
                     </span>
                   </section>
                   <section className="together-card">
@@ -980,8 +999,13 @@ export default function Academy({
                 <BookOpen size={18} />
                 <span>
                   <b>
-                    {lessons.length} authored lessons are available (24
-                    introductions and 6 foundation workshops).
+                    {lessons.length}{" "}
+                    {curriculum ? "database-published" : "authored"} lessons are
+                    available
+                    {!curriculum
+                      ? " (24 introductions and 6 foundation workshops)"
+                      : ""}
+                    .
                   </b>{" "}
                   This is an initial teaching sequence, not the complete master
                   curriculum. Expanded lessons and resource research are still
@@ -1129,6 +1153,28 @@ export default function Academy({
                     <div className="prerequisite">
                       <b>Before you start</b>
                       <p>{lesson.prerequisites}</p>
+                      {curriculum && (
+                        <>
+                          <p>
+                            Published revision {curriculum.versions[lesson.id]}{" "}
+                            · Stable lesson ID: {lesson.id}
+                          </p>
+                          {curriculum.prerequisites[lesson.id]?.map((id) => (
+                            <button
+                              className="text-link"
+                              key={id}
+                              onClick={() =>
+                                openLesson(
+                                  lessons.find((l) => l.id === id)!.day,
+                                )
+                              }
+                            >
+                              Prerequisite:{" "}
+                              {lessons.find((l) => l.id === id)!.title}
+                            </button>
+                          ))}
+                        </>
+                      )}
                     </div>
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
@@ -2596,7 +2642,7 @@ export default function Academy({
                       downloadText(
                         "academy-curriculum.json",
                         JSON.stringify(
-                          { stages, lessons, videos, tools },
+                          curriculum || { stages, lessons, videos, tools },
                           null,
                           2,
                         ),
@@ -2991,7 +3037,7 @@ function LessonAssessment({
 }: {
   evidenceOptions?: RecordData[];
   savedEvidence?: PracticeEvidence;
-  lesson: (typeof lessons)[number];
+  lesson: Lesson;
   completed: boolean;
   onComplete: (a: string, r: string, evidenceId?: string) => void;
 }) {

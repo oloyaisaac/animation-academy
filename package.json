@@ -8,7 +8,9 @@
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "curriculum:export": "tsx scripts/curriculum-export.ts",
+    "curriculum:edit": "tsx scripts/curriculum-edit.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
