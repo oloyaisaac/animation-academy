@@ -41,3 +41,7 @@ RLS grants account-owned writes only, project-member reads for non-private proje
 Live SQL tests in `supabase/tests-cloud.sql` and `supabase/tests-document-guards.sql` passed with all fixtures rolled back, including denied cross-account/anonymous reads, self-role escalation, unauthorized prefix uploads, viewer writes, revoked membership, stale saves, deduplicated retries, immutable approval and QC guards. Storage tests use object metadata under real roles, NOT a completed Storage HTTP upload/playback test.
 
 This compatibility adapter is **not the fully normalized schema in the unapplied design draft**. Separate seasons, panel/scene relationship constraints, dedicated learning-domain tables, secure grading and full shared editing remain open. Do not mark those original stories completed.
+
+
+### 2026-12-14 activation follow-up
+Authenticated `/app` now runs real bounded cloud/storage readiness checks rather than a manual release flag. A tiny private diagnostic file is retained per account; learning documents are round-tripped without content changes. No curriculum/schema migration is required. See docs/TEST_REPORT.md for evidence and remaining recovery/cross-device acceptance limitations.

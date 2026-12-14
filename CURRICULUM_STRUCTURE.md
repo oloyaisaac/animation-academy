@@ -35,3 +35,7 @@ Krita, Blender and Flow official sources were retrieved. Some general reading li
 
 ## Editorial next steps
 Expand each topic into enough daily sessions for a complete beginner; cover all twelve principles explicitly, deepen style/history references, add worked image/shot examples, improve rubrics and assessments, verify lesson-specific videos for every stage, and provide larger original practice packs. Add content schema linting beyond the present structural tests and an authorized management workflow.
+
+
+### 2026-12-14 activation follow-up
+Authenticated `/app` now runs real bounded cloud/storage readiness checks rather than a manual release flag. A tiny private diagnostic file is retained per account; learning documents are round-tripped without content changes. No curriculum/schema migration is required. See docs/TEST_REPORT.md for evidence and remaining recovery/cross-device acceptance limitations.

@@ -54,3 +54,7 @@ Email blocker verified against official Supabase documentation on 2026-12-14: ht
 
 ### Secure SMTP activation step
 Open https://supabase.com/dashboard/project/wqzuukeolaayqljaskqb/auth/smtp . Configure the chosen transactional provider’s SMTP host, port, username, password and verified sender directly in the dashboard, never in chat or Git. The connected Gmail mailbox is not a reusable SMTP credential. The current Supabase connector cannot write SMTP fields. After saving, report that setup is ready so delivery and account-flow verification can proceed with the controlled recipient already approved in conversation. No confirmation bypass or gate activation is needed for this setup.
+
+
+### 2026-12-14 activation follow-up
+Authenticated `/app` now runs real bounded cloud/storage readiness checks rather than a manual release flag. A tiny private diagnostic file is retained per account; learning documents are round-tripped without content changes. No curriculum/schema migration is required. See docs/TEST_REPORT.md for evidence and remaining recovery/cross-device acceptance limitations.

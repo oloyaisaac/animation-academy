@@ -54,3 +54,7 @@ The existing Academy/Studio now uses centralized semantic tokens (`src/app/theme
 
 ## Auth/cloud implementation checkpoint
 Server-backed account routes and a gated cloud adapter now exist; see SETUP.md and DATABASE_SCHEMA.md for applied migrations, configuration, import safeguards and limits. **Not yet accepted as a live cloud release:** real email/session/cross-device/media verification is pending and the hosted privacy gate is deliberately retained. Auth form contract tests are not proof of email delivery. Local preview continues to preserve existing browser data. Do not enable `CLOUD_AUTH_VERIFIED` until the documented live checks pass.
+
+
+### 2026-12-14 activation follow-up
+Authenticated `/app` now runs real bounded cloud/storage readiness checks rather than a manual release flag. A tiny private diagnostic file is retained per account; learning documents are round-tripped without content changes. No curriculum/schema migration is required. See docs/TEST_REPORT.md for evidence and remaining recovery/cross-device acceptance limitations.

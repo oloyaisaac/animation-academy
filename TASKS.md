@@ -50,3 +50,6 @@ AUTH-01 email follow-up: custom SMTP chosen; controlled recipient approved in ch
 - [ ] Implement real per-session readiness checks, bounded failure UI and automatic entry after success
 - [ ] Re-run security/regression tests; verify known runtime defects in cloud adapter
 - [ ] Deploy exact branch revision and verify hosted anonymous boundaries; preserve truthful remaining acceptance
+
+- [x] Implement bounded account checks, session-bound receipt and failure/retry; 32 unit / 21 browser tests, typecheck/build pass.
+- [ ] Verify production deployment and actual signed-in readiness; recovery/second-device acceptance remains outstanding.
