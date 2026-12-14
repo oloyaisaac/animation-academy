@@ -56,3 +56,8 @@ AUTH-01 email follow-up: custom SMTP chosen; controlled recipient approved in ch
 
 - [x] Verify exact implementation production deployment READY/PROMOTED on canonical alias.
 - [ ] User-session readiness positive result and recovery/second-device acceptance.
+
+## Curriculum expansion — 2026-12-14
+- [x] Read actual 24 lessons, PRD, requirements, reader/resources/glossary/progress, Studio and database relationships; record four-way audit.
+- [ ] CURR-EXP-01 six substantive foundations, explicit sequence, visuals and preserved progress; tests.
+- [ ] CURR-EXP-02…15: DB curriculum/evidence; preparation; expanded core; prompt centre; environments; movement; audio/lip-sync; video; editing; manual pipeline; feature; business; glossary; full acceptance. See PRD and audit for scope.

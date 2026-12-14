@@ -466,6 +466,258 @@
       ],
       "status": "in_progress",
       "verification_notes": "Implementation deployed from bbd908691cfca7dbbe9ef7fb78ffe6f90d1384ff; Vercel dpl_BzXRVSZ4n3GdSjYxpavf61qjreNV READY. 15 unit/16 browser tests, typecheck/build pass. External fresh fetch confirms private gate. Hosted visual/computed-style verification blocked by sandbox ERR_CONNECTION_CLOSED; remains in_progress, not fully accepted."
+    },
+    {
+      "id": "CURR-EXP-01",
+      "description": "Audit actual 24 lessons and add six foundational movement workshops",
+      "priority": "P0",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Dated lesson-by-lesson audit; preserve 24 lesson IDs and all progress",
+        "Six substantive workshops with original visual studies, topic-specific assignments, rubrics, reflections and checked resources",
+        "Recommended sequence inserts workshops after bounce without changing stored IDs"
+      ],
+      "testing_requirements": [
+        "Content/sequence/preservation tests; full browser suite/build"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "CURR-EXP-02",
+      "description": "Publish versioned curriculum through existing database and track demonstrated evidence",
+      "priority": "P0",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Additive seed existing lesson/stage tables, authenticated published reader, no learner record writes",
+        "Separate self-assessed completion, competency evidence, assignment and shared milestones; no watch-to-master logic"
+      ],
+      "testing_requirements": [
+        "SQL RLS/seed rollback tests; cloud refresh/evidence/learner isolation"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-03",
+      "description": "Before-you-start and verified beginner editing tools",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-04",
+      "description": "Deepen styles, story, characters and cinematography",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-05",
+      "description": "Searchable explained prompt centre integrated with Studio Prompt Library",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-06",
+      "description": "Environment art, perspective and fictional world bible course",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-07",
+      "description": "Progressive movement, cycles, interaction and safe cartoon choreography",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-08",
+      "description": "Character acting, ethical voice, lip-sync and audio production",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-09",
+      "description": "Deliberately directed AI video sequences",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-10",
+      "description": "Substantial editing, compositing and delivery course",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-11",
+      "description": "Progressive Krita/Blender and professional pipeline",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-12",
+      "description": "Dedicated feature-film development through staged production and release",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-13",
+      "description": "Original animation brand, IP and creative business",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-14",
+      "description": "Categorized detailed glossary, saved-term review and resource research",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "CURR-EXP-15",
+      "description": "Full curriculum acceptance, regression and hosted verification",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending"
     }
   ],
   "delivery_status": "working_browser_local_release_not_complete"
