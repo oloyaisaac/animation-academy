@@ -6,3 +6,6 @@ out/
 playwright-report/
 test-results/
 *.tsbuildinfo
+
+docs/*-check.png
+AGENTS.md

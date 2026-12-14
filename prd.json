@@ -30,7 +30,7 @@
       "testing_requirements": [
         "Review source URLs and claims"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "RES-02",
@@ -45,7 +45,7 @@
       "testing_requirements": [
         "Open official sources; never infer rights"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "APP-01",
@@ -60,7 +60,8 @@
       "testing_requirements": [
         "Build, typecheck and browser navigation tests"
       ],
-      "status": "pending"
+      "status": "completed",
+      "evidence": "Production build, 7 Chromium browser tests including 390px navigation; 1440px screenshot reviewed."
     },
     {
       "id": "AUTH-01",
@@ -90,7 +91,8 @@
       "testing_requirements": [
         "Apply migrations; cross-user and storage tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Dedicated free project; six foundation tables and private bucket applied, RLS structural checks pass. Expanded schema is unapplied design; frontend adapter and cross-user tests pending."
     },
     {
       "id": "LEARN-01",
@@ -105,7 +107,8 @@
       "testing_requirements": [
         "Reader navigation and completion tests"
       ],
-      "status": "pending"
+      "status": "completed",
+      "evidence": "120-minute schedule, adult/young reader, explicit self-assessed completion and reflection gate tested locally. Cloud progress belongs to PROG-01."
     },
     {
       "id": "CUR-01",
@@ -122,7 +125,8 @@
       "testing_requirements": [
         "Content schema validation and editorial review"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "24 authored foundation lessons across 12 stages. Comprehensive teaching depth and topic expansion remain incomplete."
     },
     {
       "id": "RES-03",
@@ -137,7 +141,8 @@
       "testing_requirements": [
         "Verify links and embeds"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "1 verified AlanBeckerTutorials video, 24:03; official metadata retrieved. Other lesson-specific videos pending."
     },
     {
       "id": "PROG-01",
@@ -153,7 +158,7 @@
       "testing_requirements": [
         "Two-user persistence and grading tests"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "WORK-01",
@@ -169,7 +174,7 @@
       "testing_requirements": [
         "Upload/download/isolation tests"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "STU-01",
@@ -185,7 +190,8 @@
       "testing_requirements": [
         "Create/reload/edit project and episode"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-02",
@@ -200,7 +206,8 @@
       "testing_requirements": [
         "Version preservation, tagging and retrieval tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-03",
@@ -215,7 +222,8 @@
       "testing_requirements": [
         "Save and retrieve revisions"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-04",
@@ -230,7 +238,8 @@
       "testing_requirements": [
         "Reorder persistence and export tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-05",
@@ -245,7 +254,8 @@
       "testing_requirements": [
         "Clipboard and revision tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-06",
@@ -261,7 +271,8 @@
       "testing_requirements": [
         "Media upload/playback/version tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-07",
@@ -276,7 +287,8 @@
       "testing_requirements": [
         "Audio upload/playback/download tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-08",
@@ -292,7 +304,8 @@
       "testing_requirements": [
         "Assembly retrieval and upload tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-09",
@@ -307,7 +320,8 @@
       "testing_requirements": [
         "Create/update/reorder tasks"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-10",
@@ -322,7 +336,8 @@
       "testing_requirements": [
         "Gate unit and end-to-end tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-11",
@@ -337,7 +352,8 @@
       "testing_requirements": [
         "Validation and persistence tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "STU-12",
@@ -353,7 +369,8 @@
       "testing_requirements": [
         "Promotion provenance tests"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
     },
     {
       "id": "ADMIN-01",
@@ -368,7 +385,7 @@
       "testing_requirements": [
         "Schema tests"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "QA-01",
@@ -383,7 +400,8 @@
       "testing_requirements": [
         "Record exact commands and outcomes"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "9 unit/content and 7 browser tests passed. Authentication, cross-user security and hosted browser tests remain open."
     },
     {
       "id": "DEP-01",
@@ -399,7 +417,7 @@
       "testing_requirements": [
         "HTTP and browser production checks"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "DOC-01",
@@ -414,7 +432,8 @@
       "testing_requirements": [
         "Review documents against implementation"
       ],
-      "status": "pending"
+      "status": "completed"
     }
-  ]
+  ],
+  "delivery_status": "working_browser_local_release_not_complete"
 }

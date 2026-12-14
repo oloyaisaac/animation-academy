@@ -7,3 +7,13 @@ Academy exercises and Studio assets have distinct lifecycles. Promotion creates 
 Flow is adult-only per official documentation checked 2026-12-14. Free-tier information is dated, not guaranteed. Unverified resources are not labelled verified.
 ## 004 — Structured content
 Lessons stored outside UI components; persistent data adapter separated from UI. Browser-local preview is explicitly not authentication or cloud security.
+## 005 — Honest local-first release boundary
+Use browser-local metadata and IndexedDB for an interactive first release, explicitly labelled in UI. Do not silently send learner files to a newly provisioned service or imply profiles are authentication. Complete cloud adapter and privacy tests before live learner use.
+## 006 — Free isolated infrastructure only
+Created a dedicated Supabase free project and Vercel Hobby project. Unrelated projects unchanged. Keep Vercel authentication protection. Disable Supabase public signup until an invitation-based adult/guardian flow is implemented.
+## 007 — Incremental database delivery
+Apply only the reviewed foundation migration now. Keep the broader proposed schema under docs/design, clearly marked unapplied and non-incremental. Do not confuse a design draft with production database coverage.
+## 008 — External editing and publishing authorization
+Studio manages edit assets and export records; no professional NLE or automatic publication is claimed. An episode must pass every local quality check before approval; publishing records require an approved episode.
+## 009 — Production preview for verification
+Final local preview runs the built app on 0.0.0.0:3000. Tests use the production build, avoiding dependence on a development websocket. Local and Arena dev origins are explicitly allowed for later development.

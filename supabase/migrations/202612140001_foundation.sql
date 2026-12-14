@@ -1,0 +1,33 @@
+-- Applied foundation only. Expanded production schema is a design draft in docs/design.
+create extension if not exists pgcrypto;
+create table public.profiles (id uuid primary key references auth.users(id), display_name text not null check(length(display_name) between 1 and 100), created_at timestamptz not null default now());
+create table public.learners (id uuid primary key default gen_random_uuid(), guardian_id uuid not null references public.profiles(id), display_name text not null, track text not null check(track in ('adult','young')), created_at timestamptz not null default now(), unique(guardian_id,track));
+create table public.learning_stages (id smallint primary key check(id between 1 and 12), title text not null, position int not null unique);
+create table public.lessons (id text primary key, stage_id smallint not null references public.learning_stages(id), title text not null, position int not null unique, content jsonb not null, published boolean not null default false);
+create table public.animation_projects (id uuid primary key default gen_random_uuid(), owner_id uuid not null default auth.uid() references public.profiles(id), name text not null, description text, genre text, animation_style text, target_audience text, status text not null default 'idea', created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+create table public.project_members (project_id uuid references public.animation_projects(id), user_id uuid references public.profiles(id), role text not null check(role in ('editor','reviewer','viewer')), primary key(project_id,user_id));
+create function public.project_access(p uuid, writing boolean default false) returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from animation_projects where id=p and owner_id=auth.uid()) or exists(select 1 from project_members where project_id=p and user_id=auth.uid() and (not writing or role in ('editor','reviewer'))) $$;
+revoke all on function public.project_access(uuid,boolean) from public;
+grant execute on function public.project_access(uuid,boolean) to authenticated;
+alter table public.profiles enable row level security;
+create policy own_profile on public.profiles for all to authenticated using(id=auth.uid()) with check(id=auth.uid());
+alter table public.learners enable row level security;
+create policy own_learners on public.learners for all to authenticated using(guardian_id=auth.uid()) with check(guardian_id=auth.uid());
+alter table public.learning_stages enable row level security;
+create policy course_read on public.learning_stages for select to authenticated using(true);
+alter table public.lessons enable row level security;
+create policy course_read on public.lessons for select to authenticated using(published);
+alter table public.animation_projects enable row level security;
+create policy project_read on public.animation_projects for select to authenticated using(public.project_access(id,false));
+create policy project_create on public.animation_projects for insert to authenticated with check(owner_id=auth.uid());
+create policy project_update on public.animation_projects for update to authenticated using(owner_id=auth.uid()) with check(owner_id=auth.uid());
+alter table public.project_members enable row level security;
+create policy member_read on public.project_members for select to authenticated using(public.project_access(project_id,false));
+create policy member_manage on public.project_members for all to authenticated using(exists(select 1 from public.animation_projects where id=project_id and owner_id=auth.uid())) with check(exists(select 1 from public.animation_projects where id=project_id and owner_id=auth.uid()));
+create index learner_guardian_idx on public.learners(guardian_id);
+create index project_owner_idx on public.animation_projects(owner_id);
+create index member_user_idx on public.project_members(user_id);
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values ('academy-private','academy-private',false,41943040,array['image/png','image/jpeg','image/webp','image/gif','video/mp4','video/webm','video/quicktime','audio/mpeg','audio/wav','audio/ogg','audio/mp4','audio/webm','application/pdf','text/plain','text/vtt']);
+create policy private_asset_read on storage.objects for select to authenticated using(bucket_id='academy-private' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy private_asset_insert on storage.objects for insert to authenticated with check(bucket_id='academy-private' and (storage.foldername(name))[1]=auth.uid()::text);
+-- No anonymous reads or file overwrite/delete policy. Shared cloud file access not yet implemented.

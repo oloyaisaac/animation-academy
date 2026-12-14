@@ -1,1 +1,48 @@
-# animation-academy
+# Animation Academy — Learn. Create. Animate.
+
+A working **browser-local first release**, with separate Learning Academy and Animation Production Studio navigation. **The full master project is not complete.** See `prd.json` for remaining requirements and `AGENT_STATE.md` for the exact handoff.
+
+## Implemented and browser-tested
+- Responsive dashboard and 12-stage roadmap; 24 authored introductory lessons with 120-minute schedules.
+- Adult and younger learner explanations/assignments, shared practice, glossary, practical self-review, knowledge checks and reflections.
+- Separate local progress, explicit completion, actual session timer, metadata exports and resumable browser data.
+- Personal/shared learning projects and submissions, notes, and experimental promotion into Studio.
+- Studio project/series/character/episode/script/panel/prompt/scene/audio/assembly/task records.
+- Search and project/status filters; uploads and media previews; downloads; revision snapshots; locked approved records; new draft versions.
+- Task Kanban and deadline ordering, episode quality gate, publication records (no automatic publishing), storyboard plan export.
+- One verified educational YouTube resource, official tool sources, original worksheets and original SVG illustration.
+
+## Important limitations
+Browser profiles **are not authentication**. Data is held in localStorage and files in IndexedDB on one browser/device. Anyone with that browser can switch profiles. Do not use this preview for sensitive learner data or as the only copy of important assets. Metadata backup excludes files.
+
+Supabase has been provisioned on its free plan with **six foundation tables, RLS, private bucket and disabled public signup**. The frontend is **not connected** to it. The expanded normalized Studio schema is a **design draft, not an applied migration**. Cloud login, invitations, cross-device data, collaborator permissions, real reviewer feedback, comprehensive curriculum and additional verified resources remain pending.
+
+## Run
+```sh
+npm ci
+npm run dev
+# Or test the production build:
+npm run build
+npm run start
+```
+Open port 3000. Servers bind to `0.0.0.0` for the Arena preview. No environment variables are required for the browser-local release.
+
+## Quality checks
+```sh
+npm run typecheck
+npm test
+# With the app running on port 3000:
+npm run test:e2e
+```
+9 unit/content tests and 7 Chromium browser tests passed on 2026-12-14. Build passed. See `docs/TEST_REPORT.md` for test scope and explicit exclusions.
+
+## Layout
+- `src/components/Academy.tsx`: Academy and Studio views, editors and learner workflow.
+- `src/lib/curriculum.ts`: structured teaching material, sources and tools.
+- `src/lib/studio.ts`: module schemas, revision rules and quality gate.
+- `src/lib/storage.ts`: browser-local media adapter.
+- `supabase/migrations/`: applied, tracked foundation SQL.
+- `docs/design/`: unapplied expanded schema design.
+- `tests/`: unit/content and browser tests.
+
+See `SETUP.md`, `DATABASE_SCHEMA.md`, `CURRICULUM_STRUCTURE.md` and `docs/RESEARCH.md`.
