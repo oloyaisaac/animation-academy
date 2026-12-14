@@ -1,3 +1,7 @@
+## Final schedule consistency check — 2026-12-14
+
+A final content review caught a preparation copy error: the listed study blocks added to110 while labelled120 minutes. Corrected Learn to25 minutes to match the unchanged existing schedule. Added an explicit equality/sum test. Latest57 unit/integration PASS, typecheck/build PASS; last full30 browser PASS before this text-only correction. Production dependency audit0 vulnerabilities. Latest application source now contains all108 glossary explanations/examples; final deployment confirmation recorded separately. No claim that01–04 hosted acceptance or05–30 deliverables are complete.
+
 ## 2026-12-14 — Complete current glossary coverage and deterministic exact search
 
 Authored term-specific explanations and original examples for all108 current entries; retain contextual fallback only for future unenriched published vocabulary. Keep both meanings of homonyms with their original lesson references. Prefer exact normalized-name search to incidental textual mentions; otherwise search the complete educational text. Related terms can share category or a lesson, never point to missing entries.

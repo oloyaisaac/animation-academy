@@ -1,3 +1,7 @@
+## Final schedule consistency check — 2026-12-14
+
+A final content review caught a preparation copy error: the listed study blocks added to110 while labelled120 minutes. Corrected Learn to25 minutes to match the unchanged existing schedule. Added an explicit equality/sum test. Latest57 unit/integration PASS, typecheck/build PASS; last full30 browser PASS before this text-only correction. Production dependency audit0 vulnerabilities. Latest application source now contains all108 glossary explanations/examples; final deployment confirmation recorded separately. No claim that01–04 hosted acceptance or05–30 deliverables are complete.
+
 ## Complete current glossary editorial pass — 2026-12-14 (latest)
 
 Completed the90 remaining legacy term explanations/examples: all108 current glossary entries now have original term-specific detail and practical examples across18 configured categories, while retaining every original definition/sense and lesson association. Exact-name searches prefer that entry, avoiding incidental matches inside other explanations; nonexact searches still include details/examples. Every current term has at least one valid related term. Newly published unknown vocabulary remains explicitly contextual until reviewed. No lesson ID or learner completion changes.

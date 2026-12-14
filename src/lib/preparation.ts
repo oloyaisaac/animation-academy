@@ -156,7 +156,7 @@ export const preparationLessons = [
     teaching:
       "Two hours is a study budget, not a guarantee of professional mastery or feature-film readiness. Keep making, reviewing and revising visible. An interrupted session can continue another day. Save decisions as well as exports so you can explain how the work changed. Academy is for learning evidence; Studio is a connected production system, and an Experimental copy is not an approved production asset.",
     steps: [
-      "Plan 10 minutes review, 15 learn, 20 observe, 15 study examples, 35 make, 10 reflect and 5 save: 120 minutes total. Take appropriate short breaks and reduce the plan when needed.",
+      "Plan 10 minutes review, 25 learn, 20 observe, 15 study examples, 35 make, 10 reflect and 5 save: 120 minutes total. Take appropriate short breaks and reduce the plan when needed.",
       "Run a miniature session: make an eight-frame paper motion test, ask for one specific observation, revise one spacing choice, and retain both attempts.",
       "Save your preparation evidence in My workspace. Describe a remaining risk and the next lesson; do not mark animation competency from this checklist.",
     ],

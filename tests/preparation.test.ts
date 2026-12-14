@@ -72,3 +72,19 @@ test("cloud import preserves preparation as real learner work without completing
   );
   assert.deepEqual(adult.completed, []);
 });
+
+test("preparation session matches the established120-minute study schedule", async () => {
+  const { schedule } = await import("../src/lib/curriculum");
+  const routine = preparationLessons.find((l) => l.id === "routine")!;
+  const minutes = (routine.steps[0].split(":")[0].match(/\d+/g) ?? []).map(
+    Number,
+  );
+  assert.deepEqual(
+    minutes,
+    schedule.map((s) => s.minutes),
+  );
+  assert.equal(
+    minutes.reduce((a, b) => a + b, 0),
+    120,
+  );
+});

@@ -24,3 +24,5 @@ These are retrieved official source checks, not installations or downloads on th
 53 unit/integration tests, typecheck, production build and full29 browser tests passed. New tests cover substantive teaching fields, validation, optional old-state compatibility, import conflict preservation, mobile readiness persistence, separate younger state, Draft evidence versions and no automatic completion. Full dark-surface audit now includes the preparation centre at desktop/mobile widths.
 
 Real signed-in hosted browser use is still unverified; intercepted cloud tests and SQL role tests do not substitute for it. Actual setup/recovery on the learner's hardware remains a learner exercise, not something the website can certify.
+
+Final content check: preparation routine now matches all seven established schedule blocks exactly (10/25/20/15/35/10/5=120); regression added. Latest57 unit/integration tests passed.
