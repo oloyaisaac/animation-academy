@@ -757,7 +757,32 @@
       "reconciles": [
         "CURR-EXP-02"
       ],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "evidence": [
+        "Real migration005+seed -> authenticated embedded PostgreSQL RPC -> production delivery response parity/security test;59 unit/integration and7 targeted browser PASS"
+      ],
+      "implementation_steps": [
+        {
+          "id": "01A",
+          "description": "Validated lossless catalog/seed with stable identities",
+          "status": "complete"
+        },
+        {
+          "id": "01B",
+          "description": "Immutable draft/publication/editorial CAS workflow",
+          "status": "complete"
+        },
+        {
+          "id": "01C",
+          "description": "Actual authenticated database reader and safe delivery states",
+          "status": "complete"
+        },
+        {
+          "id": "01D",
+          "description": "Live SQL parity/security verified previously; embedded migration/RPC/delivery integration verified; hosted signed-in acceptance unavailable",
+          "status": "in_progress"
+        }
+      ]
     },
     {
       "id": "PLAN30-02",

@@ -36,3 +36,7 @@ Stages can be added/edited by reviewed SQL against `learning_stages`, with match
 
 ## Evidence and limitations
 Unit tests check lossless parity of every current lesson/stage, invalid content rejection, ordering/graph validation and non-destructive draft/add/publish SQL generation. Browser fixtures mount the real CloudAcademy/PublishedCurriculum/Academy components with intercepted HTTP responses; they prove database-catalog use, state/error/retry behaviour and progress preservation, **not live user sign-in**. Anonymous HTTP auth tests remain real server requests. Live SQL role tests and checksum-verified parity passed on the authorized database with draft/publication fixtures rolled back. Task 30's wider real recovery, second-device, media HTTP and hosted signed-in acceptance remain separate, unfinished checks.
+
+## Repeatable PostgreSQL-to-delivery regression
+
+`tests/curriculum-postgres.test.ts` now runs the real publication migration and exact SQL seed on an embedded PostgreSQL foundation fixture, changes authenticated/anonymous roles and passes the actual RPC output through the production response builder. It compares all full lesson documents by ID and explicit study order separately, tests draft/history/CAS/grants and proves existing learner/Studio fixtures unchanged. This does not claim full Supabase Auth/Storage or hosted signed-in browser acceptance.

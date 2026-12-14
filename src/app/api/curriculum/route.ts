@@ -1,22 +1,12 @@
 import { authenticated, failure } from "@/lib/cloud/server";
-import { decodePublishedSnapshot } from "@/lib/curriculum/catalog";
+import { publishedCurriculumResponse } from "@/lib/curriculum/delivery";
 export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     const { db } = await authenticated();
-    const { data, error } = await db.rpc("read_published_curriculum");
-    if (error)
-      return Response.json(
-        {
-          error:
-            "Published lessons could not be retrieved. Retry the curriculum load; your work is unchanged.",
-        },
-        { status: 503, headers: { "Cache-Control": "private, no-store" } },
-      );
-    const catalog = decodePublishedSnapshot(data);
-    return Response.json(catalog, {
-      headers: { "Cache-Control": "private, no-store" },
-    });
+    return publishedCurriculumResponse(async () =>
+      db.rpc("read_published_curriculum"),
+    );
   } catch (e) {
     if (e instanceof Error && e.message === "UNAUTHENTICATED")
       return failure(e);
