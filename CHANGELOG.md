@@ -28,3 +28,5 @@
 - Configured public project connection and confirmation-required signup/production callbacks. Privacy gate remains; live auth/email/cross-device/Storage verification not complete.
 - Passed 23 unit tests, 20 browser tests (auth forms mocked; denial paths real), typecheck/build, live rolled-back SQL role matrix and document guards. Documented remaining 4MB cloud upload limit, non-durable offline edits, normalized domain/shared-editing gaps.
 - Hardened local import detection for notes/reflections-only learner work and verified duplicate detection ignores added cloud-location metadata while upload retries still check original bytes. Unit suite now 23/23.
+
+- Recorded user choice of custom SMTP and approved test recipient without publishing the address. Inspected connector capabilities; secure SMTP dashboard configuration remains an external prerequisite. No credentials requested or test emails sent in this follow-up.

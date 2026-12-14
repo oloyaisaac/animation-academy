@@ -42,3 +42,5 @@ Master status: `prd.json`. Full requested scope is not complete.
 - [ ] Deploy and verify before replacing hosted privacy gate
 
 AUTH-01 checkpoint: server session/auth pages, gated cloud adapter, guardian nickname controls, private media proxy, additive import and safe retry engine implemented. 23 unit / 20 browser tests pass; live SQL matrix and document guard tests pass. Browser auth form tests are mocked contracts, not live signup/session acceptance. Real registration/email recovery, authenticated cloud media/import and cross-device browser tests remain open. No activation flag was set.
+
+AUTH-01 email follow-up: custom SMTP chosen; controlled recipient approved in chat (not published here). Pending external step: configure SMTP credentials securely in the existing project dashboard. Current connectors cannot provision/write SMTP settings. Then verify real confirmation/recovery delivery before completing remaining hosted acceptance.

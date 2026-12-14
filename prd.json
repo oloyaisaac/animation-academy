@@ -84,7 +84,8 @@
       ],
       "status": "in_progress",
       "evidence": "Gated implementation: server-validated HttpOnly cookie sessions/auth endpoints and dark account forms, protected /app and /account, guardian nickname management. Additive Supabase adapter and live rolled-back RLS/Storage-metadata/retry/revision tests pass. 23 unit / 20 browser tests pass; form contracts are mocked, not proof of real registration/email/session/cross-device acceptance. SMTP/test-recipient/live hosted browser checks pending. CLOUD_AUTH_VERIFIED remains unset and hosted privacy gate retained.",
-      "deployment_evidence": "Gated source 87b70509c79c4efd90254722cfb2b582ab5158a6 deployed to production dpl_8r4vcmUkR6H1Enm5XAYj4QksHbSU READY. Fresh external /login renders login, unauthenticated /app redirects to /login, / retains private gate. Hosted API reader could not retrieve /api/cloud (no HTTP status evidence); local API denial tests pass. Real authenticated hosted/browser/email/cross-device acceptance remains blocked, not completed."
+      "deployment_evidence": "Gated source 87b70509c79c4efd90254722cfb2b582ab5158a6 deployed to production dpl_8r4vcmUkR6H1Enm5XAYj4QksHbSU READY. Fresh external /login renders login, unauthenticated /app redirects to /login, / retains private gate. Hosted API reader could not retrieve /api/cloud (no HTTP status evidence); local API denial tests pass. Real authenticated hosted/browser/email/cross-device acceptance remains blocked, not completed.",
+      "email_setup_status": "User chose the recommended custom-SMTP path and supplied an approved controlled recipient in chat. Do not publish the address in this public repository. Connected Gmail tools cannot provision SMTP credentials; connected Supabase auth-update tool does not expose SMTP settings. Secure dashboard SMTP configuration is required before real email verification can proceed. Confirmation and privacy gate remain enabled."
     },
     {
       "id": "DB-01",
