@@ -30,3 +30,9 @@
 - Hardened local import detection for notes/reflections-only learner work and verified duplicate detection ignores added cloud-location metadata while upload retries still check original bytes. Unit suite now 23/23.
 
 - Recorded user choice of custom SMTP and approved test recipient without publishing the address. Inspected connector capabilities; secure SMTP dashboard configuration remains an external prerequisite. No credentials requested or test emails sent in this follow-up.
+
+
+## 2026-12-14 — Account activation lock follow-up
+Replaced the static `CLOUD_AUTH_VERIFIED` lock at `/app` with bounded, authenticated server-side connection checks. Checks validate identity, bootstrap guardian profiles, CAS-save the unchanged server snapshot and independently read it back, verify a tiny private diagnostic file, and require anonymous database/file and public-file reads to be denied. Successful checks issue a 30-minute HttpOnly account/session-bound receipt; each API still validates authentication and RLS independently. Failures show the failing check and a retry action; no browser work is imported or deleted. Sign-out clears the receipt; refreshed sessions recheck as needed.
+
+Fresh verification: 32/32 unit/protocol tests, TypeScript, production build, and 21/21 browser regressions passed. Protocol positives are mocked HTTP fixtures, not a claim of positive hosted account verification. Live metadata inspection found one confirmed account, no initialized learner records, private bucket and RLS enabled; no credentials or learner contents queried. User already demonstrated authenticated registration. Actual signed-in production checks run in the user's session after deployment; recovery and second-device acceptance remain incomplete. PR #2 is merged; follow-up remains on the mandated session branch.

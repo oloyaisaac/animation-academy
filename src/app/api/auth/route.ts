@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { READINESS_COOKIE } from "@/lib/cloud/readiness-receipt";
 import {
   assertWrite,
   authenticated,
@@ -55,6 +57,7 @@ export async function POST(request: Request) {
         "If an account exists, check its email for a password reset link.";
     } else if (action === "logout") {
       ({ error } = await db.auth.signOut());
+      (await cookies()).delete(READINESS_COOKIE);
       message = "Signed out.";
     } else if (action === "reset") {
       await authenticated();

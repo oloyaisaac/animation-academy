@@ -108,3 +108,12 @@ test("password reset page validates new password and renders server failure (UI 
   );
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
+
+test('readiness endpoint requires same-origin authenticated session',async({request})=>{
+ const foreign=await request.post('/api/readiness',{headers:{Origin:'https://untrusted.invalid'},data:{}});
+ expect(foreign.status()).toBe(400);
+ const anonymous=await request.post('/api/readiness',{headers:{Origin:'http://127.0.0.1:3000'},data:{}});
+ expect(anonymous.status()).toBe(401);
+ expect(await anonymous.json()).toMatchObject({error:'UNAUTHENTICATED'});
+ expect(anonymous.headers()['set-cookie']||'').not.toContain('academy-cloud-ready');
+});
