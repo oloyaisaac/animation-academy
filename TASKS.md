@@ -64,3 +64,9 @@ AUTH-01 email follow-up: custom SMTP chosen; controlled recipient approved in ch
 
 - [x] CURR-EXP-01: six full workshops integrated, explicit recommended sequence, original visuals, searchable added terms and versioned submitted-evidence linkage. 36 unit / 24 browser, typecheck/build pass; exact implementation deployed READY/PROMOTED.
 - [ ] Next CURR-EXP-02: database-published content reader plus full competency/assignment/shared milestone evidence (self-assessed links are not mastery). Remaining scope stays pending; see coverage ledger.
+
+## Ordered 30-task continuation
+- [x] Inspect current repo/PRD and live existing curriculum tables; confirmed no stage/lesson rows.
+- [x] Add exactly PLAN30-01…30 without replacing historical stories; docs/PLAN30.md is reporting ledger.
+- [ ] Task 01A–D: validated catalog, lossless database seed, drafts/revisions/trusted editorial workflow, published reader and live RLS/integration regressions.
+- [ ] Tasks 02–30 remain pending, not merely UI headings; execute priority order from PRD.
