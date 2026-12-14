@@ -790,18 +790,20 @@
         {
           "id": "02B",
           "description": "Evidence-based review transitions and demonstrated-skill rubric, persistent project milestones and history with server guards",
-          "status": "in_progress"
+          "status": "complete"
         },
         {
           "id": "02C",
           "description": "Cloud/role/refresh/shared isolation and full regression acceptance for complete major task",
-          "status": "pending"
+          "status": "in_progress"
         }
       ],
       "evidence": [
         "Versioned household rubric reviews, feedback and project checkpoint histories in Assessments/Progress",
         "49 unit tests,28 browser tests,typecheck,production build PASS",
-        "No independent reviewer authority; direct-RPC hardening, hosted signed-in acceptance and richer stage rubrics pending"
+        "No independent reviewer authority; direct-RPC hardening, hosted signed-in acceptance and richer stage rubrics pending",
+        "Live migration20261214172436 enforces review history and evidence/rubric checks for direct DB writes; rollback suite passed",
+        "50 unit/integration tests passed including embedded Postgres trigger checks; stage checkpoint uses actual stage brief"
       ]
     },
     {

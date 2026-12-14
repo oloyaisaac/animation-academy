@@ -10,12 +10,14 @@ import {
 } from "@/lib/learning-review";
 export default function EvidenceReviews({
   lessons,
+  stages,
   records,
   learner,
   reviews,
   onSave,
 }: {
   lessons: Lesson[];
+  stages: { id: number; project: string }[];
   records: RecordData[];
   learner: string;
   reviews: EvidenceReview[];
@@ -39,7 +41,7 @@ export default function EvidenceReviews({
       id: `stage:${stage}`,
       title: `Stage ${stage} project checkpoint`,
       criteria: [
-        "The project demonstrates the techniques in this stage with original practical work.",
+        `The project delivers the stage brief: ${stages.find((s) => s.id === stage)?.project ?? "original practical stage work"}.`,
         "The evidence includes an initial attempt, a revised attempt and an explanation of what changed.",
         "The final work meets its stated purpose; remaining limitations and the next practice goal are documented.",
       ],

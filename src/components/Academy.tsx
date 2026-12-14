@@ -1763,6 +1763,7 @@ export default function Academy({
               </section>
               <EvidenceReviews
                 lessons={lessons}
+                stages={stages}
                 records={state.records}
                 learner={learner}
                 reviews={progress.evidenceReviews ?? []}

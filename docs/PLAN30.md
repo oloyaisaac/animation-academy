@@ -5,7 +5,7 @@ Exactly 30 major tasks were added to the existing PRD, not substituted for histo
 | Task | Deliverable | Status / evidence |
 |---|---|---|
 | 01 | Database-driven curriculum delivery | In progress — 12 stages/30 full lessons live; immutable publication, SQL security/parity and fixture browser tests passed; commit 4e018e2 deployed READY/PROMOTED. Signed-in hosted acceptance unverified. |
-| 02 | Complete learner competency and milestone tracking | In progress — 02A evidence dashboard + 02B versioned household rubric reviews and checkpoint histories implemented. 49 unit/28 browser tests passed. Hosted acceptance, direct-RPC/reviewer hardening and stage-specific milestone rubrics pending. |
+| 02 | Complete learner competency and milestone tracking | In progress — 02A evidence dashboard + 02B versioned household rubric reviews and checkpoint histories implemented. 50 unit/integration tests passed; last full browser suite28 passed. Live direct-write guards applied/tested; stage briefs integrated. Hosted signed-in acceptance pending; household reviewer is not an independent authority. |
 | 03 | Before-you-start preparation centre | Pending — no completion claim. |
 | 04 | Expand the animation glossary | Pending — no completion claim. |
 | 05 | Animation research and educational resource library | Pending — no completion claim. |
