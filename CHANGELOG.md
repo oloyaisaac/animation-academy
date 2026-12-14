@@ -1,3 +1,11 @@
+## Glossary checkpoint — 2026-12-14 (latest)
+
+Task04 started:108 additive glossary entries from actual supplied lessons plus18 term-specific authored explanations/examples across18 topic categories; original definitions and all lesson associations preserved. The Resolution homonym now retains both story and pixel senses. Search/category filter, per-learner saved terms, related-term buttons and real lesson navigation are wired into the existing Glossary. Saved terms never award completion. Remaining90 entries have original definitions plus labelled lesson context/practice, not bespoke detail; Task04 stays in_progress. See docs/GLOSSARY_EXPANSION.md for taxonomy and exact remaining acceptance.
+
+Latest56 unit/integration PASS, typecheck/build PASS, full30 browser PASS. Initial glossary preservation test discovered the homonym; initial browser test caught a changed search accessible name. Both fixed before full passing rerun. No new standalone curriculum lesson IDs or progress resets. Preview process animation-academy-e6ef9c14,port3000.
+
+Task03 production deployment dpl_4mPzDNwY7XpFA7XEhKQx66FFxskG READY/PROMOTED, exact2874087f94c6db2b9ce5d2e8c71235c14578184e. Glossary awaiting separate deployment. Real signed-in hosted acceptance remains unverified for01–04, not equated with intercepted fixtures or SQL role checks. Exactly30 major tasks preserved:01–04 in_progress,05–30 pending. Continue Task04 editorial enrichment in order, without waiting on the external hosted test session.
+
 ## Preparation centre checkpoint — 2026-12-14 (latest)
 
 Task03 implementation added: eight substantive preparation units in live Academy navigation; adult/younger/shared practice, retained evidence and readiness check for each. Covers folders/native-vs-export, browser/download safety, hardware/workload, supervised installation, separate backup/restore, optional AI and age eligibility, original rights/privacy, realistic routine. Per-learner preparation persists; actual workspace Draft evidence is versioned. No original lesson ID/progress reset or AI account/purchase requirement. Official Krita/Blender hardware/licence sources checked 2026-12-14; uncertainty/version inconsistencies/regional unknowns recorded in `docs/PREPARATION_CENTRE.md` and UI.

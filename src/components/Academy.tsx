@@ -86,6 +86,7 @@ import {
 } from "@/lib/storage";
 import World from "./World";
 import LearningStatus from "./LearningStatus";
+import Glossary from "./Glossary";
 import PreparationCentre from "./PreparationCentre";
 import type { PreparationState } from "@/lib/preparation";
 import EvidenceReviews from "./EvidenceReviews";
@@ -106,6 +107,7 @@ import {
 import type { Catalog } from "@/lib/curriculum/catalog";
 import type { Lesson } from "@/lib/curriculum";
 type Progress = {
+  glossaryBookmarks?: string[];
   preparation?: PreparationState;
   evidenceReviews?: EvidenceReview[];
   practiceEvidence?: Record<string, PracticeEvidence>;
@@ -1672,37 +1674,16 @@ export default function Academy({
             </>
           )}
           {view === "Glossary" && (
-            <>
-              <PageHeading
-                eyebrow="THE LANGUAGE OF ANIMATION"
-                title="Big ideas, simply explained."
-                description="A growing glossary drawn from your daily lessons."
-              />
-              <SearchBox
-                value={search}
-                onChange={setSearch}
-                placeholder="Search a term…"
-              />
-              <div className="glossary-grid">
-                {Array.from(
-                  new Map(
-                    lessons.flatMap((l) => l.terms).map((t) => [t.term, t]),
-                  ).values(),
-                )
-                  .filter((t) =>
-                    (t.term + t.definition)
-                      .toLowerCase()
-                      .includes(search.toLowerCase()),
-                  )
-                  .sort((a, b) => a.term.localeCompare(b.term))
-                  .map((t) => (
-                    <div className="glossary-item" key={t.term}>
-                      <h3>{t.term}</h3>
-                      <p>{t.definition}</p>
-                    </div>
-                  ))}
-              </div>
-            </>
+            <Glossary
+              lessons={lessons}
+              search={search}
+              onSearch={setSearch}
+              bookmarks={progress.glossaryBookmarks ?? []}
+              onBookmarks={(glossaryBookmarks) =>
+                updateProgress((p) => ({ ...p, glossaryBookmarks }))
+              }
+              onOpen={openLesson}
+            />
           )}
           {view === "Research & tools" && (
             <>

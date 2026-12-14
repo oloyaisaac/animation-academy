@@ -1,3 +1,7 @@
+## 2026-12-14 — Preserve glossary meanings and distinguish contextual from authored detail
+
+Build vocabulary from supplied published lessons, with stable normalized term IDs, all original senses and explicit related lesson IDs. Homonyms must not overwrite each other. Add original detailed educational entries without replacing adequate definitions. Label remaining legacy entries as lesson context, not complete bespoke editorial work. Saved terms are per-learner study reminders and never count as demonstrated skills. No invented future lesson links. See docs/GLOSSARY_EXPANSION.md.
+
 ## 2026-12-14 — Offline-first preparation is not skill completion
 
 Teach actual setup/reopen/restore tasks before optional software or AI accounts. Keep readiness per learner, with versioned workspace evidence drafts and no automated lesson/competency credit. Do not auto-detect or upload device identity. Dated official source checks are not local compatibility, regional download or vendor account clearance; unknowns stay explicit. No required spending or age-ineligible accounts. See docs/PREPARATION_CENTRE.md.

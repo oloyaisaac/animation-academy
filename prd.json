@@ -870,9 +870,31 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_steps": [
+        {
+          "id": "04A",
+          "description": "Audit/preserve existing glossary senses and add real filters, saved terms, related terms and lesson navigation",
+          "status": "complete"
+        },
+        {
+          "id": "04B",
+          "description": "Term-specific editorial explanations/examples across18 categories;18 entries implemented,90 remain contextual",
+          "status": "in_progress"
+        },
+        {
+          "id": "04C",
+          "description": "Reconcile exact category taxonomy, complete editorial coverage and verify hosted signed-in bookmarks",
+          "status": "pending"
+        }
+      ],
+      "evidence": [
+        "docs/GLOSSARY_EXPANSION.md",
+        "108 glossary entries;18 term-specific detailed entries;Resolution senses preserved",
+        "56 unit/integration,30 browser,typecheck,build PASS"
+      ]
     },
     {
       "id": "PLAN30-05",
