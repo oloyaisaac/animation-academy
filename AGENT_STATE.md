@@ -13,8 +13,8 @@ Next.js/React/TypeScript/Tailwind. Browser-local Academy and separate Production
 Final Arena preview: production server on `0.0.0.0:3000`, launched with `npm run start`. Keep it running. `npm run build` rebuilds local output; restart the server if testing a newer runtime build. Browser metadata in localStorage; binary media in IndexedDB. These are not private multi-user accounts or cloud persistence.
 
 ## Tests
-Latest unit run: 15/15 passed (including hosted fail-closed gate).
-Latest full browser run: 16/16 passed against the production build, including all 8 original workflows and 8 theme/surface/error tests. Includes actual original WAV/WebM upload/playback and video download.
+Latest unit run: 21/21 passed (including hosted fail-closed gate).
+Latest full browser run: 20/20 passed against the production build, including all 8 original workflows and 8 theme/surface/error tests. Includes actual original WAV/WebM upload/playback and video download.
 TypeScript and production builds passed. npm production audit: 0 vulnerabilities reported.
 Run browser tests against the production server, `npm run test:e2e`. Browser runtime libraries are automatically extracted from npm-bundled Chromium. No secrets required. Full security/auth/live collaboration tests remain pending.
 
@@ -50,3 +50,13 @@ Semantic dark/light tokens in src/app/theme.css; default dark server HTML and pr
 - Actual hosted browser navigation attempted via Chromium, but network returned `net::ERR_CONNECTION_CLOSED`. External page reader supplies text, not screenshot/computed styles. Therefore **hosted visual/computed-style dark verification is NOT complete**. Do not infer it from READY or the text response. UI-DARK-01 remains in_progress solely for this acceptance check.
 - Local production visual review covered dashboard and populated prompt-editor screenshot; all 16 browser tests passed again after extending the 404 light-persistence check. Palette tests: 15/15 unit. Existing workflows preserved.
 - Next: open the production alias in a browser with Vercel network access and inspect gate at desktop/mobile sizes, confirm charcoal backgrounds/light text, no white loading frame and explicit stored light preference. Do not remove gate to test hosted learner workflows.
+
+## AUTH-01 active inspection
+User requested real auth/cloud persistence. Live six-table foundation is empty (0 profiles/learners/projects, 0 auth users), private 40MB bucket exists, 11 total public/storage policies. Signup disabled; email confirmation required, default SMTP absent, redirects localhost only. Existing UI stores full state in animation-academy-v1 and blobs in animation-academy-files/files. Next implement additive schema, server session endpoints, cloud adapter and safe migration. Hosted gate must remain until live security tests pass.
+
+## AUTH-01 latest checkpoint — gated implementation
+Additive live schema/policies applied (versions in DATABASE_SCHEMA.md). Real SQL role-matrix and revision/QC guards passed; all fixtures rolled back. Server auth and HttpOnly cookie refresh/protected routes, account/learner nickname settings, cloud record/progress adapter, save indicators/CAS/retry, private file proxy and reviewable import implemented. No local records/files automatically removed. Existing app unchanged in local mode. 21 unit/20 browser tests, typecheck/build passed; form tests are explicitly mocked contracts.
+
+Supabase email signup now enabled, confirmation required, production callback allowlist configured, refresh rotation on. Publishable academy_web key created and only public URL/key configured in ignored .env.local and Vercel production/preview. No service-role access. Custom SMTP remains absent; no test emails/accounts created outside rolled-back DB fixtures. AUTH-01 still in_progress. CLOUD_AUTH_VERIFIED unset, root hosted gate retained and /app denies activation even for authenticated users until live checks pass.
+
+Next: obtain approved controlled test recipient and configure email delivery securely; run real auth/session/recovery plus cross-device cloud and Storage/import checks from an environment with network access; address 4MB proxy upload limit with resumable direct uploads, durable offline outbox, full normalized missing domain features/shared editing. Do not activate on the strength of unit/mocked tests. Deployment evidence will be appended after current branch push.

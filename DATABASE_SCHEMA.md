@@ -27,3 +27,17 @@ It includes composite project-scoped foreign keys, version immutability triggers
 `RecordData` has a stable UUID, module kind, title, project/episode/character references, status, timestamps, version, history snapshots and module-specific fields. `StoredFile` contains only a file identifier, name, MIME and byte size. Files themselves are stored as blobs in IndexedDB, never JSON/base64 inside metadata.
 
 This adapter is a local working model, **not** the required final relational persistence layer. Personal/shared are organizational labels locally, not access-control boundaries. Approved revisions reject updates in application logic; cloud-level enforcement awaits the reviewed production migrations and adapter.
+
+## AUTH-01 incremental cloud checkpoint (2026-12-14)
+Applied migrations after foundation (live versions → repository files):
+- `20261214142642 cloud_adapter` → `202612140002_cloud_adapter.sql`
+- `20261214142823 qualify_project_asset_scope` → `202612140003_qualify_project_asset_scope.sql`
+- `20261214142926 owner_upsert_visibility` → `202612140004_owner_upsert_visibility.sql`
+
+No foundation tables/data replaced. `animation_projects.document` holds the existing project payload; new `studio_records` holds other existing module payloads, preserving stable UUIDs and full historical snapshots. Relational owner/project/learner columns enforce scopes. `learners.progress` stores independent track progress, self-assessment answers/reflections, dates/time and optional supplemental fields. `profiles.sync_revision/last_operation` implement atomic account save CAS and last-operation retry deduplication. Snapshot reads use one SQL statement. Saves do not delete omitted records. Triggers enforce identity, preserved revisions, approved originals, episode QC and HTTPS publishing URLs.
+
+RLS grants account-owned writes only, project-member reads for non-private project records, guardian-only learner state. Both learners share the guardian authentication session; switching tracks is not separate user authentication. Cross-account shared editing and member-management UI remain unimplemented (authorized shared records are read-only/exportable). Storage retains owner-prefix files and adds project-scoped read/owner-upload policies; application uploads currently use owner prefixes. Moving an existing owner-prefix attachment into a cross-account shared project does NOT grant binary access automatically.
+
+Live SQL tests in `supabase/tests-cloud.sql` and `supabase/tests-document-guards.sql` passed with all fixtures rolled back, including denied cross-account/anonymous reads, self-role escalation, unauthorized prefix uploads, viewer writes, revoked membership, stale saves, deduplicated retries, immutable approval and QC guards. Storage tests use object metadata under real roles, NOT a completed Storage HTTP upload/playback test.
+
+This compatibility adapter is **not the fully normalized schema in the unapplied design draft**. Separate seasons, panel/scene relationship constraints, dedicated learning-domain tables, secure grading and full shared editing remain open. Do not mark those original stories completed.

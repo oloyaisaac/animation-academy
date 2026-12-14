@@ -47,3 +47,11 @@ Latest clean run: `npm test` 15/15; `npm run test:e2e` 16/16 (3.2 minutes), `npm
 - Actual hosted browser navigation attempted via Chromium, but network returned `net::ERR_CONNECTION_CLOSED`. External page reader supplies text, not screenshot/computed styles. Therefore **hosted visual/computed-style dark verification is NOT complete**. Do not infer it from READY or the text response. UI-DARK-01 remains in_progress solely for this acceptance check.
 - Local production visual review covered dashboard and populated prompt-editor screenshot; all 16 browser tests passed again after extending the 404 light-persistence check. Palette tests: 15/15 unit. Existing workflows preserved.
 - Next: open the production alias in a browser with Vercel network access and inspect gate at desktop/mobile sizes, confirm charcoal backgrounds/light text, no white loading frame and explicit stored light preference. Do not remove gate to test hosted learner workflows.
+
+## AUTH-01 checkpoint — 2026-12-14 (not full acceptance)
+- `npm run typecheck`, `npm test` **21/21**, `npm run build`: passed.
+- Clean full `npm run test:e2e`: **20/20** (all 16 previous tests + 4 auth/API contract tests).
+- New unit tests: additive migration review/duplicate/conflict handling, learner overwrite refusal, historical file enumeration, MIME/size checks, uncertain retry operation reuse and cross-device conflict blocking.
+- Auth browser form success/error/loading/network tests intercept responses: they are **UI contract tests, not live auth/email proof**. Actual server checks deny anonymous `/api/cloud`, `/api/files`, `/api/auth`, redirect protected pages to login and reject cross-origin writes.
+- Actual Supabase SQL role matrix and document guard scripts passed; fixtures rolled back. Initial tests caught owner-upsert visibility and ambiguous Storage-policy name correlation, fixed with additive migrations before passing rerun.
+- Still untested: real registration/email confirmation/recovery, positive password login/logout/session persistence and refresh, actual authenticated cloud browser CRUD/import/media, second-device retrieval, Storage HTTP binary authorization, every requested new domain entity. No controlled test recipient supplied; custom SMTP absent; sandbox outbound Supabase/Vercel browser access restricted. Do not count passing mocks as these checks.

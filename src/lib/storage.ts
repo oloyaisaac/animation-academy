@@ -4,6 +4,7 @@ export type StoredFile = {
   name: string;
   type: string;
   size: number;
+  cloudPath?: string;
 };
 function openDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -13,15 +14,18 @@ function openDB(): Promise<IDBDatabase> {
     r.onerror = () => reject(r.error);
   });
 }
-export async function storeFile(file: File): Promise<StoredFile> {
+export function validateFile(file: Pick<File, "size" | "type">) {
   if (file.size > 40 * 1024 * 1024)
-    throw new Error("Local preview supports files up to 40 MB.");
+    throw new Error("Files must be no larger than 40 MB.");
   const allowed =
     /^(image\/(png|jpeg|webp|gif)|video\/(mp4|webm|quicktime)|audio\/(mpeg|mp3|wav|x-wav|ogg|mp4|webm)|application\/pdf|text\/(plain|vtt))$/;
   if (!allowed.test(file.type))
     throw new Error(
       "Use PNG, JPG, WebP, GIF, MP4, WebM, MOV, audio, PDF or plain text.",
     );
+}
+export async function storeFile(file: File): Promise<StoredFile> {
+  validateFile(file);
   const db = await openDB();
   const id = crypto.randomUUID();
   await new Promise<void>((resolve, reject) => {
@@ -52,4 +56,34 @@ export function downloadText(name: string, text: string, type = "text/plain") {
   a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export async function storeCloudFile(
+  file: File,
+  id = crypto.randomUUID(),
+): Promise<StoredFile> {
+  validateFile(file);
+  if (file.size > 4 * 1024 * 1024)
+    throw new Error(
+      "Cloud uploads currently support up to 4 MB per file. Keep larger originals locally until resumable uploads are enabled.",
+    );
+  const form = new FormData();
+  form.set("file", file);
+  form.set("id", id);
+  const response = await fetch("/api/files", { method: "POST", body: form });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Upload failed");
+  return result;
+}
+export async function loadStoredFile(
+  file: StoredFile,
+): Promise<Blob | undefined> {
+  if (!file.cloudPath) return loadFile(file.id);
+  const response = await fetch(
+    `/api/files?path=${encodeURIComponent(file.cloudPath)}`,
+    { cache: "no-store" },
+  );
+  if (!response.ok)
+    throw new Error("Cloud file unavailable or permission denied");
+  return response.blob();
 }

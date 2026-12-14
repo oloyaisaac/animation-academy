@@ -20,3 +20,10 @@
 - Passed 15 unit tests, 16 browser tests, typecheck and production build; desktop/mobile surface audits and populated editor/history/task/error checks included. Hosted verification tracked below after deployment.
 
 - Dark app commit bbd9086 deployed to production (READY); fresh external fetch verified private gate. Hosted visual/computed-style inspection remains blocked by sandbox network restrictions and is explicitly pending in PRD.
+
+### AUTH-01 — gated server/cloud checkpoint
+- Added Supabase server auth/session endpoints, dark account/recovery pages, HttpOnly cookie refresh and protected routes, guardian-managed learner nicknames.
+- Applied additive cloud record/progress schema with RLS, atomic revision CAS/idempotent retry, preserved histories/approval/QC guards. Fixed policy issues found by live negative tests.
+- Added private media proxy, server-confirmed save indicators and explicit additive local-import review/verification; originals never automatically deleted.
+- Configured public project connection and confirmation-required signup/production callbacks. Privacy gate remains; live auth/email/cross-device/Storage verification not complete.
+- Passed 21 unit tests, 20 browser tests (auth forms mocked; denial paths real), typecheck/build, live rolled-back SQL role matrix and document guards. Documented remaining 4MB cloud upload limit, non-durable offline edits, normalized domain/shared-editing gaps.

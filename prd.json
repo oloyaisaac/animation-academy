@@ -71,12 +71,19 @@
         "DB-01"
       ],
       "acceptance_criteria": [
-        "Registration/login/logout, guardian-controlled younger profile, unauthorized access blocked"
+        "Registration/login/logout, guardian-controlled younger profile, unauthorized access blocked",
+        "Email/password signup, login/logout, recovery/reset and refresh-persistent protected sessions; account settings",
+        "Guardian-owned nicknamed adult/young learners, private independent progress, no child email",
+        "Server-confirmed cloud saves, optimistic concurrency, safe retry, authenticated private media",
+        "Reviewable additive local import with duplicate/conflict detection, preserved history/files and no automatic deletion",
+        "Live auth, cross-device, RLS, Storage and hosted acceptance must pass before privacy gate removal"
       ],
       "testing_requirements": [
-        "Positive/negative auth and invitation tests"
+        "Positive/negative auth and invitation tests",
+        "Full existing regression plus auth/session/recovery/CSRF tests, cloud synchronization, migration, RLS role matrix and private media permissions"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Gated implementation: server-validated HttpOnly cookie sessions/auth endpoints and dark account forms, protected /app and /account, guardian nickname management. Additive Supabase adapter and live rolled-back RLS/Storage-metadata/retry/revision tests pass. 21 unit / 20 browser tests pass; form contracts are mocked, not proof of real registration/email/session/cross-device acceptance. SMTP/test-recipient/live hosted browser checks pending. CLOUD_AUTH_VERIFIED remains unset and hosted privacy gate retained."
     },
     {
       "id": "DB-01",
@@ -92,7 +99,7 @@
         "Apply migrations; cross-user and storage tests"
       ],
       "status": "in_progress",
-      "evidence": "Dedicated free project; six foundation tables and private bucket applied, RLS structural checks pass. Expanded schema is unapplied design; frontend adapter and cross-user tests pending."
+      "evidence": "Foundation plus additive cloud_adapter, qualify_project_asset_scope and owner_upsert_visibility applied. Existing projects reused; one new studio_records table retains module documents/history, learner progress JSONB and account revision CAS. Live role-matrix tests pass with rolled-back fixtures. Fully normalized domain expansion and actual Storage API binary tests remain pending."
     },
     {
       "id": "LEARN-01",

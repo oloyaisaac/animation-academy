@@ -71,6 +71,8 @@ import {
 } from "@/lib/studio";
 import {
   storeFile,
+  storeCloudFile,
+  loadStoredFile,
   loadFile,
   downloadText,
   type StoredFile,
@@ -243,7 +245,7 @@ function FilePreview({ file }: { file: StoredFile }) {
   useEffect(() => {
     let live = true;
     let objectUrl = "";
-    loadFile(file.id)
+    loadStoredFile(file)
       .then((blob) => {
         if (!live) return;
         if (blob) {
@@ -291,8 +293,16 @@ function FilePreview({ file }: { file: StoredFile }) {
     </div>
   );
 }
-export default function Academy() {
-  const [state, setState] = useState<State>(initial);
+export default function Academy({
+  cloud,
+}: {
+  cloud?: {
+    initialState: State;
+    onChange: (state: State) => void;
+    names: Record<string, string>;
+  };
+} = {}) {
+  const [state, setState] = useState<State>(cloud?.initialState || initial);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState("Dashboard");
   const [mode, setMode] = useState<"academy" | "studio">("academy");
@@ -319,6 +329,10 @@ export default function Academy() {
     toastTimer.current = setTimeout(() => setToast(""), 5000);
   }, []);
   useEffect(() => {
+    if (cloud) {
+      setReady(true);
+      return;
+    }
     try {
       const raw = localStorage.getItem("animation-academy-v1");
       if (raw) {
@@ -335,7 +349,8 @@ export default function Academy() {
     setReady(true);
   }, [notify]);
   useEffect(() => {
-    if (ready) {
+    if (ready && cloud) cloud.onChange(state);
+    if (ready && !cloud) {
       try {
         localStorage.setItem("animation-academy-v1", JSON.stringify(state));
       } catch {
@@ -402,7 +417,11 @@ export default function Academy() {
     }));
     setRunning(false);
     setSessionSeconds(0);
-    notify(`${min} actual study minutes saved.`);
+    notify(
+      cloud
+        ? "Study time queued for cloud saving."
+        : `${min} actual study minutes saved.`,
+    );
   }
   function putRecord(record: RecordData) {
     setState((s) => ({
@@ -546,7 +565,10 @@ export default function Academy() {
               {learner === "adult" ? "A" : "Y"}
             </span>
             <span>
-              <b>{learner === "adult" ? "Adult learner" : "Young creator"}</b>
+              <b>
+                {cloud?.names[learner] ||
+                  (learner === "adult" ? "Adult learner" : "Young creator")}
+              </b>
               <small>
                 {learner === "adult"
                   ? "Creative director track"
@@ -573,7 +595,7 @@ export default function Academy() {
           </div>
           <div className="top-actions">
             <button className="preview-badge" onClick={() => nav("Settings")}>
-              <span /> Local preview
+              <span /> {cloud ? "Cloud workspace" : "Local preview"}
             </button>
             <button
               className="icon-btn search-top"
@@ -595,8 +617,9 @@ export default function Academy() {
                   <h4>Your creative space</h4>
                   <p>No new notifications.</p>
                   <small>
-                    Your work is saved in this browser only. Cloud setup is
-                    pending.
+                    {cloud
+                      ? "Your work is saved to your authenticated account when the cloud indicator confirms it."
+                      : "Your work is saved in this browser only. Cloud setup is pending."}
                   </small>
                 </div>
               )}
@@ -2376,7 +2399,7 @@ export default function Academy() {
                         {p.id === "adult" ? "A" : "Y"}
                       </span>
                       <span>
-                        <b>{p.name}</b>
+                        <b>{cloud?.names[p.id] || p.name}</b>
                         <small>{p.sub}</small>
                       </span>
                       {learner === p.id && <CheckCircle2 size={20} />}
@@ -2403,26 +2426,50 @@ export default function Academy() {
                   </div>
                 </section>
                 <section className="content-card">
-                  <Tag tone="peach">LOCAL PREVIEW · NOT PRODUCTION</Tag>
+                  <Tag tone="peach">
+                    {cloud
+                      ? "AUTHENTICATED CLOUD WORKSPACE"
+                      : "LOCAL PREVIEW · NOT PRODUCTION"}
+                  </Tag>
                   <h2>About your saved work</h2>
-                  <p>
-                    Lesson progress, projects and metadata are stored in
-                    localStorage. Uploaded files live in IndexedDB on this
-                    browser/device only.
-                  </p>
-                  <p>
-                    <b>
-                      There is no cloud authentication or private multi-user
-                      storage enabled.
-                    </b>{" "}
-                    Anyone using this browser can switch profiles. Do not upload
-                    sensitive learner information. Clearing browser data removes
-                    this preview’s work.
-                  </p>
-                  <p>
-                    Supabase authentication, live database permissions, cloud
-                    storage and a verified private deployment are still pending.
-                  </p>
+                  {cloud ? (
+                    <>
+                      <p>
+                        Progress and Studio records are saved to authenticated
+                        PostgreSQL storage. Media is private. The cloud
+                        indicator confirms server acknowledgements; failed saves
+                        must be retried.
+                      </p>
+                      <p>
+                        Both learners use this guardian account. Profile
+                        switching is not a separate authentication boundary.
+                        Sign out on shared devices.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      {/* local preview disclosure */}{" "}
+                      <p>
+                        Lesson progress, projects and metadata are stored in
+                        localStorage. Uploaded files live in IndexedDB on this
+                        browser/device only.
+                      </p>
+                      <p>
+                        <b>
+                          There is no cloud authentication or private multi-user
+                          storage enabled.
+                        </b>{" "}
+                        Anyone using this browser can switch profiles. Do not
+                        upload sensitive learner information. Clearing browser
+                        data removes this preview’s work.
+                      </p>
+                      <p>
+                        Supabase authentication, live database permissions,
+                        cloud storage and a verified private deployment are
+                        still pending.
+                      </p>
+                    </>
+                  )}
                   <button
                     className="btn outline"
                     onClick={() =>
@@ -2476,6 +2523,7 @@ export default function Academy() {
                   </ul>
                   <button
                     className="danger-link"
+                    disabled={!!cloud}
                     onClick={() => setConfirmReset(true)}
                   >
                     Reset local metadata…
@@ -2488,7 +2536,9 @@ export default function Academy() {
                       </span>
                       <button
                         className="btn danger"
+                        disabled={!!cloud}
                         onClick={() => {
+                          if (cloud) return;
                           setState((s) => ({ ...initial, theme: s.theme }));
                           setConfirmReset(false);
                           notify("Local metadata reset.");
@@ -2534,6 +2584,7 @@ export default function Academy() {
       )}
       {modal && (
         <RecordEditor
+          cloudMode={!!cloud}
           module={modal.module}
           record={modal.record}
           records={state.records}
@@ -2553,7 +2604,8 @@ export default function Academy() {
                     "Approve the episode’s quality checks before recording publication.",
                   );
               }
-              if (file) stored = await storeFile(file);
+              if (file)
+                stored = await (cloud ? storeCloudFile(file) : storeFile(file));
               const saved = saveRecord(modal.record, {
                 ...values,
                 ...(stored ? { file: stored } : {}),
@@ -2565,7 +2617,11 @@ export default function Academy() {
               });
               putRecord(saved);
               setModal(null);
-              notify(`${modal.module.singular} saved in this browser.`);
+              notify(
+                cloud
+                  ? "Change queued. Check the cloud save indicator for server confirmation."
+                  : `${modal.module.singular} saved in this browser.`,
+              );
             } catch (e) {
               throw e;
             }
@@ -2936,12 +2992,14 @@ function LessonAssessment({
   );
 }
 function RecordEditor({
+  cloudMode = false,
   module,
   record,
   records,
   onClose,
   onSave,
 }: {
+  cloudMode?: boolean;
   module: Module;
   record?: RecordData;
   records: RecordData[];
@@ -3188,7 +3246,9 @@ function RecordEditor({
           </div>
           <div className="modal-footer">
             <span className="caption">
-              Saved in this browser · not cloud storage
+              {cloudMode
+                ? "Cloud workspace · check save confirmation above"
+                : "Saved in this browser · not cloud storage"}
             </span>
             <button className="btn outline" type="button" onClick={onClose}>
               Cancel
