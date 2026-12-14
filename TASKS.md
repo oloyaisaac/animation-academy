@@ -53,3 +53,6 @@ AUTH-01 email follow-up: custom SMTP chosen; controlled recipient approved in ch
 
 - [x] Implement bounded account checks, session-bound receipt and failure/retry; 32 unit / 21 browser tests, typecheck/build pass.
 - [ ] Verify production deployment and actual signed-in readiness; recovery/second-device acceptance remains outstanding.
+
+- [x] Verify exact implementation production deployment READY/PROMOTED on canonical alias.
+- [ ] User-session readiness positive result and recovery/second-device acceptance.
