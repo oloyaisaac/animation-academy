@@ -86,6 +86,8 @@ import {
 } from "@/lib/storage";
 import World from "./World";
 import LearningStatus from "./LearningStatus";
+import EvidenceReviews from "./EvidenceReviews";
+import type { EvidenceReview } from "@/lib/learning-review";
 import {
   DEFAULT_THEME,
   readThemePreference,
@@ -102,6 +104,7 @@ import {
 import type { Catalog } from "@/lib/curriculum/catalog";
 import type { Lesson } from "@/lib/curriculum";
 type Progress = {
+  evidenceReviews?: EvidenceReview[];
   practiceEvidence?: Record<string, PracticeEvidence>;
   completed: string[];
   minutes: number;
@@ -1758,6 +1761,18 @@ export default function Academy({
                   )}
                 />
               </section>
+              <EvidenceReviews
+                lessons={lessons}
+                records={state.records}
+                learner={learner}
+                reviews={progress.evidenceReviews ?? []}
+                onSave={(review) =>
+                  updateProgress((p) => ({
+                    ...p,
+                    evidenceReviews: [...(p.evidenceReviews ?? []), review],
+                  }))
+                }
+              />
               <LearningStatus
                 lessons={lessons}
                 records={state.records}
@@ -2758,6 +2773,14 @@ export default function Academy({
                 stored = await (cloud ? storeCloudFile(file) : storeFile(file));
               const saved = saveRecord(modal.record, {
                 ...values,
+                ...(isWorkspace
+                  ? {
+                      lessonId:
+                        lessons.find(
+                          (l) => values.lesson === `Day ${l.day}: ${l.title}`,
+                        )?.id ?? modal.record?.lessonId,
+                    }
+                  : {}),
                 ...(stored ? { file: stored } : {}),
                 owner: isWorkspace
                   ? view === "Shared workspace"

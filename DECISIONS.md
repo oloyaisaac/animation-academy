@@ -1,3 +1,7 @@
+## 2026-12-14 — Household evidence reviews, not independent certification
+
+Permit a labelled household “Competency demonstrated” result only when the knowledge self-check passes and the latest lesson review passes every exact current rubric criterion, with observed versioned practical work still available. Store a rubric snapshot, reviewer label, observations, feedback and next action per immutable application-history entry. Missing evidence or changed rubrics prevents derived competency; new reviews supersede old without deleting them. Shared practical work needs each learner’s own review. Checkpoints never auto-complete lessons or approve production assets. Reviewer names are self-reported; do not represent application validation as database-enforced external grading.
+
 ## 2026-12-14 — publication boundary and non-certifying evidence dashboard
 
 Use trusted repository/SQL editorial workflow (`docs/CURRICULUM_EDITING.md`), immutable revisions, compare-and-swap saves and authenticated published reader. No browser editorial privilege or silent bundled fallback on hosted reads. Prerequisites guide study, without resetting old progress. Future stage additions require an additive constraint migration.

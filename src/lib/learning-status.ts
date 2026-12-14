@@ -1,3 +1,7 @@
+import {
+  demonstratedLessonReview,
+  type EvidenceReview,
+} from "./learning-review";
 import type { Lesson } from "./curriculum";
 import type { RecordData } from "./studio";
 import type { PracticeEvidence } from "./learning-evidence";
@@ -12,6 +16,7 @@ export const learningStates = [
 ] as const;
 export type LearningStatus = (typeof learningStates)[number];
 export type ProgressInput = {
+  evidenceReviews?: EvidenceReview[];
   completed: string[];
   answers: Record<string, string>;
   practiceEvidence?: Record<string, PracticeEvidence>;
@@ -27,7 +32,7 @@ export function lessonLearningStatus(
     (r) =>
       r.kind === "workspace" &&
       (r.owner === learner || r.owner === "shared") &&
-      r.lesson === label,
+      (r.lessonId ? r.lessonId === lesson.id : r.lesson === label),
   );
   const needsImprovement = work.filter((r) => r.status === "Needs revision");
   const latest = [...work].sort((a, b) =>
@@ -58,7 +63,16 @@ export function lessonLearningStatus(
     !!evidence &&
     (source.version === evidence.recordVersion ||
       source.history.some((v) => v.version === evidence.recordVersion));
+  const demonstrated =
+    knowledge === "Passed"
+      ? demonstratedLessonReview(
+          lesson,
+          (progress.evidenceReviews ?? []).filter((r) => r.learner === learner),
+          records,
+        )
+      : undefined;
   return {
+    demonstrated,
     lessonId: lesson.id,
     knowledge,
     practice: status(latest),
@@ -68,7 +82,8 @@ export function lessonLearningStatus(
     needsImprovement,
     evidence: linkedVersionExists ? evidence : undefined,
     missingEvidence: !!evidence && !linkedVersionExists,
-    // Existing self-checks and workspace status are not independent competency review.
-    competency: "Not started" as LearningStatus,
+    competency: (demonstrated
+      ? "Competency demonstrated"
+      : "Not started") as LearningStatus,
   };
 }

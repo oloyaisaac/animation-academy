@@ -785,18 +785,23 @@
         {
           "id": "02A",
           "description": "Separate knowledge self-check, practical status, versioned evidence, improvement feedback, individual/shared visibility and stage practice counts",
-          "status": "in_progress"
+          "status": "complete"
         },
         {
           "id": "02B",
           "description": "Evidence-based review transitions and demonstrated-skill rubric, persistent project milestones and history with server guards",
-          "status": "pending"
+          "status": "in_progress"
         },
         {
           "id": "02C",
           "description": "Cloud/role/refresh/shared isolation and full regression acceptance for complete major task",
           "status": "pending"
         }
+      ],
+      "evidence": [
+        "Versioned household rubric reviews, feedback and project checkpoint histories in Assessments/Progress",
+        "49 unit tests,28 browser tests,typecheck,production build PASS",
+        "No independent reviewer authority; direct-RPC hardening, hosted signed-in acceptance and richer stage rubrics pending"
       ]
     },
     {

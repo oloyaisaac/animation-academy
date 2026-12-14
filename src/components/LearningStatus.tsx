@@ -42,8 +42,11 @@ export default function LearningStatus({
         professional certification.
       </p>
       <p>
-        <strong>Competency review is not yet enabled.</strong> No lesson
-        completion or video view awards “Competency demonstrated”.
+        <strong>Competency needs reviewed practical evidence.</strong> A passed
+        knowledge self-check plus a passed, version-linked household review of
+        every current lesson criterion can record “Competency demonstrated”.
+        This is household assessment, not independent certification; completion
+        or viewing alone never qualifies.
       </p>
       {!active.length ? (
         <p role="status">
@@ -74,7 +77,10 @@ export default function LearningStatus({
               <div>
                 <dt>Competency review</dt>
                 <dd>
-                  Not started — requires a separate evidence review workflow
+                  {r.competency}
+                  {r.demonstrated
+                    ? " (household assessment of saved evidence)"
+                    : " — pass the self-check and review every lesson criterion against saved work"}
                 </dd>
               </div>
             </dl>

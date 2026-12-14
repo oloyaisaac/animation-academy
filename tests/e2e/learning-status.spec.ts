@@ -9,7 +9,7 @@ test("evidence dashboard is explicit about empty practice and uncertified compet
   });
   await expect(dashboard).toBeVisible();
   await expect(
-    dashboard.getByText("Competency review is not yet enabled.", {
+    dashboard.getByText("Competency needs reviewed practical evidence.", {
       exact: true,
     }),
   ).toBeVisible();
