@@ -34,7 +34,7 @@ npm test
 # With the app running on port 3000:
 npm run test:e2e
 ```
-9 unit/content tests and 7 Chromium browser tests passed on 2026-12-14. Build passed. See `docs/TEST_REPORT.md` for test scope and explicit exclusions.
+9 unit/content tests and 8 Chromium browser tests passed on 2026-12-14. Build passed. See `docs/TEST_REPORT.md` for test scope and explicit exclusions.
 
 ## Layout
 - `src/components/Academy.tsx`: Academy and Studio views, editors and learner workflow.

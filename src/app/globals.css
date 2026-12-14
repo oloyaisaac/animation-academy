@@ -4350,3 +4350,58 @@ main {
     animation: none !important;
   }
 }
+.private-gate {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  background: #f0f3e9;
+  max-width: none;
+}
+.private-gate-card {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  padding: 44px;
+  border: 1px solid #e0e7d7;
+  border-radius: 18px;
+  box-shadow: 0 15px 65px #34472408;
+}
+.private-gate-icon {
+  height: 67px;
+  width: 67px;
+  background: #edf2e6;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #8a9f75;
+  margin-bottom: 28px;
+}
+.private-gate-card h1 {
+  margin: 14px 0 20px;
+  font-size: 33px;
+  line-height: 1.3;
+  color: #40563d;
+}
+.private-gate-card > p {
+  font-size: 13px;
+  margin-bottom: 23px;
+}
+.private-gate-card .notice {
+  margin-top: 25px;
+}
+.private-gate-card .caption {
+  margin-bottom: 0;
+  font-size: 10px !important;
+}
+@media (max-width: 490px) {
+  .private-gate {
+    padding: 20px;
+  }
+  .private-gate-card {
+    padding: 29px;
+  }
+  .private-gate-card h1 {
+    font-size: 28px;
+  }
+}

@@ -327,3 +327,115 @@ test("learning work can be submitted and promoted only as experimental", async (
     page.getByText("sourceAssignment", { exact: true }),
   ).toBeVisible();
 });
+
+test("uploaded original audio and video can play and download locally", async ({
+  page,
+}) => {
+  await page.goto("/");
+  // An original, generated one-second PCM audio fixture; no third-party media.
+  const sampleRate = 8000;
+  const wav = Buffer.alloc(44 + sampleRate * 2);
+  wav.write("RIFF");
+  wav.writeUInt32LE(wav.length - 8, 4);
+  wav.write("WAVE", 8);
+  wav.write("fmt ", 12);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(sampleRate, 24);
+  wav.writeUInt32LE(sampleRate * 2, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(sampleRate * 2, 40);
+  for (let i = 0; i < sampleRate; i++)
+    wav.writeInt16LE(
+      Math.round(Math.sin((i / sampleRate) * 440 * Math.PI * 2) * 1000),
+      44 + i * 2,
+    );
+  await page.getByRole("button", { name: "Studio", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Voice & audio", exact: true })
+    .click();
+  await page.getByRole("button", { name: "New audio asset" }).click();
+  await page
+    .getByRole("textbox", { name: "Title / name" })
+    .fill("Original tone test");
+  await page
+    .locator("input[type=file]")
+    .setInputFiles({ name: "tone.wav", mimeType: "audio/wav", buffer: wav });
+  await page.getByRole("button", { name: "Save audio asset" }).click();
+  await expect(page.locator("audio")).toBeVisible();
+  await page.locator("audio").evaluate(async (el: HTMLAudioElement) => {
+    await el.play();
+  });
+  await expect
+    .poll(() =>
+      page.locator("audio").evaluate((el: HTMLAudioElement) => el.currentTime),
+    )
+    .toBeGreaterThan(0);
+  const videoBytes = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext("2d")!;
+    const stream = canvas.captureStream(12);
+    const rec = new MediaRecorder(stream, {
+      mimeType: "video/webm;codecs=vp8",
+    });
+    const parts: BlobPart[] = [];
+    rec.ondataavailable = (e) => parts.push(e.data);
+    const output = new Promise<number[]>(
+      (resolve) =>
+        (rec.onstop = async () =>
+          resolve(
+            Array.from(
+              new Uint8Array(
+                await new Blob(parts, { type: "video/webm" }).arrayBuffer(),
+              ),
+            ),
+          )),
+    );
+    rec.start();
+    for (let i = 0; i < 12; i++) {
+      ctx.fillStyle = "#e8eedf";
+      ctx.fillRect(0, 0, 64, 64);
+      ctx.fillStyle = "#dd774b";
+      ctx.fillRect(i * 3, 24, 12, 12);
+      await new Promise((r) => setTimeout(r, 85));
+    }
+    rec.stop();
+    stream.getTracks().forEach((t) => t.stop());
+    return output;
+  });
+  await page
+    .getByRole("button", { name: "Generated media", exact: true })
+    .click();
+  await page.getByRole("button", { name: "New media asset" }).click();
+  await page
+    .getByRole("textbox", { name: "Title / name" })
+    .fill("Original moving square");
+  await page.locator("input[type=file]").setInputFiles({
+    name: "square.webm",
+    mimeType: "video/webm",
+    buffer: Buffer.from(videoBytes),
+  });
+  await page.getByRole("button", { name: "Save media asset" }).click();
+  await expect(page.locator("video")).toBeVisible();
+  await expect
+    .poll(() =>
+      page.locator("video").evaluate((el: HTMLVideoElement) => el.readyState),
+    )
+    .toBeGreaterThanOrEqual(2);
+  await page.locator("video").evaluate(async (el: HTMLVideoElement) => {
+    await el.play();
+  });
+  await expect
+    .poll(() =>
+      page.locator("video").evaluate((el: HTMLVideoElement) => el.currentTime),
+    )
+    .toBeGreaterThan(0);
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download square.webm" }).click();
+  expect((await download).suggestedFilename()).toBe("square.webm");
+});
