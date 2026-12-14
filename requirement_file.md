@@ -18,3 +18,6 @@ Google Flow official help checked 2026-12-14 requires age 18+. Younger track mus
 
 ## Delivery rule
 A browser-local preview is not a deployed, authenticated, cloud-backed academy. Pending requirements stay open in prd.json, the master source of truth. No completion claim without corresponding evidence.
+
+## 2026-12-14 — Dark-first design update (UI-DARK-01)
+Make the existing Academy and Production Studio deliberately charcoal/dark by default, without rebuilding the app or altering authentication, storage, curriculum or production workflows. Centralize background/surface/elevation/text/border/accent/status/input/focus/hover tokens. Audit every screen, overlay, form, empty/error state and private-setup page. Use one restrained accent, readable contrast and comfortable long-session reading. Keep light mode optional with explicit persisted preference; initialize the correct theme before paint without a white flash. Run all existing tests plus default/persistence tests, production build, desktop/mobile audits, and actual deployment verification. Preserve the hosted privacy gate.

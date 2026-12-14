@@ -8,12 +8,12 @@ export default function World({ small = false }: { small?: boolean }) {
     >
       <defs>
         <linearGradient id="bg" x2="0" y2="1">
-          <stop stopColor="#d1dcbf" />
-          <stop offset="1" stopColor="#91ae8e" />
+          <stop stopColor="var(--art-sky-start)" />
+          <stop offset="1" stopColor="var(--art-sky-end)" />
         </linearGradient>
         <linearGradient id="hill">
-          <stop stopColor="#60836d" />
-          <stop offset="1" stopColor="#a2b08a" />
+          <stop stopColor="var(--art-hill-start)" />
+          <stop offset="1" stopColor="var(--art-hill-end)" />
         </linearGradient>
         <linearGradient id="body">
           <stop stopColor="#e4a962" />
@@ -24,7 +24,7 @@ export default function World({ small = false }: { small?: boolean }) {
         </filter>
       </defs>
       <circle cx="350" cy="176" r="171" fill="url(#bg)" />
-      <circle cx="418" cy="80" r="32" fill="#f5e9bf" />
+      <circle cx="418" cy="80" r="32" fill="var(--art-sun)" />
       <path
         d="M160 260Q210 180 275 242Q350 122 435 218Q500 172 546 260L540 313H160Z"
         fill="#829e7f"

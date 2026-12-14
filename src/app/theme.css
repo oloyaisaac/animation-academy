@@ -1,0 +1,92 @@
+/* Semantic palette: dark is the server/CSS fallback, light is opt-in only.
+   Component styles consume these tokens; artwork/media retain their own colours. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121519;
+  --bg-secondary: #181c22;
+  --surface: #1d222a;
+  --surface-elevated: #252b35;
+  --surface-hover: #303844;
+  --input-bg: #151a21;
+  --text: #eef0f4;
+  --text-secondary: #bdc4ce;
+  --text-muted: #a0aab8;
+  --border: #3c4654;
+  --input-border: #667386;
+  --accent: #edac80;
+  --accent-hover: #f5bd98;
+  --accent-soft: #352a24;
+  --accent-text: #191b20;
+  --success: #a6d8b6;
+  --success-bg: #24332d;
+  --warning: #e7c387;
+  --warning-bg: #332d23;
+  --error: #f2a5ab;
+  --error-bg: #35262c;
+  --focus: #f0b58d;
+  --backdrop: #07090dbd;
+  --shadow: 0 4px 20px #00000018;
+  --shadow-elevated: 0 16px 48px #00000040;
+  --art-start: #e5b28b;
+  --art-mid: #b77d58;
+  --art-end: #805b47;
+  --art-sky-start: #293d46;
+  --art-sky-end: #344c50;
+  --art-hill-start: #314c43;
+  --art-hill-end: #63795b;
+  --art-sun: #c6ae79;
+  --media-bg: #0e1115;
+  --media-overlay: #171b22e8;
+  --media-text: #eef0f4;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --bg-secondary: #eef0f3;
+  --surface: #ffffff;
+  --surface-elevated: #f0f2f5;
+  --surface-hover: #e3e7ed;
+  --input-bg: #ffffff;
+  --text: #242b35;
+  --text-secondary: #4d596a;
+  --text-muted: #596577;
+  --border: #ccd2dc;
+  --input-border: #7f8b9d;
+  --accent: #9e4725;
+  --accent-hover: #853b1e;
+  --accent-soft: #f7e9de;
+  --accent-text: #ffffff;
+  --success: #306947;
+  --success-bg: #e8f3eb;
+  --warning: #73521d;
+  --warning-bg: #f8efde;
+  --error: #a03342;
+  --error-bg: #fbe9ed;
+  --focus: #9e4725;
+  --backdrop: #11192599;
+  --shadow: 0 4px 20px #17233a06;
+  --shadow-elevated: 0 16px 48px #17233a21;
+  --art-start: #e5b28b;
+  --art-mid: #b77d58;
+  --art-end: #805b47;
+  --art-sky-start: #d1dcbf;
+  --art-sky-end: #91ae8e;
+  --art-hill-start: #60836d;
+  --art-hill-end: #a2b08a;
+  --art-sun: #f5e9bf;
+  --media-bg: #171b22;
+  --media-overlay: #171b22e8;
+  --media-text: #eef0f4;
+}
+:root {
+  --sidebar: var(--bg-secondary);
+  --soft: var(--surface-elevated);
+  --line: var(--border);
+  --muted: var(--text-muted);
+  /* Existing names retained as aliases to avoid changing component behaviour. */
+  --orange: var(--accent);
+  --orange-dark: var(--accent-hover);
+  --green: var(--success);
+  --font: Arial, Helvetica, sans-serif;
+}

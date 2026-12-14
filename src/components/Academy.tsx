@@ -76,6 +76,12 @@ import {
   type StoredFile,
 } from "@/lib/storage";
 import World from "./World";
+import {
+  DEFAULT_THEME,
+  readThemePreference,
+  applyThemePreference,
+  type Theme,
+} from "@/lib/theme";
 
 type Progress = {
   completed: string[];
@@ -88,7 +94,7 @@ type State = {
   records: RecordData[];
   profiles: Record<string, Progress>;
   learner: string;
-  theme: string;
+  theme: Theme;
 };
 const emptyProgress = (): Progress => ({
   completed: [],
@@ -101,7 +107,7 @@ const initial: State = {
   records: [],
   profiles: { adult: emptyProgress(), young: emptyProgress() },
   learner: "adult",
-  theme: "light",
+  theme: DEFAULT_THEME,
 };
 const iconMap: Record<string, LucideIcon> = {
   Dashboard: LayoutDashboard,
@@ -318,13 +324,14 @@ export default function Academy() {
       if (raw) {
         const s = JSON.parse(raw);
         if (s.profiles?.adult && s.profiles?.young && Array.isArray(s.records))
-          setState(s);
+          setState({ ...s, theme: readThemePreference() });
       }
     } catch {
       notify(
         "Saved browser data could not be read. Your original files are unaffected.",
       );
     }
+    setState((s) => ({ ...s, theme: readThemePreference() }));
     setReady(true);
   }, [notify]);
   useEffect(() => {
@@ -335,7 +342,7 @@ export default function Academy() {
         notify("Browser storage is full. Export a backup before continuing.");
       }
     }
-    document.documentElement.dataset.theme = state.theme;
+    if (ready) applyThemePreference(state.theme);
   }, [state, ready, notify]);
   useEffect(() => {
     if (!running) return;
@@ -986,13 +993,7 @@ export default function Academy() {
                     return (
                       ls.length > 0 && (
                         <section className="roadmap-stage" key={s.id}>
-                          <div
-                            className="stage-num"
-                            style={{
-                              background: s.color + "25",
-                              color: s.color,
-                            }}
-                          >
+                          <div className="stage-num">
                             {String(s.id).padStart(2, "0")}
                           </div>
                           <div className="stage-body">
@@ -2384,6 +2385,7 @@ export default function Academy() {
                   <h3>Appearance</h3>
                   <div className="tabs">
                     <button
+                      aria-pressed={state.theme === "light"}
                       className={state.theme === "light" ? "active" : ""}
                       onClick={() =>
                         setState((s) => ({ ...s, theme: "light" }))
@@ -2392,6 +2394,7 @@ export default function Academy() {
                       <Sun size={15} /> Light
                     </button>
                     <button
+                      aria-pressed={state.theme === "dark"}
                       className={state.theme === "dark" ? "active" : ""}
                       onClick={() => setState((s) => ({ ...s, theme: "dark" }))}
                     >
@@ -2486,7 +2489,7 @@ export default function Academy() {
                       <button
                         className="btn danger"
                         onClick={() => {
-                          setState(initial);
+                          setState((s) => ({ ...initial, theme: s.theme }));
                           setConfirmReset(false);
                           notify("Local metadata reset.");
                         }}

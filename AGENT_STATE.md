@@ -13,8 +13,8 @@ Next.js/React/TypeScript/Tailwind. Browser-local Academy and separate Production
 Final Arena preview: production server on `0.0.0.0:3000`, launched with `npm run start`. Keep it running. `npm run build` rebuilds local output; restart the server if testing a newer runtime build. Browser metadata in localStorage; binary media in IndexedDB. These are not private multi-user accounts or cloud persistence.
 
 ## Tests
-Latest unit run: 10/10 passed (including hosted fail-closed gate).
-Latest full browser run: 8/8 passed (before the hosted-only gate, which does not change local Academy logic); includes actual original WAV/WebM upload/playback and video download.
+Latest unit run: 15/15 passed (including hosted fail-closed gate).
+Latest full browser run: 16/16 passed against the production build, including all 8 original workflows and 8 theme/surface/error tests. Includes actual original WAV/WebM upload/playback and video download.
 TypeScript and production builds passed. npm production audit: 0 vulnerabilities reported.
 Run browser tests against the production server, `npm run test:e2e`. Browser runtime libraries are automatically extracted from npm-bundled Chromium. No secrets required. Full security/auth/live collaboration tests remain pending.
 
@@ -40,3 +40,6 @@ Correction: hosted builds (`VERCEL=1`) render only a private-setup gate, with no
 
 ## Safety
 Flow official documentation requires age 18+. Younger learner uses original paper/offline planning and shared directing; no account-age bypass. No automatic publishing, voice imitation, paid services, learner personal information, or copyrighted downloadable assets added.
+
+## UI-DARK-01 — implementation verified locally
+Semantic dark/light tokens in src/app/theme.css; default dark server HTML and prepaint preference bootstrap. Explicit light choice uses animation-academy-theme independently of learner records; legacy implicit light defaults to dark (decision 011). No database/storage/auth changes. All major Academy/Studio surfaces audited at 1440px and 390px, populated editor/history/tasks/missing-file states tested, dark 404 added. Palette contrast tests pass in both themes; this is not a complete accessibility certification. Typecheck/build pass, 15 unit and 16 browser tests pass. Hosted verification pending deployment of this commit; preserve fail-closed gate.

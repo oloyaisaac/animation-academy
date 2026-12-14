@@ -48,3 +48,6 @@ npm run test:e2e
 - `tests/`: unit/content and browser tests.
 
 See `SETUP.md`, `DATABASE_SCHEMA.md`, `CURRICULUM_STRUCTURE.md` and `docs/RESEARCH.md`.
+
+## Default dark appearance
+The existing Academy/Studio now uses centralized semantic tokens (`src/app/theme.css`). Dark is the server and first-paint default. Settings retains optional Light/Dark choices, persisted independently in `animation-academy-theme`. Existing learner records and IndexedDB media are unchanged. Legacy automatically saved light values are treated as the old default; choose Light in Settings to opt in again. No extra environment variables or services are required. Hosted builds remain locked until real authentication is ready.

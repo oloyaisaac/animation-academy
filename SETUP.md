@@ -35,3 +35,6 @@ Deploy the current Arena branch only; do not switch to or push main. Production 
 
 ## Backup
 Export metadata from Settings, and download originals individually. Clearing browser data deletes the local metadata and IndexedDB files. There is currently no complete backup/restore workflow or cloud replication. Keep your original media outside the application as well.
+
+## Default dark appearance
+The existing Academy/Studio now uses centralized semantic tokens (`src/app/theme.css`). Dark is the server and first-paint default. Settings retains optional Light/Dark choices, persisted independently in `animation-academy-theme`. Existing learner records and IndexedDB media are unchanged. Legacy automatically saved light values are treated as the old default; choose Light in Settings to opt in again. No extra environment variables or services are required. Hosted builds remain locked until real authentication is ready.

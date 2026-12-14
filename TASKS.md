@@ -24,3 +24,11 @@ Master status: `prd.json`. Full requested scope is not complete.
 - [ ] Positive publication record, visual storyboard export and task drag/drop acceptance
 - [ ] Full accessibility/contrast, Safari/mobile and security review
 - [ ] Verify private hosted application after Vercel deployment
+
+## UI-DARK-01 — Current requested iteration
+- [x] Inspect existing PRD, theme implementation, project state and deployment boundary
+- [x] Centralize semantic tokens and replace light-only hardcoded styles throughout existing components
+- [x] Default dark before paint; preserve explicit optional light preference and all learner data
+- [x] Test desktop/mobile views, overlays, contrast, forms, errors and media chrome
+- [x] Run complete regression suite, typecheck and production build
+- [ ] Deploy current branch, verify actual hosted dark private screen, update evidence and commit

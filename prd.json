@@ -434,6 +434,27 @@
         "Review documents against implementation"
       ],
       "status": "completed"
+    },
+    {
+      "id": "UI-DARK-01",
+      "description": "Make the entire existing Academy and Studio dark by default with consistent accessible theme tokens",
+      "priority": "P0",
+      "dependencies": [
+        "APP-01"
+      ],
+      "acceptance_criteria": [
+        "Default charcoal theme covers all Academy/Studio views, forms, overlays, media chrome, empty/error states and hosted private-setup screen",
+        "Explicit light preference remains available and persists; dark initializes before first paint, including unavailable/corrupt storage",
+        "Existing learning, progress, Studio, media, revisions and QC workflows remain unchanged",
+        "Production build, all unit/browser tests and desktop/mobile theme/contrast checks pass",
+        "Current branch deployed and actual hosted interface visually/computed-style verified without removing the private gate"
+      ],
+      "testing_requirements": [
+        "Theme unit tests, preference/reload and blocked-storage tests",
+        "Desktop/mobile route and overlay audit for bright backgrounds and text/input contrast",
+        "Run all existing tests, typecheck and build; verify hosted screen after deployment"
+      ],
+      "status": "in_progress"
     }
   ],
   "delivery_status": "working_browser_local_release_not_complete"

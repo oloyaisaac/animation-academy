@@ -13,3 +13,8 @@
 - Passed 10 unit/content tests, 8 browser tests, TypeScript and production build. Recorded limits rather than claiming full acceptance.
 
 - Added and passed hosted fail-closed gate unit test (10 unit tests total). Corrective Vercel deployment reached READY; fresh production-alias retrieval verified the private-setup screen. Full hosted learner authentication remains incomplete.
+
+### UI-DARK-01 — default-dark design
+- Centralized semantic dark/light palettes, layered charcoal surfaces, peach accent, status/input/focus/media tokens across Academy and Studio; original media colours preserved.
+- Added prepaint dark fallback, independent persistent optional light preference, dark missing-page screen and themed private setup gate. Learner records, uploads, revision/QC rules and cloud boundary unchanged.
+- Passed 15 unit tests, 16 browser tests, typecheck and production build; desktop/mobile surface audits and populated editor/history/task/error checks included. Hosted verification tracked below after deployment.
