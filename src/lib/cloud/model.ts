@@ -1,8 +1,10 @@
+import { validateResourceBookmarks } from "../resources";
 import { validateGlossaryBookmarks } from "../glossary";
 import { validatePreparation, type PreparationState } from "../preparation";
 import { validateReviewHistory, type EvidenceReview } from "../learning-review";
 import type { RecordData } from "../studio";
 export type LearnerProgress = {
+  resourceBookmarks?: string[];
   glossaryBookmarks?: string[];
   preparation?: PreparationState;
   evidenceReviews?: EvidenceReview[];
@@ -44,6 +46,8 @@ export function validateState(value: unknown): asserts value is AcademyState {
     if (ids.has(r.id)) throw new Error("Duplicate record IDs in backup");
     ids.add(r.id);
   }
+  for (const learner of ["adult", "young"])
+    validateResourceBookmarks(s.profiles[learner].resourceBookmarks);
   for (const learner of ["adult", "young"])
     validateGlossaryBookmarks(s.profiles[learner].glossaryBookmarks);
   for (const learner of ["adult", "young"])

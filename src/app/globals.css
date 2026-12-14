@@ -4640,3 +4640,8 @@ code {
 .glossary-item { min-width: 0; overflow-wrap: anywhere; }
 .glossary-item .text-link { display: block; text-align: left; margin-top: .6rem; white-space: normal; }
 .glossary-item details { margin-top: 1rem; }
+
+.verified-resources { min-width: 0; overflow-wrap: anywhere; }
+.verified-resources select { min-width: 0; max-width: 100%; }
+.verified-resources .text-link { display: block; text-align: left; white-space: normal; margin-top: .6rem; }
+.verified-resources details { margin: 1rem 0; }

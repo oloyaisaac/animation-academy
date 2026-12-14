@@ -86,6 +86,8 @@ import {
 } from "@/lib/storage";
 import World from "./World";
 import LearningStatus from "./LearningStatus";
+import VerifiedResources from "./VerifiedResources";
+import { learningResources } from "@/lib/resources";
 import Glossary from "./Glossary";
 import PreparationCentre from "./PreparationCentre";
 import type { PreparationState } from "@/lib/preparation";
@@ -107,6 +109,7 @@ import {
 import type { Catalog } from "@/lib/curriculum/catalog";
 import type { Lesson } from "@/lib/curriculum";
 type Progress = {
+  resourceBookmarks?: string[];
   glossaryBookmarks?: string[];
   preparation?: PreparationState;
   evidenceReviews?: EvidenceReview[];
@@ -1555,6 +1558,48 @@ export default function Academy({
                 </div>
                 <SearchBox value={search} onChange={setSearch} />
               </div>
+              {(filter === "All" || filter === "Reading") && (
+                <VerifiedResources
+                  lessons={lessons}
+                  search={search}
+                  bookmarks={progress.resourceBookmarks ?? []}
+                  onBookmarks={(resourceBookmarks) =>
+                    updateProgress((p) => ({ ...p, resourceBookmarks }))
+                  }
+                  onOpen={openLesson}
+                  onPractice={(resource) => {
+                    const linked = lessons.find((l) =>
+                      resource.lessonIds.includes(l.id),
+                    );
+                    const existing = state.records.find(
+                      (r) =>
+                        r.kind === "workspace" &&
+                        r.owner === learner &&
+                        r.resourceId === resource.id &&
+                        r.status === "Draft",
+                    );
+                    putRecord(
+                      saveRecord(existing, {
+                        kind: "workspace",
+                        title: `Research: ${resource.title}`,
+                        resourceId: resource.id,
+                        owner: learner,
+                        status: "Draft",
+                        lessonId: linked?.id,
+                        lesson: linked
+                          ? `Day ${linked.day}: ${linked.title}`
+                          : "",
+                        notes: `SOURCE: ${resource.title} — ${resource.creator}\n${resource.url}\nVerification: ${resource.verified}; ${resource.scope}\n\nPURPOSE: ${resource.purpose}\nOBSERVE: ${resource.observe}\n\nADULT PRACTICE: ${resource.adult}\nYOUNGER PRACTICE: ${resource.young}\nSHARED: ${resource.shared}\n\nMY ORIGINAL OUTPUT / OBSERVATIONS:\n\nSELF-CHECK: ${resource.question}\nMY EXPLANATION:\n\nREVISION AND NEXT TEST:\n`,
+                      }),
+                    );
+                    notify(
+                      cloud
+                        ? "Research draft queued; check cloud save status."
+                        : "Research evidence draft saved in My workspace.",
+                    );
+                  }}
+                />
+              )}
               <div className="resource-grid">
                 {(filter === "All" || filter === "Videos") &&
                   videos
@@ -1588,6 +1633,24 @@ export default function Academy({
                           <span className="caption">{v.creator}</span>
                           <p>{v.reason}</p>
                           <p className="caption">{v.observe}</p>
+                          {lessons
+                            .filter((l) => l.video === v.id)
+                            .map((l) => (
+                              <button
+                                key={l.id}
+                                className="text-link"
+                                onClick={() => openLesson(l.day)}
+                              >
+                                {l.title}
+                              </button>
+                            ))}
+                          <p className="caption">
+                            Public title, creator, duration and chapters
+                            rechecked 2026-12-14. Regional playback and viewing
+                            without an account are not guaranteed. Study the
+                            method using original drawings; viewing alone does
+                            not demonstrate skill.
+                          </p>
                           <a
                             className="text-link"
                             href={v.url}
@@ -1605,6 +1668,9 @@ export default function Academy({
                     ))}
                 {(filter === "All" || filter === "Reading") &&
                   tools
+                    .filter(
+                      (t) => !learningResources.some((r) => r.url === t.source),
+                    )
                     .filter((t) =>
                       t.name.toLowerCase().includes(search.toLowerCase()),
                     )
@@ -1619,6 +1685,26 @@ export default function Academy({
                         <Tag tone="green">OFFICIAL DOCUMENTATION</Tag>
                         <h3>{t.name} guide</h3>
                         <p>{t.description}</p>
+                        <p className="caption">
+                          Tool source check recorded {t.verified}; account,
+                          rights and region limits remain as described in
+                          Research & tools.
+                        </p>
+                        {lessons
+                          .filter(
+                            (l) =>
+                              l.reading === t.source ||
+                              (t.name === "Blender" && l.id === "day-22"),
+                          )
+                          .map((l) => (
+                            <button
+                              key={l.id}
+                              className="text-link"
+                              onClick={() => openLesson(l.day)}
+                            >
+                              {l.title}
+                            </button>
+                          ))}
                         <a
                           className="text-link"
                           href={t.source}

@@ -942,9 +942,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: seven dated official documentation/book/professional-example studies integrated into existing Resources, without duplicating existing verified AlanBecker video. Filter/search/lesson links, per-learner saved resources and versioned workspace research drafts; differentiated practice and self-checks. 63 unit/integration + typecheck/build PASS; full31 browser PASS before final two reference additions, final4 targeted browser PASS. Hosted signed-in sync acceptance remains unverified; public retrieval does not prove regional playback or linked asset rights."
     },
     {
       "id": "PLAN30-06",
