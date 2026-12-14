@@ -1,3 +1,7 @@
+## 2026-12-14 — Evidence scope of the deployed checkpoint
+
+Deployment READY/PROMOTED proves exact-commit build and alias assignment, not a signed-in learner workflow. PostgreSQL role/rollback tests prove the tested direct-write constraints; browser fixtures prove component behaviour under their supplied responses. Preserve those distinctions in completion reporting. Latest deployed source944518b passed57 unit/integration and30 browser tests; no all30-deliverable completion claim.
+
 ## Final schedule consistency check — 2026-12-14
 
 A final content review caught a preparation copy error: the listed study blocks added to110 while labelled120 minutes. Corrected Learn to25 minutes to match the unchanged existing schedule. Added an explicit equality/sum test. Latest57 unit/integration PASS, typecheck/build PASS; last full30 browser PASS before this text-only correction. Production dependency audit0 vulnerabilities. Latest application source now contains all108 glossary explanations/examples; final deployment confirmation recorded separately. No claim that01–04 hosted acceptance or05–30 deliverables are complete.

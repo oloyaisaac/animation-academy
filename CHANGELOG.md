@@ -1,3 +1,11 @@
+## Verified deployed checkpoint — 2026-12-14 (authoritative latest)
+
+- Production https://animation-academy-phi.vercel.app : Vercel `dpl_EesyuEgvZ9LXT5dYMjp3s5e127Yg` **READY / PROMOTED**, exact application commit `944518b717c174a024f8320e65556c1cbe028745`. Contains versioned household review workflow, PostgreSQL guard integration, eight-unit preparation centre and all108 detailed glossary entries with filters/bookmarks/navigation.
+- Final exact-build checks: **57 unit/integration PASS;30/30 full browser PASS (4.0min);typecheck PASS;production build PASS;production dependency audit0 vulnerabilities**. Focused5 database-reader/review/preparation/glossary browser tests also PASS. Fixtures are intercepted where stated; real signed-in hosted positive acceptance remains UNVERIFIED.
+- Dedicated Supabase live review migration `20261214172436` applied; direct authenticated rollback tests passed. No durable fixtures or data resets. Original12 stages/30 lessons and learner/Studio records preserved.
+- Preview `animation-academy-66d30079` on0.0.0.0:3000, latest build. Clean source tree at application commit before this documentation checkpoint.
+- PRD remains truthful: exactly30 major tasks;01–04 in_progress for remaining acceptance/taxonomy,05–30 pending. Major deliverables not all complete. Next: continue verified resource/library task05, reconcile precise glossary taxonomy, obtain authorized hosted signed-in acceptance without requesting credentials in chat. Do not stop future independent implementation merely because hosted acceptance is unavailable.
+
 ## Final schedule consistency check — 2026-12-14
 
 A final content review caught a preparation copy error: the listed study blocks added to110 while labelled120 minutes. Corrected Learn to25 minutes to match the unchanged existing schedule. Added an explicit equality/sum test. Latest57 unit/integration PASS, typecheck/build PASS; last full30 browser PASS before this text-only correction. Production dependency audit0 vulnerabilities. Latest application source now contains all108 glossary explanations/examples; final deployment confirmation recorded separately. No claim that01–04 hosted acceptance or05–30 deliverables are complete.
