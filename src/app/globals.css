@@ -4649,3 +4649,4 @@ code {
 .story-lab { min-width: 0; overflow-wrap: anywhere; }
 .story-lab .btn { white-space: normal; max-width: 100%; height: auto; text-align: left; }
 .story-lab article { margin: 1.5rem 0; }
+.verified-resources .btn { white-space: normal; max-width: 100%; height: auto; text-align: left; }

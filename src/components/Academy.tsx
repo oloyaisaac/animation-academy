@@ -1,6 +1,7 @@
 "use client";
 import StoryLab from "./StoryLab";
 import DesignStudies from "./DesignStudies";
+import PromptCentre from "./PromptCentre";
 import { designStudyNotes } from "@/lib/design-studies";
 import { storyEvidenceNotes } from "@/lib/story-lab";
 import { useState, useEffect, useRef, useCallback } from "react";
@@ -1311,6 +1312,49 @@ export default function Academy({
                         );
                       }}
                     />
+                    {lesson.id === "day-11" && (
+                      <PromptCentre
+                        onLesson={(id) => {
+                          const related = lessons.find((l) => l.id === id);
+                          if (related) openLesson(related.day);
+                          else
+                            notify(
+                              "Related lesson is not currently published.",
+                            );
+                        }}
+                        onDraft={(template) => {
+                          const existing = state.records.find(
+                            (r) =>
+                              r.kind === "prompts" &&
+                              r.owner === learner &&
+                              r.templateId === template.id &&
+                              r.status === "Draft",
+                          );
+                          putRecord(
+                            saveRecord(existing, {
+                              kind: "prompts",
+                              title: template.title,
+                              owner: learner,
+                              status: "Draft",
+                              templateId: template.id,
+                              category: template.category,
+                              collection: "Explained production templates",
+                              prompt: existing?.prompt ?? template.template,
+                              expected: existing?.expected ?? template.checks,
+                              result: existing?.result ?? "Untested",
+                              notes:
+                                existing?.notes ??
+                                "UNTESTED TEMPLATE. Fill placeholders and verify the actual service terms/support before adult-operated use. Paper alternatives are valid. Record baseline, one variable, actual result and revision; do not claim success without evidence.",
+                            }),
+                          );
+                          notify(
+                            cloud
+                              ? "Untested Studio template queued; check cloud save status."
+                              : "Untested template saved in Studio AI prompt library.",
+                          );
+                        }}
+                      />
+                    )}
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
                     <h2>Let’s look a little closer</h2>

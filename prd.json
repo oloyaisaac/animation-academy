@@ -1082,9 +1082,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: day11 prompt centre adds three substantive differentiated teaching units and seven searchable/category-filtered explained templates across image/character/environment/video/camera/voice/sound. Reuses Studio prompt records as versioned untested Drafts; preserves user edits. 67 unit/integration/typecheck/build PASS; focused prompt browser PASS. Full34 browser run:33 PASS, mobile resource save-button overflow found and fixed; failed390px audit rerun PASS. No live generation success, current service eligibility, learner mastery or hosted sync claimed. Supplemental content not DB-published revision."
     },
     {
       "id": "PLAN30-12",
