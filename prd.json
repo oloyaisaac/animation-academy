@@ -480,7 +480,9 @@
       "testing_requirements": [
         "Content/sequence/preservation tests; full browser suite/build"
       ],
-      "status": "in_progress"
+      "status": "completed",
+      "evidence": "docs/CURRICULUM_AUDIT.md audits every original lesson. Six full foundations shipped in 04a9423; explicit sequence after day-2, original diagrams, differentiated work and Submitted workspace evidence with self-assessed version link. 36 unit/content/protocol tests, 24 browser tests, typecheck/build pass. Exact implementation Vercel dpl_7LXJQGW76N6Fe4UUopgGw1No2yn4 READY/PROMOTED. This scoped story is complete, not the full curriculum, DB reader or competency verification.",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-02",
@@ -496,7 +498,8 @@
       "testing_requirements": [
         "SQL RLS/seed rollback tests; cloud refresh/evidence/learner isolation"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-03",
@@ -513,7 +516,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-04",
@@ -530,7 +534,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-05",
@@ -547,7 +552,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-06",
@@ -564,7 +570,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-07",
@@ -581,7 +588,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-08",
@@ -598,7 +606,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-09",
@@ -615,7 +624,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-10",
@@ -632,7 +642,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-11",
@@ -649,7 +660,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-12",
@@ -666,7 +678,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-13",
@@ -683,7 +696,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-14",
@@ -700,7 +714,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     },
     {
       "id": "CURR-EXP-15",
@@ -717,7 +732,8 @@
       "testing_requirements": [
         "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
       ],
-      "status": "pending"
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
     }
   ],
   "delivery_status": "working_browser_local_release_not_complete"

@@ -58,3 +58,7 @@ Open https://supabase.com/dashboard/project/wqzuukeolaayqljaskqb/auth/smtp . Con
 
 ### 2026-12-14 activation follow-up
 Authenticated `/app` now runs real bounded cloud/storage readiness checks rather than a manual release flag. A tiny private diagnostic file is retained per account; learning documents are round-tripped without content changes. No curriculum/schema migration is required. See docs/TEST_REPORT.md for evidence and remaining recovery/cross-device acceptance limitations.
+
+
+## Curriculum expansion checkpoint (2026-12-14)
+30 authored lessons: 24 preserved introductions and six Stage 1 foundation workshops. In Learning roadmap / Daily lessons choose Days 25–30, or follow Next after Day 2; display labels are stable IDs, not mandatory calendar days. New workshops require a Submitted project for that lesson in My workspace or Shared workspace, then selection in the lesson assessment. Self-assessed evidence is not mastery. Original records and Experimental promotion remain intact. Full audit, dated sources and remaining fifteen-subject scope are in docs/CURRICULUM_AUDIT.md, docs/CURRICULUM_RESEARCH_2026-12-14.md and docs/CURRICULUM_EXPANSION_SCOPE.md. Database content delivery and advanced courses remain open.

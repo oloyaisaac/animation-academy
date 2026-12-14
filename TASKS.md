@@ -61,3 +61,6 @@ AUTH-01 email follow-up: custom SMTP chosen; controlled recipient approved in ch
 - [x] Read actual 24 lessons, PRD, requirements, reader/resources/glossary/progress, Studio and database relationships; record four-way audit.
 - [ ] CURR-EXP-01 six substantive foundations, explicit sequence, visuals and preserved progress; tests.
 - [ ] CURR-EXP-02…15: DB curriculum/evidence; preparation; expanded core; prompt centre; environments; movement; audio/lip-sync; video; editing; manual pipeline; feature; business; glossary; full acceptance. See PRD and audit for scope.
+
+- [x] CURR-EXP-01: six full workshops integrated, explicit recommended sequence, original visuals, searchable added terms and versioned submitted-evidence linkage. 36 unit / 24 browser, typecheck/build pass; exact implementation deployed READY/PROMOTED.
+- [ ] Next CURR-EXP-02: database-published content reader plus full competency/assignment/shared milestone evidence (self-assessed links are not mastery). Remaining scope stays pending; see coverage ledger.
