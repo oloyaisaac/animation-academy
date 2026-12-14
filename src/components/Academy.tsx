@@ -85,6 +85,7 @@ import {
   type StoredFile,
 } from "@/lib/storage";
 import World from "./World";
+import LearningStatus from "./LearningStatus";
 import {
   DEFAULT_THEME,
   readThemePreference,
@@ -1757,6 +1758,13 @@ export default function Academy({
                   )}
                 />
               </section>
+              <LearningStatus
+                lessons={lessons}
+                records={state.records}
+                progress={progress}
+                learner={learner}
+                onOpen={openLesson}
+              />
               <div className="content-card">
                 <h2>
                   {view === "Assessments"

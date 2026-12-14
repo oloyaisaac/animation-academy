@@ -1,3 +1,9 @@
+## 2026-12-14 — publication boundary and non-certifying evidence dashboard
+
+Use trusted repository/SQL editorial workflow (`docs/CURRICULUM_EDITING.md`), immutable revisions, compare-and-swap saves and authenticated published reader. No browser editorial privilege or silent bundled fallback on hosted reads. Prerequisites guide study, without resetting old progress. Future stage additions require an additive constraint migration.
+
+Task02 initially derives display-only status from existing records/progress without rewriting them. Correct knowledge answers are “Passed” only for the self-check; household workspace review is not independent competency certification. Stage counts are practice activity, not passed milestones. Never award demonstrated competency from watching, completion, shared work or self-selected status. A future guarded, version-bound review/milestone workflow remains required before Task02 completion.
+
 # Architecture decisions
 ## 001 — Continue existing repository
 Use supplied repository and current fixed branch. No unrelated project changes.

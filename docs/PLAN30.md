@@ -4,8 +4,8 @@ Exactly 30 major tasks were added to the existing PRD, not substituted for histo
 
 | Task | Deliverable | Status / evidence |
 |---|---|---|
-| 01 | Database-driven curriculum delivery | In progress — database inspection found existing curriculum tables empty; implementing additive versioned delivery. |
-| 02 | Complete learner competency and milestone tracking | Pending — no completion claim. |
+| 01 | Database-driven curriculum delivery | In progress — 12 stages/30 full lessons live; immutable publication, SQL security/parity and fixture browser tests passed; commit 4e018e2 deployed READY/PROMOTED. Signed-in hosted acceptance unverified. |
+| 02 | Complete learner competency and milestone tracking | In progress — 02A display-only evidence dashboard; guarded competency reviews and milestone history pending. 44 unit/27 browser tests passed. |
 | 03 | Before-you-start preparation centre | Pending — no completion claim. |
 | 04 | Expand the animation glossary | Pending — no completion claim. |
 | 05 | Animation research and educational resource library | Pending — no completion claim. |
