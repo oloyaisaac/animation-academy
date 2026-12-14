@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { stages, lessons, schedule, videos } from "../src/lib/curriculum";
+import {
+  stages,
+  lessons,
+  recommendedLessons,
+  schedule,
+  videos,
+} from "../src/lib/curriculum";
 import {
   saveRecord,
   newVersion,
@@ -32,7 +38,8 @@ test("lesson identifiers, sequence and next links are valid", () => {
   assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length);
   lessons.forEach((l, i) => {
     assert.equal(l.day, i + 1);
-    assert.equal(l.next, i < lessons.length - 1 ? lessons[i + 1].id : null);
+    const position = recommendedLessons.findIndex((x) => x.id === l.id);
+    assert.equal(l.next, recommendedLessons[position + 1]?.id || null);
   });
 });
 test("opening a lesson cannot satisfy completion requirements", () => {

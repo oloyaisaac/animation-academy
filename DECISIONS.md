@@ -1,3 +1,39 @@
+## 2026-12-14 — Evidence scope of the deployed checkpoint
+
+Deployment READY/PROMOTED proves exact-commit build and alias assignment, not a signed-in learner workflow. PostgreSQL role/rollback tests prove the tested direct-write constraints; browser fixtures prove component behaviour under their supplied responses. Preserve those distinctions in completion reporting. Latest deployed source944518b passed57 unit/integration and30 browser tests; no all30-deliverable completion claim.
+
+## Final schedule consistency check — 2026-12-14
+
+A final content review caught a preparation copy error: the listed study blocks added to110 while labelled120 minutes. Corrected Learn to25 minutes to match the unchanged existing schedule. Added an explicit equality/sum test. Latest57 unit/integration PASS, typecheck/build PASS; last full30 browser PASS before this text-only correction. Production dependency audit0 vulnerabilities. Latest application source now contains all108 glossary explanations/examples; final deployment confirmation recorded separately. No claim that01–04 hosted acceptance or05–30 deliverables are complete.
+
+## 2026-12-14 — Complete current glossary coverage and deterministic exact search
+
+Authored term-specific explanations and original examples for all108 current entries; retain contextual fallback only for future unenriched published vocabulary. Keep both meanings of homonyms with their original lesson references. Prefer exact normalized-name search to incidental textual mentions; otherwise search the complete educational text. Related terms can share category or a lesson, never point to missing entries.
+
+## 2026-12-14 — Preserve glossary meanings and distinguish contextual from authored detail
+
+Build vocabulary from supplied published lessons, with stable normalized term IDs, all original senses and explicit related lesson IDs. Homonyms must not overwrite each other. Add original detailed educational entries without replacing adequate definitions. Label remaining legacy entries as lesson context, not complete bespoke editorial work. Saved terms are per-learner study reminders and never count as demonstrated skills. No invented future lesson links. See docs/GLOSSARY_EXPANSION.md.
+
+## 2026-12-14 — Offline-first preparation is not skill completion
+
+Teach actual setup/reopen/restore tasks before optional software or AI accounts. Keep readiness per learner, with versioned workspace evidence drafts and no automated lesson/competency credit. Do not auto-detect or upload device identity. Dated official source checks are not local compatibility, regional download or vendor account clearance; unknowns stay explicit. No required spending or age-ineligible accounts. See docs/PREPARATION_CENTRE.md.
+
+## Direct-database review hardening — 2026-12-14 (supersedes prior direct-RPC caveat)
+
+Added `202612140006_household_reviews.sql`, applied live as `20261214172436 household_review_history_guards`. Learner-row trigger enforces append-only reviews on direct writes, prevents deletion of reviewed learner history/identity changes, checks submitted private owned/shared evidence and current version, requires observed criteria, rejects mismatched learner, enforces exact currently published lesson rubric and lesson link; authenticated/anonymous TRUNCATE revoked. Stage checkpoint rubric now names the actual current stage project brief. Household reviewer identity remains self-reported, not an independent examiner role.
+
+Verification: 50 unit/integration tests PASS (includes real embedded PostgreSQL/PGlite trigger checks), typecheck/build PASS. Live rollback-only SQL suite PASS: persistence, erase/rewrite/delete denial, younger separation with shared evidence, missing-version denial, unsafe-grant check. Fixtures rolled back; no durable test accounts. Last full browser suite 28 PASS before stage-brief text adjustment; browser retest follows. Task02 still open for hosted signed-in acceptance; no independent certification claim. Local source migration and live applied SQL have matching executable statements.
+
+## 2026-12-14 — Household evidence reviews, not independent certification
+
+Permit a labelled household “Competency demonstrated” result only when the knowledge self-check passes and the latest lesson review passes every exact current rubric criterion, with observed versioned practical work still available. Store a rubric snapshot, reviewer label, observations, feedback and next action per immutable application-history entry. Missing evidence or changed rubrics prevents derived competency; new reviews supersede old without deleting them. Shared practical work needs each learner’s own review. Checkpoints never auto-complete lessons or approve production assets. Reviewer names are self-reported; do not represent application validation as database-enforced external grading.
+
+## 2026-12-14 — publication boundary and non-certifying evidence dashboard
+
+Use trusted repository/SQL editorial workflow (`docs/CURRICULUM_EDITING.md`), immutable revisions, compare-and-swap saves and authenticated published reader. No browser editorial privilege or silent bundled fallback on hosted reads. Prerequisites guide study, without resetting old progress. Future stage additions require an additive constraint migration.
+
+Task02 initially derives display-only status from existing records/progress without rewriting them. Correct knowledge answers are “Passed” only for the self-check; household workspace review is not independent competency certification. Stage counts are practice activity, not passed milestones. Never award demonstrated competency from watching, completion, shared work or self-selected status. A future guarded, version-bound review/milestone workflow remains required before Task02 completion.
+
 # Architecture decisions
 ## 001 — Continue existing repository
 Use supplied repository and current fixed branch. No unrelated project changes.
@@ -28,3 +64,12 @@ Live inspection found six empty foundation tables, owner-prefix private Storage,
 
 ## 013 — Custom SMTP selected; recipient stays out of Git
 User chose the recommended custom-SMTP path and authorized a controlled test recipient in chat. Keep that address out of this public repository. Do not substitute Gmail connector sends for actual Supabase transactional mail, disable confirmation, or silently switch to restricted default delivery. SMTP host/port/credentials/verified sender must be configured securely in the existing project dashboard; current connector schemas do not expose that configuration.
+
+## 014 — Replace a manual release flag with bounded account readiness
+The manual CLOUD_AUTH_VERIFIED lock is not an asynchronous process and stranded a successfully authenticated user. Replace it with an actual authenticated server-side readiness check, cached using a short-lived HttpOnly receipt bound to the validated account/session. All APIs still validate auth.getUser and rely on RLS; a readiness receipt never grants database permissions. Checks use only the current user JWT and publishable key, preserve learner/project contents, do not import local data and do not require service-role access. On failure show a bounded actionable error/retry, not an indefinite message. Full recovery/second-physical-device and other unfinished PRD work remain explicitly open.
+
+## 015 — Stable curriculum identities and incremental expansion (2026-12-14)
+Audit precedes edits. Keep existing twelve stage IDs and 24 lesson IDs, never remap stored completions. New fundamentals use stable workshop IDs and an explicit recommended order after day-2. Future environments/movement/feature modules use new IDs rather than renumbering AI video/audio/editing/brand. First increment is six complete foundational workshops, not a claim that fifteen courses exist. Track database reader/evidence and every advanced course separately. Existing self-assessment is not mastery certification; future reviewer/evidence verification remains open.
+
+## 016 — Ordered thirty-task plan and Task 01 editorial boundary
+2026-12-14: Retain earlier CURR-EXP stories as history; add exactly thirty PLAN30 major tasks with ordered dependencies. Live inspection found existing learning_stages/lessons empty. Populate those existing tables (no replacement lesson table). Keep current published lesson projection and add immutable version history/drafts plus explicit structured prerequisites. Editorial writes run only through trusted reviewed SQL/migration tooling, never guardian/child permissions or frontend secrets. Authenticated UI reads a validated atomic published DB snapshot; local/offline preview remains explicitly bundled. DB errors must not silently fall back to stale bundled lessons or reset learner work. Task 01A–D must pass parity/security/navigation/preservation tests before marking PLAN30-01 complete.

@@ -54,3 +54,11 @@ The existing Academy/Studio now uses centralized semantic tokens (`src/app/theme
 
 ## Auth/cloud implementation checkpoint
 Server-backed account routes and a gated cloud adapter now exist; see SETUP.md and DATABASE_SCHEMA.md for applied migrations, configuration, import safeguards and limits. **Not yet accepted as a live cloud release:** real email/session/cross-device/media verification is pending and the hosted privacy gate is deliberately retained. Auth form contract tests are not proof of email delivery. Local preview continues to preserve existing browser data. Do not enable `CLOUD_AUTH_VERIFIED` until the documented live checks pass.
+
+
+### 2026-12-14 activation follow-up
+Authenticated `/app` now runs real bounded cloud/storage readiness checks rather than a manual release flag. A tiny private diagnostic file is retained per account; learning documents are round-tripped without content changes. No curriculum/schema migration is required. See docs/TEST_REPORT.md for evidence and remaining recovery/cross-device acceptance limitations.
+
+
+## Curriculum expansion checkpoint (2026-12-14)
+30 authored lessons: 24 preserved introductions and six Stage 1 foundation workshops. In Learning roadmap / Daily lessons choose Days 25–30, or follow Next after Day 2; display labels are stable IDs, not mandatory calendar days. New workshops require a Submitted project for that lesson in My workspace or Shared workspace, then selection in the lesson assessment. Self-assessed evidence is not mastery. Original records and Experimental promotion remain intact. Full audit, dated sources and remaining fifteen-subject scope are in docs/CURRICULUM_AUDIT.md, docs/CURRICULUM_RESEARCH_2026-12-14.md and docs/CURRICULUM_EXPANSION_SCOPE.md. Database content delivery and advanced courses remain open.

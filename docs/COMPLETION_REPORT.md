@@ -66,3 +66,34 @@ Only the **private setup gate** is verified online. The actual academy remains a
 - Latest clean suite on this source/build: 23 unit + 20 browser tests passed, typecheck/build passed. Live SQL role matrix/document guard tests passed; final database counts confirmed zero test users/profiles/learners/projects/records/objects and private bucket/RLS intact.
 - Release remains blocked: configure custom SMTP securely and approve a controlled test recipient, then perform actual registration/confirmation/login/logout/recovery/reset/session refresh, authenticated media/import and second-device persistence tests. UI mocks and SQL JWT-role tests do not prove those flows. General email registration cannot rely on Supabase's restricted default mail sender. No email confirmation bypass or learner-content gate removal performed.
 - Remaining implementation gaps explicitly retained: complete missing normalized domains/shared editing, resumable uploads beyond current 4MB cloud proxy limit, durable offline outbox and full live integration suite. AUTH-01/DB-01 remain in_progress.
+
+
+## 2026-12-14 — Activation follow-up
+Replaced static CLOUD_AUTH_VERIFIED lock with bounded server-side session/cloud/storage readiness. Unchanged server snapshot is CAS-saved and independently read back; a tiny private diagnostic file is retained per account and read back; anonymous database/file and public-file reads must be denied. A 30-minute HttpOnly receipt is bound to the authenticated account/session, never granting DB permission. Failed checks show a specific error and safe retry. No browser content is imported/deleted.
+
+Fresh evidence: 32/32 unit/protocol tests; 21/21 browser regressions; typecheck and production build passed. Positive protocol fixtures are mocked, not live hosted-account acceptance. User already demonstrated sign-in. Live metadata showed one confirmed account, no initialized profiles, private Storage and record RLS enabled. Recovery, actual signed-in production checks and second-device acceptance remain incomplete. Implementation commit de3e037; production deployment dpl_9BozXneToE2j25mHZVxGmDidi9nA requested (status pending verification at this entry).
+
+
+Production deployment verified READY / PROMOTED: `dpl_9BozXneToE2j25mHZVxGmDidi9nA`, exact implementation SHA `de3e0370e10475eb52c1f042f08b664ce376d8f6`, alias `https://animation-academy-phi.vercel.app`. Hosted anonymous `/app` redirects to login. This verifies deployment/protection, not the user’s signed-in positive checks or recovery/cross-device acceptance.
+
+
+## 2026-12-14 — Curriculum expansion increment 1 (current checkpoint)
+Audited all 24 existing introductions and their actual exercises plus reader/resources/glossary/progress/Studio/database relationships. Four-way findings and fifteen-subject mapping: `docs/CURRICULUM_AUDIT.md`; exhaustive remaining coverage: `docs/CURRICULUM_EXPANSION_SCOPE.md`; dated research: `docs/CURRICULUM_RESEARCH_2026-12-14.md`. PRD updated additively with CURR-EXP-01…15; only scoped CURR-EXP-01 completed.
+
+**Implemented:** 30 lessons now (original 24 preserved + six foundation workshops):
+- `foundation-weight` / Day 25 — Falling objects: gravity, weight and impact.
+- `foundation-pendulum` / Day 26 — Pendulums, arcs and slow in / slow out.
+- `foundation-jump` / Day 27 — Anticipation, balance, jump and landing.
+- `foundation-overlap` / Day 28 — Follow-through, overlap and secondary action.
+- `foundation-staging` / Day 29 — Staging, solid form, exaggeration and appeal.
+- `foundation-walk` / Day 30 — A first walk cycle: contacts, passing and looping.
+
+Recommended Next/Previous and dashboard continuation go day-1 → day-2 → six workshops → day-3…day-24. Day labels/IDs 1–24 remain unchanged so historical workspace lesson selections and completed IDs retain meaning. Workshops appear in Stage 1 and the existing workspace lesson selector; their new terms flow into the existing searchable glossary. Diagrams use original accessible inline SVG charts with explanatory captions, not copied character art. Each workshop has substantial simple/detailed teaching, three objectives, prerequisites, terminology, an original example, six practical steps, topic-specific adult/young/shared work, one concept question, three output criteria, two reflections, submission instructions, a checked reading/video and observation/chapter guidance. Each is a flexible 120-minute practice session, not a promise of mastery.
+
+New workshops require an appropriate Submitted workspace record before self-assessed completion. Store its ID, title, version, owner, lesson ID, date and explicit `review: self-assessed` under optional `practiceEvidence` in that learner’s existing progress. Only that learner’s or shared work for the same lesson is selectable; drafts/unrelated/other-track records are excluded. This is evidence linkage, NOT independent assessment, secure grading, completed competency tracking or a new publication permission. Original records/history remain untouched; promotion still makes an Experimental Studio copy. Legacy lessons keep their existing completion rules.
+
+**Verification:** `npm test` 36/36; `npm run typecheck` pass; `npm run test:e2e` 24/24; `npm run build` pass. New browser coverage includes all six Next transitions, explicit return to day-3, mobile no-overflow and dark rendering, original chart accessibility, reading URLs, required submission/version evidence persistence, learner isolation, vocabulary search and differentiated younger assignment. Existing Studio/attachment/playback/history/promotion/theme/auth regressions all pass. These are local production-build browser tests and mocked protocol positives, not live signed-in cross-device proof. External resources retrieved: official Krita/Blender documentation, actual AlanBeckerTutorials video metadata/chapters, preliminary Kdenlive installation research. No new AI age/price/region claims or invented video links.
+
+**Deployment:** exact implementation `04a94234c29c0eea7d5c122f0a26cb4656c332b7`, Vercel `dpl_7LXJQGW76N6Fe4UUopgGw1No2yn4`, READY/PROMOTED, alias `https://animation-academy-phi.vercel.app`. Authenticated hosted visual/readiness/recovery/second-device acceptance remains unverified here.
+
+**Next, not implemented:** CURR-EXP-02 database-backed published lesson delivery using existing curriculum tables (reader still bundles reusable content), full evidence-based skill/assignment/shared milestone review; then preparation/tool verification, deeper core, prompt centre, environments, movement/action, acting/lip-sync/audio, video, substantial post/manual/feature/business courses and categorized saved glossary. No new stage placeholders or live schema changes were made. No claim that the fifteen-course beginner-to-professional programme is complete.

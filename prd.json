@@ -85,7 +85,8 @@
       "status": "in_progress",
       "evidence": "Gated implementation: server-validated HttpOnly cookie sessions/auth endpoints and dark account forms, protected /app and /account, guardian nickname management. Additive Supabase adapter and live rolled-back RLS/Storage-metadata/retry/revision tests pass. 23 unit / 20 browser tests pass; form contracts are mocked, not proof of real registration/email/session/cross-device acceptance. SMTP/test-recipient/live hosted browser checks pending. CLOUD_AUTH_VERIFIED remains unset and hosted privacy gate retained.",
       "deployment_evidence": "Gated source 87b70509c79c4efd90254722cfb2b582ab5158a6 deployed to production dpl_8r4vcmUkR6H1Enm5XAYj4QksHbSU READY. Fresh external /login renders login, unauthenticated /app redirects to /login, / retains private gate. Hosted API reader could not retrieve /api/cloud (no HTTP status evidence); local API denial tests pass. Real authenticated hosted/browser/email/cross-device acceptance remains blocked, not completed.",
-      "email_setup_status": "User chose the recommended custom-SMTP path and supplied an approved controlled recipient in chat. Do not publish the address in this public repository. Connected Gmail tools cannot provision SMTP credentials; connected Supabase auth-update tool does not expose SMTP settings. Secure dashboard SMTP configuration is required before real email verification can proceed. Confirmation and privacy gate remain enabled."
+      "email_setup_status": "User chose the recommended custom-SMTP path and supplied an approved controlled recipient in chat. Do not publish the address in this public repository. Connected Gmail tools cannot provision SMTP credentials; connected Supabase auth-update tool does not expose SMTP settings. Secure dashboard SMTP configuration is required before real email verification can proceed. Confirmation and privacy gate remain enabled.",
+      "activation_followup": "Replace the indefinite manual release flag with a real authenticated account-readiness flow: verified session, bootstrap, non-destructive account save/read-back through existing RPC, independent authenticated client read, private Storage binary read-back and anonymous/public denial. Only issue session-bound readiness after all checks pass; retain auth/RLS and clear failure/retry UI. Do not claim this covers recovery or a second physical device. User has demonstrated hosted registration/sign-in; no passwords/tokens may be read or requested."
     },
     {
       "id": "DB-01",
@@ -465,7 +466,1054 @@
       ],
       "status": "in_progress",
       "verification_notes": "Implementation deployed from bbd908691cfca7dbbe9ef7fb78ffe6f90d1384ff; Vercel dpl_BzXRVSZ4n3GdSjYxpavf61qjreNV READY. 15 unit/16 browser tests, typecheck/build pass. External fresh fetch confirms private gate. Hosted visual/computed-style verification blocked by sandbox ERR_CONNECTION_CLOSED; remains in_progress, not fully accepted."
+    },
+    {
+      "id": "CURR-EXP-01",
+      "description": "Audit actual 24 lessons and add six foundational movement workshops",
+      "priority": "P0",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Dated lesson-by-lesson audit; preserve 24 lesson IDs and all progress",
+        "Six substantive workshops with original visual studies, topic-specific assignments, rubrics, reflections and checked resources",
+        "Recommended sequence inserts workshops after bounce without changing stored IDs"
+      ],
+      "testing_requirements": [
+        "Content/sequence/preservation tests; full browser suite/build"
+      ],
+      "status": "completed",
+      "evidence": "docs/CURRICULUM_AUDIT.md audits every original lesson. Six full foundations shipped in 04a9423; explicit sequence after day-2, original diagrams, differentiated work and Submitted workspace evidence with self-assessed version link. 36 unit/content/protocol tests, 24 browser tests, typecheck/build pass. Exact implementation Vercel dpl_7LXJQGW76N6Fe4UUopgGw1No2yn4 READY/PROMOTED. This scoped story is complete, not the full curriculum, DB reader or competency verification.",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-02",
+      "description": "Publish versioned curriculum through existing database and track demonstrated evidence",
+      "priority": "P0",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Additive seed existing lesson/stage tables, authenticated published reader, no learner record writes",
+        "Separate self-assessed completion, competency evidence, assignment and shared milestones; no watch-to-master logic"
+      ],
+      "testing_requirements": [
+        "SQL RLS/seed rollback tests; cloud refresh/evidence/learner isolation"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-03",
+      "description": "Before-you-start and verified beginner editing tools",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-04",
+      "description": "Deepen styles, story, characters and cinematography",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-05",
+      "description": "Searchable explained prompt centre integrated with Studio Prompt Library",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-06",
+      "description": "Environment art, perspective and fictional world bible course",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-07",
+      "description": "Progressive movement, cycles, interaction and safe cartoon choreography",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-08",
+      "description": "Character acting, ethical voice, lip-sync and audio production",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-09",
+      "description": "Deliberately directed AI video sequences",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-10",
+      "description": "Substantial editing, compositing and delivery course",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-11",
+      "description": "Progressive Krita/Blender and professional pipeline",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-12",
+      "description": "Dedicated feature-film development through staged production and release",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-13",
+      "description": "Original animation brand, IP and creative business",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-14",
+      "description": "Categorized detailed glossary, saved-term review and resource research",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "CURR-EXP-15",
+      "description": "Full curriculum acceptance, regression and hosted verification",
+      "priority": "P1",
+      "dependencies": [
+        "CURR-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Implement actual progressive lessons covering corresponding 2026-12-14 expansion requirements, not outlines",
+        "All 18 lesson fields, differentiated age-safe assignments, original visuals, practical assessment, portfolio evidence and Studio integration",
+        "Verify resources/tool terms with date and unknowns; preserve existing records and progress"
+      ],
+      "testing_requirements": [
+        "Lesson/content/resource checks, relevant browser flows, full regressions and production build"
+      ],
+      "status": "pending",
+      "scope_reference": "docs/CURRICULUM_EXPANSION_SCOPE.md"
+    },
+    {
+      "id": "PLAN30-01",
+      "task_number": 1,
+      "description": "Database-driven curriculum delivery",
+      "priority": "ORDER-01",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Stages and all 30 lessons round-trip losslessly through existing database tables; stable lesson IDs and historical progress retained",
+        "Ordering and structured prerequisites",
+        "Immutable draft revisions and published versions; ordinary learners cannot read drafts",
+        "Trusted add/edit/publish workflow with validation and concurrency protection",
+        "Real database reader with loading, empty, error and retry states"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "in_progress",
+      "reconciles": [
+        "CURR-EXP-02"
+      ],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-02",
+      "task_number": 2,
+      "description": "Complete learner competency and milestone tracking",
+      "priority": "ORDER-02",
+      "dependencies": [
+        "PLAN30-01"
+      ],
+      "acceptance_criteria": [
+        "Lesson completion, assessments, assignments, evidence, demonstrated skills, milestones and improvement needs",
+        "Separate adult, young and shared project state",
+        "Not started, In progress, Submitted, Reviewed, Passed, Needs improvement, Competency demonstrated",
+        "Competency requires demonstrated reviewed work, never watch time or expert labels"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "in_progress",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md",
+      "implementation_steps": [
+        {
+          "id": "02A",
+          "description": "Separate knowledge self-check, practical status, versioned evidence, improvement feedback, individual/shared visibility and stage practice counts",
+          "status": "complete"
+        },
+        {
+          "id": "02B",
+          "description": "Evidence-based review transitions and demonstrated-skill rubric, persistent project milestones and history with server guards",
+          "status": "complete"
+        },
+        {
+          "id": "02C",
+          "description": "Cloud/role/refresh/shared isolation and full regression acceptance for complete major task",
+          "status": "in_progress"
+        }
+      ],
+      "evidence": [
+        "Versioned household rubric reviews, feedback and project checkpoint histories in Assessments/Progress",
+        "49 unit tests,28 browser tests,typecheck,production build PASS",
+        "No independent reviewer authority; direct-RPC hardening, hosted signed-in acceptance and richer stage rubrics pending",
+        "Live migration20261214172436 enforces review history and evidence/rubric checks for direct DB writes; rollback suite passed",
+        "50 unit/integration tests passed including embedded Postgres trigger checks; stage checkpoint uses actual stage brief"
+      ]
+    },
+    {
+      "id": "PLAN30-03",
+      "task_number": 3,
+      "description": "Before-you-start preparation centre",
+      "priority": "ORDER-03",
+      "dependencies": [
+        "PLAN30-02"
+      ],
+      "acceptance_criteria": [
+        "Computer basics, folders, internet, hardware, storage/backups, installation and browsers",
+        "AI accounts, free vs paid, age, copyright/safety and workspace organization",
+        "Essential vs optional gear and low-cost/free/offline alternatives",
+        "Verify tool terms, hardware and regional unknowns with dates"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "in_progress",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md",
+      "implementation_steps": [
+        {
+          "id": "03A",
+          "description": "Audit existing prerequisites/tools/settings; implement eight practical preparation units with differentiated practice and dated sources",
+          "status": "complete"
+        },
+        {
+          "id": "03B",
+          "description": "Persist per-learner readiness and versioned workspace evidence; validation/import/mobile/regression tests",
+          "status": "complete"
+        },
+        {
+          "id": "03C",
+          "description": "Deploy and verify hosted signed-in preparation persistence with existing account boundaries",
+          "status": "pending"
+        }
+      ],
+      "evidence": [
+        "docs/PREPARATION_CENTRE.md",
+        "53 unit/integration and29 browser tests PASS; typecheck/build PASS",
+        "Four official Krita/Blender pages checked2026-12-14; regional/device unknowns labelled"
+      ]
+    },
+    {
+      "id": "PLAN30-04",
+      "task_number": 4,
+      "description": "Expand the animation glossary",
+      "priority": "ORDER-04",
+      "dependencies": [
+        "PLAN30-03"
+      ],
+      "acceptance_criteria": [
+        "Expand existing terms across all 18 requested categories",
+        "Simple/detail/example/related lesson/related terms per entry",
+        "Search, categories, bookmarks and working lesson links",
+        "Preserve original glossary and saved progress"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "in_progress",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md",
+      "implementation_steps": [
+        {
+          "id": "04A",
+          "description": "Audit/preserve existing glossary senses and add real filters, saved terms, related terms and lesson navigation",
+          "status": "complete"
+        },
+        {
+          "id": "04B",
+          "description": "Term-specific editorial explanations/examples for all108 current entries across18 configured categories",
+          "status": "complete"
+        },
+        {
+          "id": "04C",
+          "description": "Reconcile exact category taxonomy, complete editorial coverage and verify hosted signed-in bookmarks",
+          "status": "pending"
+        }
+      ],
+      "evidence": [
+        "docs/GLOSSARY_EXPANSION.md",
+        "108 glossary entries;18 term-specific detailed entries;Resolution senses preserved",
+        "56 unit/integration,30 browser,typecheck,build PASS",
+        "Completed90 remaining legacy term-specific detail/examples; all108 current entries have bespoke teaching",
+        "Final56 unit/integration and30 browser tests PASS after exact-name precedence correction"
+      ]
+    },
+    {
+      "id": "PLAN30-05",
+      "task_number": 5,
+      "description": "Animation research and educational resource library",
+      "priority": "ORDER-05",
+      "dependencies": [
+        "PLAN30-04"
+      ],
+      "acceptance_criteria": [
+        "Verified official docs, tutorials, reputable educators/professional examples/videos/legal free/book references",
+        "Title, creator, working URL, lesson, purpose and verification date",
+        "No fabricated videos or false free claims"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-06",
+      "task_number": 6,
+      "description": "Advanced storytelling and screenplay writing",
+      "priority": "ORDER-06",
+      "dependencies": [
+        "PLAN30-05"
+      ],
+      "acceptance_criteria": [
+        "Structure/conflict/motivation/arcs/dialogue/comedy/suspense/emotion",
+        "Scene/three-act/subplot/episode/season/feature structure, screenplay formatting and visual storytelling",
+        "Three original concepts and complete pilot screenplay"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-07",
+      "task_number": 7,
+      "description": "Advanced character design and character acting",
+      "priority": "ORDER-07",
+      "dependencies": [
+        "PLAN30-06"
+      ],
+      "acceptance_criteria": [
+        "Shape/silhouette/anatomy/proportion/expression/body language/personality/clothes/colour psychology",
+        "Turnarounds, expression/pose/model sheets and complete character bibles",
+        "Practical original character studies and reviewed evidence"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-08",
+      "task_number": 8,
+      "description": "Background art and environment design",
+      "priority": "ORDER-08",
+      "dependencies": [
+        "PLAN30-07"
+      ],
+      "acceptance_criteria": [
+        "Composition and one/two/three-point perspective, foreground/middle/background/depth",
+        "Light/shadows/reflections/weather, interior/exterior/props/set dressing",
+        "Painting, AI/3D/parallax backgrounds and continuity",
+        "Environment bible with three reusable locations"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-09",
+      "task_number": 9,
+      "description": "World-building and fictional universe design",
+      "priority": "ORDER-09",
+      "dependencies": [
+        "PLAN30-08"
+      ],
+      "acceptance_criteria": [
+        "Geography/maps/architecture/locations/culture/history/rules/visual identity",
+        "Character-location relationships, reusable world assets, episode/film continuity",
+        "Develop original series world with evidence"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-10",
+      "task_number": 10,
+      "description": "Advanced storyboarding and cinematography",
+      "priority": "ORDER-10",
+      "dependencies": [
+        "PLAN30-09"
+      ],
+      "acceptance_criteria": [
+        "Composition, shot sizes/angles/movement/perspective/direction/continuity",
+        "Shot lists/transitions/animatics/timing/rhythm/revisions",
+        "Complete short-sequence storyboard and timed animatic"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-11",
+      "task_number": 11,
+      "description": "Dedicated AI prompt engineering centre",
+      "priority": "ORDER-11",
+      "dependencies": [
+        "PLAN30-10"
+      ],
+      "acceptance_criteria": [
+        "Substantial course plus searchable explained reference centre",
+        "Structure/subject/specificity/context/action/camera/composition/light/style/colour/mood/ratio/references",
+        "Supported negatives, iteration/troubleshooting/evaluation",
+        "Reusable image/video/character/environment/camera/voice/sound templates integrated with Studio"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-12",
+      "task_number": 12,
+      "description": "Advanced AI image generation",
+      "priority": "ORDER-12",
+      "dependencies": [
+        "PLAN30-11"
+      ],
+      "acceptance_criteria": [
+        "Text/image/reference generation, portraits/full body, expression/pose sheets",
+        "Backgrounds/props/light/composition/refinement/evaluation",
+        "Complete character/environment asset pack with age-safe alternatives"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-13",
+      "task_number": 13,
+      "description": "Character consistency and identity preservation",
+      "priority": "ORDER-13",
+      "dependencies": [
+        "PLAN30-12"
+      ],
+      "acceptance_criteria": [
+        "References/identity/proportion/clothes/face, supported seeds/conditioning",
+        "Pose/camera variation, master selection, QA and versioning",
+        "Twenty approved original-character variants with identity evidence"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-14",
+      "task_number": 14,
+      "description": "AI image and video troubleshooting laboratory",
+      "priority": "ORDER-14",
+      "dependencies": [
+        "PLAN30-13"
+      ],
+      "acceptance_criteria": [
+        "Faces/hands/limbs/clothes/backgrounds/proportions/unwanted objects/light/movement/artifacts/failures",
+        "Each diagnosis includes causes, correction, prompt improvement and examples",
+        "Practical A/B repair experiments and assessment"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-15",
+      "task_number": 15,
+      "description": "Complete body movement and animation cycles",
+      "priority": "ORDER-15",
+      "dependencies": [
+        "PLAN30-14"
+      ],
+      "acceptance_criteria": [
+        "Standing/sitting/turn/reach/pickup/walk/run/jump/fall/land/climb/crawl/dance/idle",
+        "Walk/run/jump/loop cycles, timing/spacing",
+        "Frame-by-frame demonstrations and actual exercises"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-16",
+      "task_number": 16,
+      "description": "Cartoon action, impact and choreography",
+      "priority": "ORDER-16",
+      "dependencies": [
+        "PLAN30-15"
+      ],
+      "acceptance_criteria": [
+        "Fictional pose sequences for punch preparation/movement/follow-through, kick/dodge/block/fall/reaction",
+        "Impact/smear/speed lines/blur/exaggeration/slapstick/chase/collision",
+        "Two-character action, continuity and framing",
+        "Original action/comedy short; no real fighting or injury instruction"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-17",
+      "task_number": 17,
+      "description": "Advanced character acting and emotional animation",
+      "priority": "ORDER-17",
+      "dependencies": [
+        "PLAN30-16"
+      ],
+      "acceptance_criteria": [
+        "Happiness/sadness/anger/fear/surprise/confidence/nervousness/confusion",
+        "Face/eyes/gesture/body language/silent acting/reaction/interaction/emotional timing",
+        "Five distinct emotions animated in one original character"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-18",
+      "task_number": 18,
+      "description": "Advanced AI motion direction",
+      "priority": "ORDER-18",
+      "dependencies": [
+        "PLAN30-17"
+      ],
+      "acceptance_criteria": [
+        "Starting pose/action/direction/speed/timing/body mechanics/face/end pose",
+        "Camera/environment interaction/continuity",
+        "Reusable motion templates and good/bad comparisons",
+        "Consistent-character multi-shot direction project"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-19",
+      "task_number": 19,
+      "description": "Character voice design and dialogue production",
+      "priority": "ORDER-19",
+      "dependencies": [
+        "PLAN30-18"
+      ],
+      "acceptance_criteria": [
+        "Voice identity/personality/dialogue/performance/recording/consistency/narration/generation/direction/editing",
+        "Ethical AI voice, consent and ownership",
+        "Three original character voice profiles"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-20",
+      "task_number": 20,
+      "description": "Lip-sync and facial speech animation",
+      "priority": "ORDER-20",
+      "dependencies": [
+        "PLAN30-19"
+      ],
+      "acceptance_criteria": [
+        "Phonemes/visemes/mouth shapes/charts/dialogue timing",
+        "Manual/AI sync, speech expressions, errors/manual correction/QA",
+        "Two-character synchronized conversation"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-21",
+      "task_number": 21,
+      "description": "Sound design and audio production",
+      "priority": "ORDER-21",
+      "dependencies": [
+        "PLAN30-20"
+      ],
+      "acceptance_criteria": [
+        "SFX/Foley/ambience/music/dialogue mix/noise/levels/sync/transitions",
+        "Libraries/licensing/copyright-safe audio/formats/mastering",
+        "Complete sound design for animated scene"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-22",
+      "task_number": 22,
+      "description": "Complete AI video generation and clip direction",
+      "priority": "ORDER-22",
+      "dependencies": [
+        "PLAN30-21"
+      ],
+      "acceptance_criteria": [
+        "Text/image/reference video, supported first/last frames, motion/character/camera/duration",
+        "Resolution/FPS/ratio/continuity/identity/budget/selection/failures/combining",
+        "Generated or age-safe equivalent multi-shot sequence organization"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-23",
+      "task_number": 23,
+      "description": "Professional video editing and post-production",
+      "priority": "ORDER-23",
+      "dependencies": [
+        "PLAN30-22"
+      ],
+      "acceptance_criteria": [
+        "Timeline/tracks/import/organization/trim/split/cut/transition/order/pacing/continuity/match/montage/J-L cuts",
+        "Dialogue sync/mix/subtitles/correction/grading/compositing/masks/chroma/VFX/titles/credits/render/compress/export",
+        "Verified Kdenlive/Resolve hardware and access research",
+        "Edit/export polished 30\u201360 second episode"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-24",
+      "task_number": 24,
+      "description": "Animation finishing and delivery standards",
+      "priority": "ORDER-24",
+      "dependencies": [
+        "PLAN30-23"
+      ],
+      "acceptance_criteria": [
+        "Vertical/horizontal/resolution/FPS/audio/subtitles/thumbnails/compression/formats",
+        "QA/playback/delivery packages/version naming/platform requirements",
+        "Deliver original animation in both aspect formats"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-25",
+      "task_number": 25,
+      "description": "Manual animation tools and 2D/3D production",
+      "priority": "ORDER-25",
+      "dependencies": [
+        "PLAN30-24"
+      ],
+      "acceptance_criteria": [
+        "Krita drawing/layers/brushes/backgrounds/painting/2D animation",
+        "Blender interface/modelling/materials/light/camera/basic rigs/character animation/render",
+        "Progressive beginner-to-intermediate instruction and AI asset integration"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-26",
+      "task_number": 26,
+      "description": "Professional animation pipeline and asset management",
+      "priority": "ORDER-26",
+      "dependencies": [
+        "PLAN30-25"
+      ],
+      "acceptance_criteria": [
+        "Pre/production/post, asset libraries/names/versions/scenes/tasks/schedules/roles/collaboration/backups/QA/docs",
+        "Existing Studio integration, no duplicate production system",
+        "Repeatable original-series production pipeline"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-27",
+      "task_number": 27,
+      "description": "Feature-film development and pre-production",
+      "priority": "ORDER-27",
+      "dependencies": [
+        "PLAN30-26"
+      ],
+      "acceptance_criteria": [
+        "Film concepts/loglines/treatments/screenplays/arcs/world/theme/genre/runtime/structure",
+        "Character/environment bibles/boards/animatic/shots/assets/voice/schedule/budget/risk",
+        "Complete feature development package"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-28",
+      "task_number": 28,
+      "description": "Feature-film production and post-production",
+      "priority": "ORDER-28",
+      "dependencies": [
+        "PLAN30-27"
+      ],
+      "acceptance_criteria": [
+        "Scene/shot production, animation/backgrounds/voice/dialogue/sound/music/VFX/continuity/reuse",
+        "Editing/assembly/pacing/grading/compositing/render/film QA",
+        "Studio-connected original feature execution in manageable milestones; honest workload, no short deadline promise"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-29",
+      "task_number": 29,
+      "description": "Animation business, intellectual property and distribution",
+      "priority": "ORDER-29",
+      "dependencies": [
+        "PLAN30-28"
+      ],
+      "acceptance_criteria": [
+        "Original IP/copyright/character ownership/licensing/brand/series identity",
+        "Adult-managed YouTube/TikTok/audience/marketing/analytics/monetization/merchandise/collabs/sponsors",
+        "Distribution/festivals/responsible AI/long-term studio",
+        "Complete original brand and publishing strategy"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
+    },
+    {
+      "id": "PLAN30-30",
+      "task_number": 30,
+      "description": "Complete curriculum integration, capstone and final audit",
+      "priority": "ORDER-30",
+      "dependencies": [
+        "PLAN30-29"
+      ],
+      "acceptance_criteria": [
+        "All 30 major tasks truthfully tracked; actual accessible lessons, full teaching/assignments/assessments/resources",
+        "Differentiated adult/young work, Studio evidence, linked glossary, verified sources, persistent isolated progress",
+        "Dark/mobile/login/database/storage regressions",
+        "Original-short-film capstone and separate feature pathway",
+        "Unit/integration/browser/auth/database/RLS/media/navigation/progress/responsive/build/deployment checks",
+        "Final evidence table; no unfinished-task completion claims"
+      ],
+      "testing_requirements": [
+        "Inspect existing implementation; add focused unit/integration/browser coverage",
+        "Run all relevant existing regressions, typecheck and production build",
+        "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
+      ],
+      "status": "pending",
+      "reconciles": [],
+      "scope_source": "docs/PLAN30.md"
     }
   ],
-  "delivery_status": "working_browser_local_release_not_complete"
+  "delivery_status": "working_browser_local_release_not_complete",
+  "execution_plan": {
+    "major_task_ids": [
+      "PLAN30-01",
+      "PLAN30-02",
+      "PLAN30-03",
+      "PLAN30-04",
+      "PLAN30-05",
+      "PLAN30-06",
+      "PLAN30-07",
+      "PLAN30-08",
+      "PLAN30-09",
+      "PLAN30-10",
+      "PLAN30-11",
+      "PLAN30-12",
+      "PLAN30-13",
+      "PLAN30-14",
+      "PLAN30-15",
+      "PLAN30-16",
+      "PLAN30-17",
+      "PLAN30-18",
+      "PLAN30-19",
+      "PLAN30-20",
+      "PLAN30-21",
+      "PLAN30-22",
+      "PLAN30-23",
+      "PLAN30-24",
+      "PLAN30-25",
+      "PLAN30-26",
+      "PLAN30-27",
+      "PLAN30-28",
+      "PLAN30-29",
+      "PLAN30-30"
+    ],
+    "rule": "Execute numbered tasks in order using tested small stories; independent work may continue only around precise recorded blockers. Historical stories remain, not counted as extra major tasks."
+  }
 }

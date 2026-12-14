@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Academy from "./Academy";
+import PublishedCurriculum from "./PublishedCurriculum";
 import {
   type AcademyState,
   reviewImport,
@@ -380,16 +381,21 @@ export default function CloudAcademy() {
         disabled={busy}
         style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}
       >
-        <Academy
-          key={`${data.account.id}-${epoch}`}
-          cloud={{
-            initialState: data.state,
-            onChange: changed,
-            names: Object.fromEntries(
-              data.learners.map((l) => [l.track, l.display_name]),
-            ),
-          }}
-        />
+        <PublishedCurriculum>
+          {(catalog) => (
+            <Academy
+              curriculum={catalog}
+              key={`${data.account.id}-${epoch}`}
+              cloud={{
+                initialState: data.state,
+                onChange: changed,
+                names: Object.fromEntries(
+                  data.learners.map((l) => [l.track, l.display_name]),
+                ),
+              }}
+            />
+          )}
+        </PublishedCurriculum>
       </fieldset>
     </>
   );

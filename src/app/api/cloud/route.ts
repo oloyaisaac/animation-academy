@@ -1,3 +1,5 @@
+import { validateReviewTransition } from "@/lib/learning-review";
+import { ownedState } from "@/lib/cloud/snapshot";
 import { authenticated, assertWrite, failure } from "@/lib/cloud/server";
 import { validateState } from "@/lib/cloud/model";
 export const dynamic = "force-dynamic";
@@ -56,7 +58,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     assertWrite(request);
-    const { db } = await authenticated();
+    const { db, user } = await authenticated();
     const raw = await request.text();
     if (Buffer.byteLength(raw) > 3 * 1024 * 1024)
       throw new Error(
@@ -70,6 +72,13 @@ export async function POST(request: Request) {
       typeof operation !== "string"
     )
       throw new Error("Invalid save revision");
+    const { data: previous, error: previousError } =
+      await db.rpc("load_academy_state");
+    if (previousError || !previous)
+      throw new Error("Cannot validate review history before saving");
+    // A retry of an acknowledged operation is handled by the database's idempotency key.
+    if (previous.profile.last_operation !== operation)
+      validateReviewTransition(ownedState(previous, user.id), state);
     const { data, error } = await db.rpc("save_academy_state", {
       expected_revision: revision,
       operation_id: operation,

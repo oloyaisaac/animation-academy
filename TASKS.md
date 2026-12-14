@@ -1,3 +1,60 @@
+## Verified deployed checkpoint — 2026-12-14 (authoritative latest)
+
+- Production https://animation-academy-phi.vercel.app : Vercel `dpl_EesyuEgvZ9LXT5dYMjp3s5e127Yg` **READY / PROMOTED**, exact application commit `944518b717c174a024f8320e65556c1cbe028745`. Contains versioned household review workflow, PostgreSQL guard integration, eight-unit preparation centre and all108 detailed glossary entries with filters/bookmarks/navigation.
+- Final exact-build checks: **57 unit/integration PASS;30/30 full browser PASS (4.0min);typecheck PASS;production build PASS;production dependency audit0 vulnerabilities**. Focused5 database-reader/review/preparation/glossary browser tests also PASS. Fixtures are intercepted where stated; real signed-in hosted positive acceptance remains UNVERIFIED.
+- Dedicated Supabase live review migration `20261214172436` applied; direct authenticated rollback tests passed. No durable fixtures or data resets. Original12 stages/30 lessons and learner/Studio records preserved.
+- Preview `animation-academy-66d30079` on0.0.0.0:3000, latest build. Clean source tree at application commit before this documentation checkpoint.
+- PRD remains truthful: exactly30 major tasks;01–04 in_progress for remaining acceptance/taxonomy,05–30 pending. Major deliverables not all complete. Next: continue verified resource/library task05, reconcile precise glossary taxonomy, obtain authorized hosted signed-in acceptance without requesting credentials in chat. Do not stop future independent implementation merely because hosted acceptance is unavailable.
+
+## Final schedule consistency check — 2026-12-14
+
+A final content review caught a preparation copy error: the listed study blocks added to110 while labelled120 minutes. Corrected Learn to25 minutes to match the unchanged existing schedule. Added an explicit equality/sum test. Latest57 unit/integration PASS, typecheck/build PASS; last full30 browser PASS before this text-only correction. Production dependency audit0 vulnerabilities. Latest application source now contains all108 glossary explanations/examples; final deployment confirmation recorded separately. No claim that01–04 hosted acceptance or05–30 deliverables are complete.
+
+## Complete current glossary editorial pass — 2026-12-14 (latest)
+
+Completed the90 remaining legacy term explanations/examples: all108 current glossary entries now have original term-specific detail and practical examples across18 configured categories, while retaining every original definition/sense and lesson association. Exact-name searches prefer that entry, avoiding incidental matches inside other explanations; nonexact searches still include details/examples. Every current term has at least one valid related term. Newly published unknown vocabulary remains explicitly contextual until reviewed. No lesson ID or learner completion changes.
+
+Verification:56 unit/integration PASS (all108 entries require substantive detail/example and valid related/lesson links), typecheck/build PASS, full30 browser PASS. An intermediate full run had2 exact-search failures after adding detail; exact-term precedence corrected both, final full rerun all30 passed. Preview animation-academy-7bac78cc,port3000. Task04 editorial step04B complete; exact taxonomy reconciliation and real signed-in hosted bookmarks remain open. Other open hosted acceptance caveats unchanged. Next independent major task05 verified resource expansion after checkpoint/deployment; do not claim30-task completion.
+
+## Glossary checkpoint — 2026-12-14 (latest)
+
+Task04 started:108 additive glossary entries from actual supplied lessons plus18 term-specific authored explanations/examples across18 topic categories; original definitions and all lesson associations preserved. The Resolution homonym now retains both story and pixel senses. Search/category filter, per-learner saved terms, related-term buttons and real lesson navigation are wired into the existing Glossary. Saved terms never award completion. Remaining90 entries have original definitions plus labelled lesson context/practice, not bespoke detail; Task04 stays in_progress. See docs/GLOSSARY_EXPANSION.md for taxonomy and exact remaining acceptance.
+
+Latest56 unit/integration PASS, typecheck/build PASS, full30 browser PASS. Initial glossary preservation test discovered the homonym; initial browser test caught a changed search accessible name. Both fixed before full passing rerun. No new standalone curriculum lesson IDs or progress resets. Preview process animation-academy-e6ef9c14,port3000.
+
+Task03 production deployment dpl_4mPzDNwY7XpFA7XEhKQx66FFxskG READY/PROMOTED, exact2874087f94c6db2b9ce5d2e8c71235c14578184e. Glossary awaiting separate deployment. Real signed-in hosted acceptance remains unverified for01–04, not equated with intercepted fixtures or SQL role checks. Exactly30 major tasks preserved:01–04 in_progress,05–30 pending. Continue Task04 editorial enrichment in order, without waiting on the external hosted test session.
+
+## Preparation centre checkpoint — 2026-12-14 (latest)
+
+Task03 implementation added: eight substantive preparation units in live Academy navigation; adult/younger/shared practice, retained evidence and readiness check for each. Covers folders/native-vs-export, browser/download safety, hardware/workload, supervised installation, separate backup/restore, optional AI and age eligibility, original rights/privacy, realistic routine. Per-learner preparation persists; actual workspace Draft evidence is versioned. No original lesson ID/progress reset or AI account/purchase requirement. Official Krita/Blender hardware/licence sources checked 2026-12-14; uncertainty/version inconsistencies/regional unknowns recorded in `docs/PREPARATION_CENTRE.md` and UI.
+
+Checks: 53 unit/integration PASS, typecheck/build PASS, full29 browser PASS including new preparation mobile/persistence/versioning check and existing regression/theme surfaces. Initial test-only literal-type comparison error corrected before final typecheck/build. No failed tests remain. Task03 remains in_progress for hosted signed-in acceptance, not represented as all30 complete; 01–03 in progress,04–30 pending. Preview process animation-academy-44299fcb,port3000.
+
+Task02 deployment dpl_HNr2Ji9DqSsJMFbJTwxrqtmEP2nz confirmed READY/PROMOTED exact b754ab45585aab757b78a661598ceace95b05325 at https://animation-academy-phi.vercel.app. Live SQL direct-write review checks passed under authenticated role, fixtures rolled back. Household review is not independent certification. Task03 awaits its own deployment.
+
+## Direct-database review hardening — 2026-12-14 (supersedes prior direct-RPC caveat)
+
+Added `202612140006_household_reviews.sql`, applied live as `20261214172436 household_review_history_guards`. Learner-row trigger enforces append-only reviews on direct writes, prevents deletion of reviewed learner history/identity changes, checks submitted private owned/shared evidence and current version, requires observed criteria, rejects mismatched learner, enforces exact currently published lesson rubric and lesson link; authenticated/anonymous TRUNCATE revoked. Stage checkpoint rubric now names the actual current stage project brief. Household reviewer identity remains self-reported, not an independent examiner role.
+
+Verification: 50 unit/integration tests PASS (includes real embedded PostgreSQL/PGlite trigger checks), typecheck/build PASS. Live rollback-only SQL suite PASS: persistence, erase/rewrite/delete denial, younger separation with shared evidence, missing-version denial, unsafe-grant check. Fixtures rolled back; no durable test accounts. Last full browser suite 28 PASS before stage-brief text adjustment; browser retest follows. Task02 still open for hosted signed-in acceptance; no independent certification claim. Local source migration and live applied SQL have matching executable statements.
+
+## Review workflow checkpoint — 2026-12-14 (latest)
+
+Task02 02A/02B implemented: persisted per-learner household rubric review histories and stage project checkpoints; submitted owned/shared evidence required; observations, reviewer, feedback and next action required; all criteria must pass for Passed. Correct knowledge answer plus a matching full current lesson rubric review and available evidence derives Competency demonstrated (explicit household assessment, not independent certification). New workspace saves retain stable lesson IDs. Old completion is not reset. Updated rubric/missing evidence/latest improvement prevents a demonstrated result. Historical version review remains visible.
+
+Cloud API validates append-only review history and current evidence for new reviews before the existing CAS/idempotent save. Validation is an application guard, NOT a new trusted reviewer role: household users control their account and direct database owner writes remain possible. No independent assessment credential is asserted. Existing private account/row ownership remains the security boundary. Task02 remains in_progress pending hosted positive acceptance, further role/direct-RPC hardening and richer stage-specific milestone rubrics.
+
+Checks: 49 unit PASS, typecheck PASS, production build PASS; 28/28 browser PASS (full rerun). Initial browser run caught mobile overflow; corrected responsive review forms. Initial focused locator timed out due to exact label matching on a select; role-based combobox locator fixed. Earlier typecheck exposed a weak test fixture type; corrected before final passing checks. No new lesson/project content; existing 30 lessons/rubrics and saved practical projects reused. Preview process animation-academy-1b58f475 on port3000. Production still commit4e018e2 until this increment is deployed.
+
+## Current checkpoint — 2026-12-14 (supersedes older counts/status below)
+
+- PLAN30-01 remains **in_progress**: database delivery implemented, live Supabase migration `20261214164923` applied to dedicated project `wqzuukeolaayqljaskqb`; lossless parity verified for 12 stages / 30 full lessons / 30 published revision-1 history entries, zero drafts. SQL rollback checks covered draft isolation, immutable history, stale edit rejection, learner/anonymous denial, idempotent publish, append publication, invalid prerequisites and progress/Studio preservation.
+- Implementation commits `57758ae` and `4e018e2` pushed. Vercel deployment `dpl_7wBDrkyVaK8b7Stek8a6vdV1cetD` is READY / PROMOTED, exact commit `4e018e28f49ea8d75ad8989ff42d6b94a260e591`, production alias https://animation-academy-phi.vercel.app. Hosted `/app` redirected to login as expected. Hosted API fetch returned a tool fetch error: HTTP status unverified, not counted as a passed denial assertion. Real signed-in hosted curriculum acceptance remains unverified; do not infer it from SQL or intercepted browser tests.
+- PLAN30-02 **in_progress, partial 02A only**: actual Assessments/Progress view now separates knowledge self-check, workspace submission/review state, self-assessed completion, linked record/version evidence, missing historical evidence, shared/individual visibility, improvement feedback and stage practice counts. No mastery awarded; independent competency review explicitly unavailable. Persistent guarded review transitions, rubric scoring, milestone history and full cloud acceptance remain pending (02B/02C). No new lesson or practical project authored in this status-only increment; existing projects/rubrics are reused.
+- Latest checks: **44 unit tests PASS; typecheck PASS; production build PASS; 27 browser tests PASS** (full rerun, 4.6 minutes). An earlier browser run hit the 180-second command limit after 22 passing tests; full rerun used 360 seconds and passed all. Database browser tests use intercepted published fixtures, not real signed-in cloud sessions.
+- Exactly 30 major tasks preserved: 01/02 in progress, 03–30 pending; none claimed complete. Existing historical PRD stories and learner data retained.
+- Local latest production preview process: `animation-academy-f663bd9e`, port 3000. Task02 UI is local only until its commit is deployed. Next: finish Task01 signed-in acceptance when an authorized test session is available; continue Task02 guarded reviews/milestones without blocking independent work.
+
 # Tasks
 Master status: `prd.json`. Full requested scope is not complete.
 
@@ -44,3 +101,29 @@ Master status: `prd.json`. Full requested scope is not complete.
 AUTH-01 checkpoint: server session/auth pages, gated cloud adapter, guardian nickname controls, private media proxy, additive import and safe retry engine implemented. 23 unit / 20 browser tests pass; live SQL matrix and document guard tests pass. Browser auth form tests are mocked contracts, not live signup/session acceptance. Real registration/email recovery, authenticated cloud media/import and cross-device browser tests remain open. No activation flag was set.
 
 AUTH-01 email follow-up: custom SMTP chosen; controlled recipient approved in chat (not published here). Pending external step: configure SMTP credentials securely in the existing project dashboard. Current connectors cannot provision/write SMTP settings. Then verify real confirmation/recovery delivery before completing remaining hosted acceptance.
+
+## AUTH-01 — unblock the authenticated release lock
+- [x] Inspect current gate, cloud adapter, PR status and existing tests
+- [ ] Implement real per-session readiness checks, bounded failure UI and automatic entry after success
+- [ ] Re-run security/regression tests; verify known runtime defects in cloud adapter
+- [ ] Deploy exact branch revision and verify hosted anonymous boundaries; preserve truthful remaining acceptance
+
+- [x] Implement bounded account checks, session-bound receipt and failure/retry; 32 unit / 21 browser tests, typecheck/build pass.
+- [ ] Verify production deployment and actual signed-in readiness; recovery/second-device acceptance remains outstanding.
+
+- [x] Verify exact implementation production deployment READY/PROMOTED on canonical alias.
+- [ ] User-session readiness positive result and recovery/second-device acceptance.
+
+## Curriculum expansion — 2026-12-14
+- [x] Read actual 24 lessons, PRD, requirements, reader/resources/glossary/progress, Studio and database relationships; record four-way audit.
+- [ ] CURR-EXP-01 six substantive foundations, explicit sequence, visuals and preserved progress; tests.
+- [ ] CURR-EXP-02…15: DB curriculum/evidence; preparation; expanded core; prompt centre; environments; movement; audio/lip-sync; video; editing; manual pipeline; feature; business; glossary; full acceptance. See PRD and audit for scope.
+
+- [x] CURR-EXP-01: six full workshops integrated, explicit recommended sequence, original visuals, searchable added terms and versioned submitted-evidence linkage. 36 unit / 24 browser, typecheck/build pass; exact implementation deployed READY/PROMOTED.
+- [ ] Next CURR-EXP-02: database-published content reader plus full competency/assignment/shared milestone evidence (self-assessed links are not mastery). Remaining scope stays pending; see coverage ledger.
+
+## Ordered 30-task continuation
+- [x] Inspect current repo/PRD and live existing curriculum tables; confirmed no stage/lesson rows.
+- [x] Add exactly PLAN30-01…30 without replacing historical stories; docs/PLAN30.md is reporting ledger.
+- [ ] Task 01A–D: validated catalog, lossless database seed, drafts/revisions/trusted editorial workflow, published reader and live RLS/integration regressions.
+- [ ] Tasks 02–30 remain pending, not merely UI headings; execute priority order from PRD.

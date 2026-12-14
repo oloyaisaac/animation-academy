@@ -57,7 +57,14 @@ import {
   Trash2,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { stages, lessons, schedule, videos, tools } from "@/lib/curriculum";
+import {
+  stages as bundledStages,
+  lessons as bundledLessons,
+  recommendedLessons as bundledRecommendedLessons,
+  schedule,
+  videos,
+  tools,
+} from "@/lib/curriculum";
 import {
   modules,
   pipeline,
@@ -78,6 +85,12 @@ import {
   type StoredFile,
 } from "@/lib/storage";
 import World from "./World";
+import LearningStatus from "./LearningStatus";
+import Glossary from "./Glossary";
+import PreparationCentre from "./PreparationCentre";
+import type { PreparationState } from "@/lib/preparation";
+import EvidenceReviews from "./EvidenceReviews";
+import type { EvidenceReview } from "@/lib/learning-review";
 import {
   DEFAULT_THEME,
   readThemePreference,
@@ -85,7 +98,19 @@ import {
   type Theme,
 } from "@/lib/theme";
 
+import {
+  eligibleEvidence,
+  captureEvidence,
+  type PracticeEvidence,
+} from "@/lib/learning-evidence";
+
+import type { Catalog } from "@/lib/curriculum/catalog";
+import type { Lesson } from "@/lib/curriculum";
 type Progress = {
+  glossaryBookmarks?: string[];
+  preparation?: PreparationState;
+  evidenceReviews?: EvidenceReview[];
+  practiceEvidence?: Record<string, PracticeEvidence>;
   completed: string[];
   minutes: number;
   answers: Record<string, string>;
@@ -113,6 +138,7 @@ const initial: State = {
 };
 const iconMap: Record<string, LucideIcon> = {
   Dashboard: LayoutDashboard,
+  "Before you start": HelpCircle,
   "Learning roadmap": MapIcon,
   "Daily lessons": CalendarDays,
   "Resource library": Library,
@@ -141,6 +167,7 @@ const iconMap: Record<string, LucideIcon> = {
 };
 const academyNav = [
   "Dashboard",
+  "Before you start",
   "Learning roadmap",
   "Daily lessons",
   "Resource library",
@@ -155,7 +182,7 @@ const studioNav = [
   "Quality control",
   "publishing",
 ];
-const workspaceModule: Module = {
+const bundledWorkspaceModule: Module = {
   id: "workspace",
   title: "My workspace",
   singular: "learning project",
@@ -166,13 +193,13 @@ const workspaceModule: Module = {
       key: "stage",
       label: "Learning stage",
       type: "select",
-      options: stages.map((s) => `${s.id}. ${s.title}`),
+      options: bundledStages.map((s) => `${s.id}. ${s.title}`),
     },
     {
       key: "lesson",
       label: "Lesson",
       type: "select",
-      options: lessons.map((l) => `Day ${l.day}: ${l.title}`),
+      options: bundledLessons.map((l) => `Day ${l.day}: ${l.title}`),
     },
     {
       key: "category",
@@ -295,18 +322,35 @@ function FilePreview({ file }: { file: StoredFile }) {
 }
 export default function Academy({
   cloud,
+  curriculum,
 }: {
+  curriculum?: Catalog;
   cloud?: {
     initialState: State;
     onChange: (state: State) => void;
     names: Record<string, string>;
   };
 } = {}) {
+  const lessons = curriculum?.lessons || bundledLessons;
+  const stages = curriculum?.stages || bundledStages;
+  const recommendedLessons = curriculum
+    ? curriculum.order.map((id) => lessons.find((l) => l.id === id)!)
+    : bundledRecommendedLessons;
+  const workspaceModule: Module = {
+    ...bundledWorkspaceModule,
+    fields: bundledWorkspaceModule.fields.map((f) =>
+      f.key === "stage"
+        ? { ...f, options: stages.map((s) => `${s.id}. ${s.title}`) }
+        : f.key === "lesson"
+          ? { ...f, options: lessons.map((l) => `Day ${l.day}: ${l.title}`) }
+          : f,
+    ),
+  };
   const [state, setState] = useState<State>(cloud?.initialState || initial);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState("Dashboard");
   const [mode, setMode] = useState<"academy" | "studio">("academy");
-  const [day, setDay] = useState(1);
+  const [day, setDay] = useState(curriculum?.lessons[0]?.day || 1);
   const [search, setSearch] = useState("");
   const [mobile, setMobile] = useState(false);
   const [modal, setModal] = useState<{
@@ -378,10 +422,16 @@ export default function Academy({
   const learner = state.learner;
   const progress = state.profiles[learner];
   const next =
-    lessons.find((l) => !progress.completed.includes(l.id)) ||
+    recommendedLessons.find((l) => !progress.completed.includes(l.id)) ||
     lessons[lessons.length - 1];
-  const lesson = lessons[day - 1];
-  const stage = stages[lesson.stage - 1];
+  const lesson = lessons.find((l) => l.day === day) || lessons[0];
+  const stage = stages.find((s) => s.id === lesson.stage)!;
+  const sequenceIndex = recommendedLessons.findIndex((l) => l.id === lesson.id);
+  const evidenceOptions = eligibleEvidence(
+    state.records,
+    learner,
+    `Day ${lesson.day}: ${lesson.title}`,
+  );
   const pct = Math.round((progress.completed.length / lessons.length) * 100);
   const studio = mode === "studio";
   function nav(v: string) {
@@ -633,6 +683,50 @@ export default function Academy({
           </div>
         </header>
         <main id="main-content">
+          {view === "Before you start" && (
+            <PreparationCentre
+              value={progress.preparation}
+              onChange={(preparation) =>
+                updateProgress((p) => ({ ...p, preparation }))
+              }
+              onSaveEvidence={() => {
+                const existing = state.records.find(
+                  (r) =>
+                    r.kind === "workspace" &&
+                    r.preparationRecord === true &&
+                    r.owner === learner &&
+                    r.status === "Draft",
+                );
+                putRecord(
+                  saveRecord(existing, {
+                    kind: "workspace",
+                    title: "Before-you-start preparation evidence",
+                    preparationRecord: true,
+                    owner: learner,
+                    status: "Draft",
+                    notes: JSON.stringify(
+                      {
+                        readiness: progress.preparation ?? {
+                          checked: [],
+                          notes: "",
+                          route: "paper",
+                        },
+                        notice:
+                          "Self-reported preparation only. Add actual test outputs and restore observations before submitting.",
+                      },
+                      null,
+                      2,
+                    ),
+                  }),
+                );
+                notify(
+                  cloud
+                    ? "Preparation draft queued. Check cloud save status."
+                    : "Preparation evidence draft saved in My workspace.",
+                );
+              }}
+            />
+          )}
           {view === "Dashboard" && (
             <>
               <div className="page-heading">
@@ -885,7 +979,7 @@ export default function Academy({
                       <span style={{ width: `${pct}%` }} />
                     </div>
                     <span className="current-stage-name">
-                      {stages[next.stage - 1].title}
+                      {stages.find((s) => s.id === next.stage)?.title}
                     </span>
                   </section>
                   <section className="together-card">
@@ -960,7 +1054,13 @@ export default function Academy({
                 <BookOpen size={18} />
                 <span>
                   <b>
-                    {lessons.length} authored foundation lessons are available.
+                    {lessons.length}{" "}
+                    {curriculum ? "database-published" : "authored"} lessons are
+                    available
+                    {!curriculum
+                      ? " (24 introductions and 6 foundation workshops)"
+                      : ""}
+                    .
                   </b>{" "}
                   This is an initial teaching sequence, not the complete master
                   curriculum. Expanded lessons and resource research are still
@@ -1108,6 +1208,28 @@ export default function Academy({
                     <div className="prerequisite">
                       <b>Before you start</b>
                       <p>{lesson.prerequisites}</p>
+                      {curriculum && (
+                        <>
+                          <p>
+                            Published revision {curriculum.versions[lesson.id]}{" "}
+                            · Stable lesson ID: {lesson.id}
+                          </p>
+                          {curriculum.prerequisites[lesson.id]?.map((id) => (
+                            <button
+                              className="text-link"
+                              key={id}
+                              onClick={() =>
+                                openLesson(
+                                  lessons.find((l) => l.id === id)!.day,
+                                )
+                              }
+                            >
+                              Prerequisite:{" "}
+                              {lessons.find((l) => l.id === id)!.title}
+                            </button>
+                          ))}
+                        </>
+                      )}
                     </div>
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
@@ -1132,6 +1254,54 @@ export default function Academy({
                           </div>
                         </div>
                       </div>
+                    )}
+                    {lesson.workshop && (
+                      <>
+                        <h2>Observe an original example</h2>
+                        <p>{lesson.workshop.example}</p>
+                        <figure className="workshop-figure">
+                          <svg
+                            viewBox="0 0 350 175"
+                            role="img"
+                            aria-label={lesson.workshop.visual.caption}
+                          >
+                            <polyline
+                              points={lesson.workshop.visual.poses
+                                .map((p) => `${p.x},${p.y}`)
+                                .join(" ")}
+                              fill="none"
+                              stroke="currentColor"
+                              strokeDasharray="4 4"
+                            />
+                            {lesson.workshop.visual.poses.map((p) => (
+                              <g key={p.label}>
+                                <circle
+                                  cx={p.x}
+                                  cy={p.y}
+                                  r="7"
+                                  fill="currentColor"
+                                />
+                                <text
+                                  x={p.x}
+                                  y="162"
+                                  textAnchor="middle"
+                                  fill="currentColor"
+                                  fontSize="10"
+                                >
+                                  {p.label}
+                                </text>
+                              </g>
+                            ))}
+                          </svg>
+                          <figcaption>
+                            {lesson.workshop.visual.caption}
+                          </figcaption>
+                        </figure>
+                        <p>
+                          <strong>What to observe:</strong>{" "}
+                          {lesson.workshop.observe}
+                        </p>
+                      </>
                     )}
                     <h2>Words to keep</h2>
                     <dl className="terms-list">
@@ -1191,7 +1361,11 @@ export default function Academy({
                           {videos[0].creator} · {videos[0].duration} full video
                           · Link checked {videos[0].verified}
                         </p>
-                        <p>{videos[0].observe}</p>
+                        <p>
+                          {lesson.workshop
+                            ? `${lesson.workshop.segment}. ${lesson.workshop.observe}`
+                            : videos[0].observe}
+                        </p>
                       </>
                     ) : (
                       <div className="notice">
@@ -1245,12 +1419,31 @@ export default function Academy({
                     key={`${learner}-${lesson.id}`}
                     lesson={lesson}
                     completed={progress.completed.includes(lesson.id)}
-                    onComplete={(answer, reflection) => {
+                    evidenceOptions={evidenceOptions}
+                    savedEvidence={progress.practiceEvidence?.[lesson.id]}
+                    onComplete={(answer, reflection, evidenceId) => {
+                      const evidence = lesson.workshop
+                        ? captureEvidence(
+                            state.records,
+                            evidenceId || "",
+                            learner,
+                            lesson.id,
+                            `Day ${lesson.day}: ${lesson.title}`,
+                          )
+                        : undefined;
                       updateProgress((p) => ({
                         ...p,
                         completed: Array.from(
                           new Set([...p.completed, lesson.id]),
                         ),
+                        ...(evidence
+                          ? {
+                              practiceEvidence: {
+                                ...p.practiceEvidence,
+                                [lesson.id]: evidence,
+                              },
+                            }
+                          : {}),
                         answers: { ...p.answers, [lesson.id]: answer },
                         reflections: {
                           ...p.reflections,
@@ -1271,15 +1464,19 @@ export default function Academy({
                   <div className="lesson-pagination">
                     <button
                       className="btn outline"
-                      disabled={day === 1}
-                      onClick={() => openLesson(day - 1)}
+                      disabled={sequenceIndex === 0}
+                      onClick={() =>
+                        openLesson(recommendedLessons[sequenceIndex - 1].day)
+                      }
                     >
                       <ArrowLeft size={16} /> Previous lesson
                     </button>
                     <button
                       className="btn primary"
-                      disabled={day === lessons.length}
-                      onClick={() => openLesson(day + 1)}
+                      disabled={sequenceIndex === recommendedLessons.length - 1}
+                      onClick={() =>
+                        openLesson(recommendedLessons[sequenceIndex + 1].day)
+                      }
                     >
                       Next lesson <ArrowRight size={16} />
                     </button>
@@ -1477,37 +1674,16 @@ export default function Academy({
             </>
           )}
           {view === "Glossary" && (
-            <>
-              <PageHeading
-                eyebrow="THE LANGUAGE OF ANIMATION"
-                title="Big ideas, simply explained."
-                description="A growing glossary drawn from your daily lessons."
-              />
-              <SearchBox
-                value={search}
-                onChange={setSearch}
-                placeholder="Search a term…"
-              />
-              <div className="glossary-grid">
-                {Array.from(
-                  new Map(
-                    lessons.flatMap((l) => l.terms).map((t) => [t.term, t]),
-                  ).values(),
-                )
-                  .filter((t) =>
-                    (t.term + t.definition)
-                      .toLowerCase()
-                      .includes(search.toLowerCase()),
-                  )
-                  .sort((a, b) => a.term.localeCompare(b.term))
-                  .map((t) => (
-                    <div className="glossary-item" key={t.term}>
-                      <h3>{t.term}</h3>
-                      <p>{t.definition}</p>
-                    </div>
-                  ))}
-              </div>
-            </>
+            <Glossary
+              lessons={lessons}
+              search={search}
+              onSearch={setSearch}
+              bookmarks={progress.glossaryBookmarks ?? []}
+              onBookmarks={(glossaryBookmarks) =>
+                updateProgress((p) => ({ ...p, glossaryBookmarks }))
+              }
+              onOpen={openLesson}
+            />
           )}
           {view === "Research & tools" && (
             <>
@@ -1615,6 +1791,26 @@ export default function Academy({
                   )}
                 />
               </section>
+              <EvidenceReviews
+                lessons={lessons}
+                stages={stages}
+                records={state.records}
+                learner={learner}
+                reviews={progress.evidenceReviews ?? []}
+                onSave={(review) =>
+                  updateProgress((p) => ({
+                    ...p,
+                    evidenceReviews: [...(p.evidenceReviews ?? []), review],
+                  }))
+                }
+              />
+              <LearningStatus
+                lessons={lessons}
+                records={state.records}
+                progress={progress}
+                learner={learner}
+                onOpen={openLesson}
+              />
               <div className="content-card">
                 <h2>
                   {view === "Assessments"
@@ -2500,7 +2696,7 @@ export default function Academy({
                       downloadText(
                         "academy-curriculum.json",
                         JSON.stringify(
-                          { stages, lessons, videos, tools },
+                          curriculum || { stages, lessons, videos, tools },
                           null,
                           2,
                         ),
@@ -2608,6 +2804,14 @@ export default function Academy({
                 stored = await (cloud ? storeCloudFile(file) : storeFile(file));
               const saved = saveRecord(modal.record, {
                 ...values,
+                ...(isWorkspace
+                  ? {
+                      lessonId:
+                        lessons.find(
+                          (l) => values.lesson === `Day ${l.day}: ${l.title}`,
+                        )?.id ?? modal.record?.lessonId,
+                    }
+                  : {}),
                 ...(stored ? { file: stored } : {}),
                 owner: isWorkspace
                   ? view === "Shared workspace"
@@ -2890,14 +3094,19 @@ function LessonAssessment({
   lesson,
   completed,
   onComplete,
+  evidenceOptions = [],
+  savedEvidence,
 }: {
-  lesson: (typeof lessons)[number];
+  evidenceOptions?: RecordData[];
+  savedEvidence?: PracticeEvidence;
+  lesson: Lesson;
   completed: boolean;
-  onComplete: (a: string, r: string) => void;
+  onComplete: (a: string, r: string, evidenceId?: string) => void;
 }) {
   const [answer, setAnswer] = useState("");
   const [reflection, setReflection] = useState("");
   const [checks, setChecks] = useState([false, false, false]);
+  const [evidenceId, setEvidenceId] = useState("");
   const [error, setError] = useState("");
   return (
     <section className="content-card assessment-card">
@@ -2910,8 +3119,16 @@ function LessonAssessment({
             <h3>You’ve completed this lesson.</h3>
             <p>
               You made something, checked your understanding, and reflected on
-              your choices.
+              your choices. This is self-assessed completion, not certified
+              skill mastery.
             </p>
+            {savedEvidence && (
+              <p>
+                Portfolio evidence: {savedEvidence.recordTitle} · version{" "}
+                {savedEvidence.recordVersion} · {savedEvidence.review}. Original
+                record and revisions remain in your workspace.
+              </p>
+            )}
           </div>
         </div>
       ) : (
@@ -2957,17 +3174,53 @@ function LessonAssessment({
             />
           </label>
           <p className="caption">
-            Practical criteria are self-assessed in this preview. Reviewer
-            grading and cloud submissions are not enabled yet.
+            Practical criteria are self-assessed, not independently graded.
+            Workspace records follow this session’s local or cloud saving mode;
+            wait for cloud save confirmation when signed in. Watching a video
+            alone never demonstrates mastery.
           </p>
           {error && (
             <p className="error" role="alert">
               {error}
             </p>
           )}
+          {lesson.workshop && (
+            <label className="form-label">
+              Submitted practical evidence
+              <select
+                value={evidenceId}
+                onChange={(e) => setEvidenceId(e.target.value)}
+              >
+                <option value="">
+                  Select your submitted workspace project…
+                </option>
+                {evidenceOptions.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.title} · v{r.version}
+                    {r.owner === "shared" ? " · shared exercise" : ""}
+                  </option>
+                ))}
+              </select>
+              <small>
+                Create a project in My workspace (or Shared workspace), choose
+                this lesson and status Submitted, save your study, then return
+                here. A linked submission records practice, not independent
+                reviewer approval.
+              </small>
+            </label>
+          )}
           <button
             className="btn primary"
             onClick={() => {
+              if (
+                lesson.workshop &&
+                !evidenceOptions.some((r) => r.id === evidenceId)
+              ) {
+                setError(
+                  "Submit and select practical evidence for this lesson before completing it.",
+                );
+                return;
+              }
               if (!validateCompletion(answer, lesson.answer, checks)) {
                 setError(
                   "Check your answer and confirm all three practical criteria. The hint explains the expected concept.",
@@ -2980,7 +3233,7 @@ function LessonAssessment({
                 );
                 return;
               }
-              onComplete(answer, reflection);
+              onComplete(answer, reflection, evidenceId);
               setError("");
             }}
           >

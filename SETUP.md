@@ -54,3 +54,11 @@ Email blocker verified against official Supabase documentation on 2026-12-14: ht
 
 ### Secure SMTP activation step
 Open https://supabase.com/dashboard/project/wqzuukeolaayqljaskqb/auth/smtp . Configure the chosen transactional provider’s SMTP host, port, username, password and verified sender directly in the dashboard, never in chat or Git. The connected Gmail mailbox is not a reusable SMTP credential. The current Supabase connector cannot write SMTP fields. After saving, report that setup is ready so delivery and account-flow verification can proceed with the controlled recipient already approved in conversation. No confirmation bypass or gate activation is needed for this setup.
+
+
+### 2026-12-14 activation follow-up
+Authenticated `/app` now runs real bounded cloud/storage readiness checks rather than a manual release flag. A tiny private diagnostic file is retained per account; learning documents are round-tripped without content changes. No curriculum/schema migration is required. See docs/TEST_REPORT.md for evidence and remaining recovery/cross-device acceptance limitations.
+
+
+## Curriculum expansion checkpoint (2026-12-14)
+30 authored lessons: 24 preserved introductions and six Stage 1 foundation workshops. In Learning roadmap / Daily lessons choose Days 25–30, or follow Next after Day 2; display labels are stable IDs, not mandatory calendar days. New workshops require a Submitted project for that lesson in My workspace or Shared workspace, then selection in the lesson assessment. Self-assessed evidence is not mastery. Original records and Experimental promotion remain intact. Full audit, dated sources and remaining fifteen-subject scope are in docs/CURRICULUM_AUDIT.md, docs/CURRICULUM_RESEARCH_2026-12-14.md and docs/CURRICULUM_EXPANSION_SCOPE.md. Database content delivery and advanced courses remain open.

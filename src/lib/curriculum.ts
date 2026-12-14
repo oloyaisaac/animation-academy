@@ -1,3 +1,4 @@
+import { foundationWorkshops } from "./foundation-workshops";
 export const stages = [
   {
     id: 1,
@@ -384,7 +385,7 @@ const units = [
     "Distribution|Making a finished work available to an audience.;Content calendar|A schedule of planned releases.;Engagement|Audience interactions such as comments or likes.",
   ],
 ];
-export const lessons = units.map((u, i) => ({
+const introductoryLessons = units.map((u, i) => ({
   id: `day-${i + 1}`,
   day: i + 1,
   stage: Math.floor(i / 2) + 1,
@@ -431,6 +432,38 @@ export const lessons = units.map((u, i) => ({
   video: i < 2 ? "uDqjIdI4bF4" : null,
   next: i < units.length - 1 ? `day-${i + 2}` : null,
 }));
+export type Workshop = (typeof foundationWorkshops)[number];
+export type Lesson = (typeof introductoryLessons)[number] & {
+  workshop?: Workshop;
+};
+// Day labels 1–24 remain stable for saved workspace selections and assessments.
+export const lessons: Lesson[] = [
+  ...introductoryLessons,
+  ...foundationWorkshops.map((w, i) => ({
+    ...w,
+    day: 25 + i,
+    stage: 1,
+    workshop: w,
+    submission: `Save the numbered drawings or playback, A/B versions, annotated chart and reflection in My workspace as “Day ${25 + i}: ${w.title}”. Set status Submitted when ready. Link that record in this lesson’s assessment. Paper work may be photographed or described in detailed notes. Retain originals; promotion to Studio creates an Experimental copy, not approval.`,
+    reading:
+      w.id === "foundation-pendulum"
+        ? "https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/introduction.html"
+        : "https://docs.krita.org/en/user_manual/animation.html",
+    video: "uDqjIdI4bF4",
+    next: null,
+  })),
+];
+export const recommendedLessonIds = [
+  "day-1",
+  "day-2",
+  ...foundationWorkshops.map((w) => w.id),
+  ...introductoryLessons.slice(2).map((l) => l.id),
+];
+export const recommendedLessons = recommendedLessonIds.map((id) =>
+  lessons.find((l) => l.id === id)!,
+);
+for (let i = 0; i < recommendedLessons.length; i++)
+  recommendedLessons[i].next = recommendedLessons[i + 1]?.id || null;
 export const videos = [
   {
     id: "uDqjIdI4bF4",
