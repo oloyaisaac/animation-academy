@@ -1,0 +1,42 @@
+# Agent state — 2026-12-14
+
+## Repository
+- Repository: https://github.com/oloyaisaac/animation-academy
+- Current fixed branch: `arena/3ac9111c-animation-academy`.
+- Base: `3753f0e032c538bbb5b6ec405203bc6ff69e0052`.
+- Initial repository had only README; continued it without changing unrelated projects.
+- Requirements and PRD were created/committed before implementation. `prd.json` is master status. Full master scope **not complete**.
+
+## Working application
+Next.js/React/TypeScript/Tailwind. Browser-local Academy and separate Production Studio are implemented. 24 authored foundation lessons, 12 stages, 1 verified educational video. Local progress/assessments/workspaces, Studio forms, search/filter, revisions, approved lock, QC, Kanban/deadline view, media upload/preview/download, experimental learning promotion. Details in README and test report.
+
+Final Arena preview: production server on `0.0.0.0:3000`, launched with `npm run start`. Keep it running. `npm run build` rebuilds local output; restart the server if testing a newer runtime build. Browser metadata in localStorage; binary media in IndexedDB. These are not private multi-user accounts or cloud persistence.
+
+## Tests
+Latest unit run: 10/10 passed (including hosted fail-closed gate).
+Latest full browser run: 8/8 passed (before the hosted-only gate, which does not change local Academy logic); includes actual original WAV/WebM upload/playback and video download.
+TypeScript and production builds passed. npm production audit: 0 vulnerabilities reported.
+Run browser tests against the production server, `npm run test:e2e`. Browser runtime libraries are automatically extracted from npm-bundled Chromium. No secrets required. Full security/auth/live collaboration tests remain pending.
+
+## Cloud infrastructure (not wired to UI)
+Supabase dedicated free project: `animation-academy`, `wqzuukeolaayqljaskqb`, eu-north-1. Six-table foundation migration applied. All six RLS-enabled, 9 public policies, 0 anonymous policies. Private 40 MB Storage bucket `academy-private`. Public signup disabled, no learner accounts created, no invitations sent. No keys/passwords saved in code or environment files. Do not use or modify the unrelated pre-existing Supabase projects.
+
+Applied SQL in `supabase/migrations/202612140001_foundation.sql`. Proposed full schema is an **unapplied design** under `docs/design/full-cloud-schema-draft.sql`; it includes duplicate foundation definitions and MUST NOT be blindly applied. Convert missing entities to incremental migrations and audit every reference/permission.
+
+Vercel Hobby project `prj_QLQqAQrxgpS2bRSoh7IcLID2vEch`, team `team_SFjuHxhZ17dp5VyBYj2OUaMH`. Git linked to this repo; deployments explicitly use the current Arena branch, never main.
+
+First deployment `dpl_6FJCtNjMPPzfNpbEguCVwJzsPWXX` from `e74ca38` reached READY. Its immutable URL requires Vercel login, but the generated production alias unexpectedly served the Academy without login. No learner data was present or transmitted to cloud. Do not trust the default Hobby protection to secure all aliases.
+
+Correction: hosted builds (`VERCEL=1`) render only a private-setup gate, with no public bypass. This is NOT functional learner authentication. Source commit `756a7afad013d822ff788857648fd95bc7e6a1b2`; corrective deployment `dpl_EUWWuCSXCfU6UVU1BNLHAMHGmGPp`. Corrective deployment reached READY; a fresh external fetch verified the production alias now shows only the private-setup gate. Plain repeated retrievals had cached the earlier page; the fresh verification query returned the corrected response. URL: https://animation-academy-phi.vercel.app . Immutable corrective URL: https://animation-academy-6q140aw2k-isaacvendeta1-3089s-projects.vercel.app . Last verification status is in docs/COMPLETION_REPORT.md.
+
+## Next concrete iteration
+1. Corrective production gate verified. Preserve the fail-closed behaviour until real authentication passes tests.
+2. Implement invitation-based adult auth, server access control, guardian profiles and real signout/session expiry. Do not remove hosted gate before tests pass. Intended account recipient was not supplied; do not infer one from connected apps.
+3. Review/apply incremental normalized Studio/learning schemas, then an authenticated data/storage adapter. Do not migrate local data silently.
+4. Cross-user RLS/storage tests, shared membership/revocation tests, safe grading and reviewer-only feedback.
+5. Expand the 24 introductory lessons to genuinely complete curriculum depth; research all remaining history/styles/tools/rights and verify stage-specific videos.
+6. Finish structured series/season relationships, proper reference/voice history linkage, visual storyboard export/reordering and all acceptance workflows under cloud persistence.
+7. Accessibility/contrast/Safari/mobile/security audits and full hosted end-to-end verification.
+
+## Safety
+Flow official documentation requires age 18+. Younger learner uses original paper/offline planning and shared directing; no account-age bypass. No automatic publishing, voice imitation, paid services, learner personal information, or copyrighted downloadable assets added.

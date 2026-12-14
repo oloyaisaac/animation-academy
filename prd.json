@@ -1,0 +1,440 @@
+{
+  "name": "Animation Academy \u2014 Learn. Create. Animate.",
+  "version": 1,
+  "created": "2026-12-14",
+  "source": "requirement_file.md",
+  "stories": [
+    {
+      "id": "FOUND-01",
+      "description": "Inspect environment and preserve requirements",
+      "priority": "P0",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Repository inspected; requirements and persistent documents exist"
+      ],
+      "testing_requirements": [
+        "Inspect git status and parse PRD"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "RES-01",
+      "description": "Research animation and production sources",
+      "priority": "P0",
+      "dependencies": [
+        "FOUND-01"
+      ],
+      "acceptance_criteria": [
+        "Dated authoritative sources with teaching implications"
+      ],
+      "testing_requirements": [
+        "Review source URLs and claims"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "RES-02",
+      "description": "Verify AI tools, age restrictions, free tiers and rights",
+      "priority": "P0",
+      "dependencies": [
+        "RES-01"
+      ],
+      "acceptance_criteria": [
+        "Document capabilities, accounts, devices, limits, rights and date"
+      ],
+      "testing_requirements": [
+        "Open official sources; never infer rights"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "APP-01",
+      "description": "Responsive application shell and accessible navigation",
+      "priority": "P0",
+      "dependencies": [
+        "FOUND-01"
+      ],
+      "acceptance_criteria": [
+        "Academy and Studio have separate navigation; mobile usable"
+      ],
+      "testing_requirements": [
+        "Build, typecheck and browser navigation tests"
+      ],
+      "status": "completed",
+      "evidence": "Production build, 8 Chromium browser tests including 390px navigation; 1440px screenshot reviewed."
+    },
+    {
+      "id": "AUTH-01",
+      "description": "Private Supabase authentication and learner profiles",
+      "priority": "P0",
+      "dependencies": [
+        "DB-01"
+      ],
+      "acceptance_criteria": [
+        "Registration/login/logout, guardian-controlled younger profile, unauthorized access blocked"
+      ],
+      "testing_requirements": [
+        "Positive/negative auth and invitation tests"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "DB-01",
+      "description": "Relational database and private Storage policies",
+      "priority": "P0",
+      "dependencies": [
+        "FOUND-01"
+      ],
+      "acceptance_criteria": [
+        "Academy and studio entities with RLS and membership isolation"
+      ],
+      "testing_requirements": [
+        "Apply migrations; cross-user and storage tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Dedicated free project; six foundation tables and private bucket applied, RLS structural checks pass. Expanded schema is unapplied design; frontend adapter and cross-user tests pending."
+    },
+    {
+      "id": "LEARN-01",
+      "description": "Structured daily lesson reader and explicit completion",
+      "priority": "P0",
+      "dependencies": [
+        "APP-01"
+      ],
+      "acceptance_criteria": [
+        "120-minute schedule; differentiated instruction; completion gated by assessment"
+      ],
+      "testing_requirements": [
+        "Reader navigation and completion tests"
+      ],
+      "status": "completed",
+      "evidence": "120-minute schedule, adult/young reader, explicit self-assessed completion and reflection gate tested locally. Cloud progress belongs to PROG-01."
+    },
+    {
+      "id": "CUR-01",
+      "description": "Complete researched 12-stage daily curriculum",
+      "priority": "P0",
+      "dependencies": [
+        "RES-01",
+        "RES-02",
+        "LEARN-01"
+      ],
+      "acceptance_criteria": [
+        "Multiple detailed lessons per stage with all 25 fields and worked examples"
+      ],
+      "testing_requirements": [
+        "Content schema validation and editorial review"
+      ],
+      "status": "in_progress",
+      "evidence": "24 authored foundation lessons across 12 stages. Comprehensive teaching depth and topic expansion remain incomplete."
+    },
+    {
+      "id": "RES-03",
+      "description": "Verified video and learning materials library",
+      "priority": "P0",
+      "dependencies": [
+        "RES-01"
+      ],
+      "acceptance_criteria": [
+        "Working actual videos; title, creator, reason, observations and verified duration where possible"
+      ],
+      "testing_requirements": [
+        "Verify links and embeds"
+      ],
+      "status": "in_progress",
+      "evidence": "1 verified AlanBeckerTutorials video, 24:03; official metadata retrieved. Other lesson-specific videos pending."
+    },
+    {
+      "id": "PROG-01",
+      "description": "Individual persisted progress and assessments",
+      "priority": "P0",
+      "dependencies": [
+        "AUTH-01",
+        "LEARN-01"
+      ],
+      "acceptance_criteria": [
+        "Resume, actual study time, scores, skills and explicit completion"
+      ],
+      "testing_requirements": [
+        "Two-user persistence and grading tests"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "WORK-01",
+      "description": "Personal and shared assignment workspaces",
+      "priority": "P0",
+      "dependencies": [
+        "AUTH-01",
+        "DB-01"
+      ],
+      "acceptance_criteria": [
+        "Private uploads/downloads, notes, submissions, feedback, shared permissions"
+      ],
+      "testing_requirements": [
+        "Upload/download/isolation tests"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "STU-01",
+      "description": "Production projects, series, seasons and episodes",
+      "priority": "P0",
+      "dependencies": [
+        "APP-01",
+        "DB-01"
+      ],
+      "acceptance_criteria": [
+        "CRUD and related entity retrieval across multiple projects"
+      ],
+      "testing_requirements": [
+        "Create/reload/edit project and episode"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-02",
+      "description": "Versioned character bible and searchable references",
+      "priority": "P0",
+      "dependencies": [
+        "STU-01"
+      ],
+      "acceptance_criteria": [
+        "All requested identity fields; approved designs immutable; version history"
+      ],
+      "testing_requirements": [
+        "Version preservation, tagging and retrieval tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-03",
+      "description": "Episode scripts and revision history",
+      "priority": "P0",
+      "dependencies": [
+        "STU-01"
+      ],
+      "acceptance_criteria": [
+        "Save script/dialogue/synopsis with series/season/episode links"
+      ],
+      "testing_requirements": [
+        "Save and retrieve revisions"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-04",
+      "description": "Ordered scenes and storyboard panels with export",
+      "priority": "P0",
+      "dependencies": [
+        "STU-03"
+      ],
+      "acceptance_criteria": [
+        "Scene details, panel timing/camera/dialogue, reorder and export"
+      ],
+      "testing_requirements": [
+        "Reorder persistence and export tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-05",
+      "description": "Versioned prompt library and templates",
+      "priority": "P0",
+      "dependencies": [
+        "STU-01"
+      ],
+      "acceptance_criteria": [
+        "Copy/retrieve/search prompts and settings with asset associations"
+      ],
+      "testing_requirements": [
+        "Clipboard and revision tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-06",
+      "description": "Generated image/video library",
+      "priority": "P0",
+      "dependencies": [
+        "STU-01",
+        "DB-01"
+      ],
+      "acceptance_criteria": [
+        "Private upload/preview/download, metadata, approval, versions"
+      ],
+      "testing_requirements": [
+        "Media upload/playback/version tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-07",
+      "description": "Voice and audio library",
+      "priority": "P0",
+      "dependencies": [
+        "STU-06"
+      ],
+      "acceptance_criteria": [
+        "Character voice identity, audio previews and versions"
+      ],
+      "testing_requirements": [
+        "Audio upload/playback/download tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-08",
+      "description": "Episode assembly and final exports",
+      "priority": "P0",
+      "dependencies": [
+        "STU-04",
+        "STU-06"
+      ],
+      "acceptance_criteria": [
+        "Ordered approved clips, edit status, vertical/horizontal exports and subtitles"
+      ],
+      "testing_requirements": [
+        "Assembly retrieval and upload tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-09",
+      "description": "Tasks, Kanban and chronological view",
+      "priority": "P0",
+      "dependencies": [
+        "STU-01"
+      ],
+      "acceptance_criteria": [
+        "Assignees, deadlines, blocked state and production pipeline"
+      ],
+      "testing_requirements": [
+        "Create/update/reorder tasks"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-10",
+      "description": "Episode quality checks and approval gate",
+      "priority": "P0",
+      "dependencies": [
+        "STU-01"
+      ],
+      "acceptance_criteria": [
+        "Cannot approve/publish until all required checks complete"
+      ],
+      "testing_requirements": [
+        "Gate unit and end-to-end tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-11",
+      "description": "Publishing record management",
+      "priority": "P0",
+      "dependencies": [
+        "STU-10"
+      ],
+      "acceptance_criteria": [
+        "Platform, URL, title, date, metrics; no auto-publishing"
+      ],
+      "testing_requirements": [
+        "Validation and persistence tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "STU-12",
+      "description": "Promote exercises into experimental production assets",
+      "priority": "P1",
+      "dependencies": [
+        "WORK-01",
+        "STU-06"
+      ],
+      "acceptance_criteria": [
+        "Provenance preserved; approval remains separate"
+      ],
+      "testing_requirements": [
+        "Promotion provenance tests"
+      ],
+      "status": "in_progress",
+      "evidence": "Browser-local module implemented; full relational cloud integration and requirement-specific production acceptance remain pending. See docs/TEST_REPORT.md."
+    },
+    {
+      "id": "ADMIN-01",
+      "description": "Curriculum maintenance and backups",
+      "priority": "P1",
+      "dependencies": [
+        "CUR-01"
+      ],
+      "acceptance_criteria": [
+        "Structured repository content, validation and editing workflow"
+      ],
+      "testing_requirements": [
+        "Schema tests"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "QA-01",
+      "description": "Critical automated/browser/security tests",
+      "priority": "P0",
+      "dependencies": [
+        "APP-01"
+      ],
+      "acceptance_criteria": [
+        "Build and critical learning/studio flows pass; mobile/accessibility checked"
+      ],
+      "testing_requirements": [
+        "Record exact commands and outcomes"
+      ],
+      "status": "in_progress",
+      "evidence": "10 unit/content/server-gate and 8 browser tests passed. Actual local WAV/WebM playback tested. Authentication, cross-user security and hosted learner-flow tests remain open."
+    },
+    {
+      "id": "DEP-01",
+      "description": "Private Vercel deployment and environment setup",
+      "priority": "P0",
+      "dependencies": [
+        "AUTH-01",
+        "QA-01"
+      ],
+      "acceptance_criteria": [
+        "Deploy current branch, no secrets committed, verify production URL"
+      ],
+      "testing_requirements": [
+        "HTTP and browser production checks"
+      ],
+      "status": "in_progress",
+      "evidence": "Corrective Vercel deployment READY and fresh production-alias fetch verified private-setup gate. Interactive Academy is intentionally locked online until learner auth exists; full production acceptance incomplete."
+    },
+    {
+      "id": "DOC-01",
+      "description": "Setup, schema, curriculum and factual handoff",
+      "priority": "P0",
+      "dependencies": [
+        "FOUND-01"
+      ],
+      "acceptance_criteria": [
+        "All requested documents accurately show tested and pending work"
+      ],
+      "testing_requirements": [
+        "Review documents against implementation"
+      ],
+      "status": "completed"
+    }
+  ],
+  "delivery_status": "working_browser_local_release_not_complete"
+}
