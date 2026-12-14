@@ -1,0 +1,20 @@
+# Animation Academy requirements
+Recorded 2026-12-14. Source: user's master project prompt and mandatory Production Studio addendum.
+
+Build Animation Academy — Learn. Create. Animate. for an adult beginner and a 13-year-old learning together for 120 minutes daily. Preserve separate progress, differentiated instruction, shared practice, submissions, feedback, private files, structured curriculum, and clear next actions.
+
+## Required scope
+- Twelve progressive stages covering fundamentals, styles, storytelling, characters, storyboards, AI images, consistency, AI video, acting/audio, editing, production, branding.
+- Multiple substantive lessons per stage. Each daily lesson has all 25 requested instructional fields, research-backed references, mixed assessments, practical completion criteria and 120-minute activity plan.
+- Verified video library, readings, tools with dated limits/rights/age/device information, glossary, worksheets and research library.
+- Authenticated learner profiles; isolated progress, projects, submissions, files and notes; shared projects with explicit membership.
+- Separate Production Studio: projects/series/seasons, versioned character bible and references, episodes/scripts/revisions, ordered scenes and storyboard panels, reusable versioned prompts, generated clips, audio, assembly metadata/final uploads, tasks/Kanban/timeline, quality gate, publishing records. No automatic publishing. No implied in-browser NLE.
+- Relational Supabase/Postgres migrations, RLS, private Storage, protected curriculum, secure environment, Next.js/TypeScript/Tailwind, Vercel hosting.
+- Tested auth, persistence, access control, uploads/downloads, navigation, responsive design and production URL.
+- Persistent project files and truthful story statuses. Commit progress to current branch only. No purchases, destructive operations or publishing private information.
+
+## Safety
+Google Flow official help checked 2026-12-14 requires age 18+. Younger track must not use restricted accounts. Original creations only; study famous productions without redistributing copyrighted assets. No voice cloning without permission. No public learner comparisons or unnecessary personal data.
+
+## Delivery rule
+A browser-local preview is not a deployed, authenticated, cloud-backed academy. Pending requirements stay open in prd.json, the master source of truth. No completion claim without corresponding evidence.
