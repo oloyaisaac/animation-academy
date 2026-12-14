@@ -20,6 +20,7 @@ Master status: `prd.json`. Full requested scope is not complete.
 - [ ] Complete comprehensive curriculum depth and all required subjects
 - [ ] Verify lesson-specific videos and tool alternatives/rights
 - [ ] Real assignment feedback, rubrics, mixed assessments and secure grading
-- [ ] Test actual audio/video playback uploads, positive publication record, storyboard export and task drag/drop
+- [x] Test actual original WAV/WebM upload and playback, plus video download
+- [ ] Positive publication record, visual storyboard export and task drag/drop acceptance
 - [ ] Full accessibility/contrast, Safari/mobile and security review
 - [ ] Verify private hosted application after Vercel deployment

@@ -29,7 +29,7 @@ Implement invitation-controlled adult authentication and guardian-managed learne
 For ordinary local work, an installed Playwright browser can replace the bundled executable configuration. The current tests are Chromium/Linux-specific; Safari/iOS have not been tested.
 
 ## Hosting
-Vercel project `animation-academy` (`prj_QLQqAQrxgpS2bRSoh7IcLID2vEch`) was created under the authorized Hobby team. Git repository linked. Default Vercel authentication protection retained (`all_except_custom_domains`); no custom domain configured. This is hosting protection, not learner authentication.
+Vercel project `animation-academy` (`prj_QLQqAQrxgpS2bRSoh7IcLID2vEch`) was created under the authorized Hobby team. Git repository linked. Default Vercel authentication protection retained (`all_except_custom_domains`), but verification found it did NOT protect the generated production alias. Hosted builds now fail closed with an application-level private-setup screen until real learner authentication exists. Do not assume the Hobby default provides complete protection.
 
 Deploy the current Arena branch only; do not switch to or push main. Production verification status and exact URLs are recorded in `AGENT_STATE.md` and `docs/COMPLETION_REPORT.md`. Do not disable protection to obtain an unauthenticated verification result.
 

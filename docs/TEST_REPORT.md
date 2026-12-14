@@ -2,7 +2,7 @@
 
 ## Passed
 - `npm run typecheck`: TypeScript, no errors.
-- `npm test`: **9/9 unit/content tests**. Twelve stages and multiple substantive lessons; daily schedule =120 minutes; lesson sequence; completion gate; version preservation; approved asset immutability; episode checklist gate; HTTPS publication URL validation; Studio modules and actual video metadata.
+- `npm test`: **9/10 unit/content tests**. Twelve stages and multiple substantive lessons; daily schedule =120 minutes; lesson sequence; completion gate; version preservation; approved asset immutability; episode checklist gate; HTTPS publication URL validation; Studio modules and actual video metadata.
 - `npm run build`: Next.js optimized production build succeeded.
 - `npm run test:e2e`: **8/8 browser tests**, Chromium against the local production server. See `tests/e2e/academy.spec.ts`.
   1. Dashboard/roadmap/daily navigation and incomplete assessment rejection; no page errors in that flow.
@@ -35,3 +35,5 @@ A passing local suite does not prove cloud security or final delivery. Final hos
 
 ## Hosting privacy correction
 The first deployment reached READY and its immutable URL redirected to Vercel SSO, but a generated production alias unexpectedly served the Academy publicly. No learner data was present or sent to the cloud. Hosted builds were changed to fail closed with a private-setup gate until real auth is implemented. This is not a functional authenticated deployment. See the latest AGENT_STATE.md for follow-up verification.
+
+Corrective deployment reached READY. A fresh external production-alias fetch verified only the private-setup screen. No full hosted learner workflow is claimed. Hosted gate unit test passed; total unit tests are 10.

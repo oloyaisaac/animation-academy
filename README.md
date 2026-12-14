@@ -1,6 +1,6 @@
 # Animation Academy — Learn. Create. Animate.
 
-A working **browser-local first release**, with separate Learning Academy and Animation Production Studio navigation. **The full master project is not complete.** See `prd.json` for remaining requirements and `AGENT_STATE.md` for the exact handoff.
+A working **browser-local first release** (available in the Arena live preview), with separate Learning Academy and Animation Production Studio navigation. **The full master project is not complete.** See `prd.json` for remaining requirements and `AGENT_STATE.md` for the exact handoff.
 
 ## Implemented and browser-tested
 - Responsive dashboard and 12-stage roadmap; 24 authored introductory lessons with 120-minute schedules.
@@ -11,6 +11,8 @@ A working **browser-local first release**, with separate Learning Academy and An
 - Search and project/status filters; uploads and media previews; downloads; revision snapshots; locked approved records; new draft versions.
 - Task Kanban and deadline ordering, episode quality gate, publication records (no automatic publishing), storyboard plan export.
 - One verified educational YouTube resource, official tool sources, original worksheets and original SVG illustration.
+
+Hosted builds deliberately show a private-setup lockout until real authentication is implemented. This avoids exposing the Academy through an unprotected production alias. See `docs/COMPLETION_REPORT.md`.
 
 ## Important limitations
 Browser profiles **are not authentication**. Data is held in localStorage and files in IndexedDB on one browser/device. Anyone with that browser can switch profiles. Do not use this preview for sensitive learner data or as the only copy of important assets. Metadata backup excludes files.
@@ -34,7 +36,7 @@ npm test
 # With the app running on port 3000:
 npm run test:e2e
 ```
-9 unit/content tests and 8 Chromium browser tests passed on 2026-12-14. Build passed. See `docs/TEST_REPORT.md` for test scope and explicit exclusions.
+10 unit/content tests and 8 Chromium browser tests passed on 2026-12-14. Build passed. See `docs/TEST_REPORT.md` for test scope and explicit exclusions.
 
 ## Layout
 - `src/components/Academy.tsx`: Academy and Studio views, editors and learner workflow.

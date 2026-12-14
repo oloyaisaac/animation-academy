@@ -10,4 +10,6 @@
 - Verified 1 actual YouTube video (Alan Becker, 24:03) and retrieved official Flow/Krita/Blender sources. Documented Flow 18+ restriction.
 - Provisioned dedicated free Supabase project and applied six-table RLS foundation plus private 40 MB bucket; disabled public signup. Frontend cloud integration remains pending.
 - Created protected Vercel project; hosting verification tracked separately.
-- Passed 9 unit/content tests, 8 browser tests, TypeScript and production build. Recorded limits rather than claiming full acceptance.
+- Passed 10 unit/content tests, 8 browser tests, TypeScript and production build. Recorded limits rather than claiming full acceptance.
+
+- Added and passed hosted fail-closed gate unit test (10 unit tests total). Corrective Vercel deployment reached READY; fresh production-alias retrieval verified the private-setup screen. Full hosted learner authentication remains incomplete.
