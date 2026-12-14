@@ -18,3 +18,9 @@ Google Flow official help checked 2026-12-14 requires age 18+. Younger track mus
 
 ## Delivery rule
 A browser-local preview is not a deployed, authenticated, cloud-backed academy. Pending requirements stay open in prd.json, the master source of truth. No completion claim without corresponding evidence.
+
+## 2026-12-14 — Dark-first design update (UI-DARK-01)
+Make the existing Academy and Production Studio deliberately charcoal/dark by default, without rebuilding the app or altering authentication, storage, curriculum or production workflows. Centralize background/surface/elevation/text/border/accent/status/input/focus/hover tokens. Audit every screen, overlay, form, empty/error state and private-setup page. Use one restrained accent, readable contrast and comfortable long-session reading. Keep light mode optional with explicit persisted preference; initialize the correct theme before paint without a white flash. Run all existing tests plus default/persistence tests, production build, desktop/mobile audits, and actual deployment verification. Preserve the hosted privacy gate.
+
+## 2026-12-14 — AUTH-01 cloud continuation
+Implement real email/password Supabase auth (registration, login/logout, session refresh, recovery/reset, account settings), guardian-controlled adult/young nicknames with independent learning data and shared authorized Studio work. Use existing foundation plus reviewed incremental migrations, RLS and private media. Persist all existing module records/history and learner progress; expose server-confirmed save/failure/retry with concurrency protection. Review local imports, preserve originals, detect duplicates/conflicts, verify files, export backups, never automatically delete local data. Test live authorization, cross-device persistence, media and hosted flows before enabling the authenticated hosted application. Preserve existing PRD and fail-closed gate until verified.

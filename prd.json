@@ -71,12 +71,21 @@
         "DB-01"
       ],
       "acceptance_criteria": [
-        "Registration/login/logout, guardian-controlled younger profile, unauthorized access blocked"
+        "Registration/login/logout, guardian-controlled younger profile, unauthorized access blocked",
+        "Email/password signup, login/logout, recovery/reset and refresh-persistent protected sessions; account settings",
+        "Guardian-owned nicknamed adult/young learners, private independent progress, no child email",
+        "Server-confirmed cloud saves, optimistic concurrency, safe retry, authenticated private media",
+        "Reviewable additive local import with duplicate/conflict detection, preserved history/files and no automatic deletion",
+        "Live auth, cross-device, RLS, Storage and hosted acceptance must pass before privacy gate removal"
       ],
       "testing_requirements": [
-        "Positive/negative auth and invitation tests"
+        "Positive/negative auth and invitation tests",
+        "Full existing regression plus auth/session/recovery/CSRF tests, cloud synchronization, migration, RLS role matrix and private media permissions"
       ],
-      "status": "pending"
+      "status": "in_progress",
+      "evidence": "Gated implementation: server-validated HttpOnly cookie sessions/auth endpoints and dark account forms, protected /app and /account, guardian nickname management. Additive Supabase adapter and live rolled-back RLS/Storage-metadata/retry/revision tests pass. 23 unit / 20 browser tests pass; form contracts are mocked, not proof of real registration/email/session/cross-device acceptance. SMTP/test-recipient/live hosted browser checks pending. CLOUD_AUTH_VERIFIED remains unset and hosted privacy gate retained.",
+      "deployment_evidence": "Gated source 87b70509c79c4efd90254722cfb2b582ab5158a6 deployed to production dpl_8r4vcmUkR6H1Enm5XAYj4QksHbSU READY. Fresh external /login renders login, unauthenticated /app redirects to /login, / retains private gate. Hosted API reader could not retrieve /api/cloud (no HTTP status evidence); local API denial tests pass. Real authenticated hosted/browser/email/cross-device acceptance remains blocked, not completed.",
+      "email_setup_status": "User chose the recommended custom-SMTP path and supplied an approved controlled recipient in chat. Do not publish the address in this public repository. Connected Gmail tools cannot provision SMTP credentials; connected Supabase auth-update tool does not expose SMTP settings. Secure dashboard SMTP configuration is required before real email verification can proceed. Confirmation and privacy gate remain enabled."
     },
     {
       "id": "DB-01",
@@ -92,7 +101,7 @@
         "Apply migrations; cross-user and storage tests"
       ],
       "status": "in_progress",
-      "evidence": "Dedicated free project; six foundation tables and private bucket applied, RLS structural checks pass. Expanded schema is unapplied design; frontend adapter and cross-user tests pending."
+      "evidence": "Foundation plus additive cloud_adapter, qualify_project_asset_scope and owner_upsert_visibility applied. Existing projects reused; one new studio_records table retains module documents/history, learner progress JSONB and account revision CAS. Live role-matrix tests pass with rolled-back fixtures. Fully normalized domain expansion and actual Storage API binary tests remain pending."
     },
     {
       "id": "LEARN-01",
@@ -434,6 +443,28 @@
         "Review documents against implementation"
       ],
       "status": "completed"
+    },
+    {
+      "id": "UI-DARK-01",
+      "description": "Make the entire existing Academy and Studio dark by default with consistent accessible theme tokens",
+      "priority": "P0",
+      "dependencies": [
+        "APP-01"
+      ],
+      "acceptance_criteria": [
+        "Default charcoal theme covers all Academy/Studio views, forms, overlays, media chrome, empty/error states and hosted private-setup screen",
+        "Explicit light preference remains available and persists; dark initializes before first paint, including unavailable/corrupt storage",
+        "Existing learning, progress, Studio, media, revisions and QC workflows remain unchanged",
+        "Production build, all unit/browser tests and desktop/mobile theme/contrast checks pass",
+        "Current branch deployed and actual hosted interface visually/computed-style verified without removing the private gate"
+      ],
+      "testing_requirements": [
+        "Theme unit tests, preference/reload and blocked-storage tests",
+        "Desktop/mobile route and overlay audit for bright backgrounds and text/input contrast",
+        "Run all existing tests, typecheck and build; verify hosted screen after deployment"
+      ],
+      "status": "in_progress",
+      "verification_notes": "Implementation deployed from bbd908691cfca7dbbe9ef7fb78ffe6f90d1384ff; Vercel dpl_BzXRVSZ4n3GdSjYxpavf61qjreNV READY. 15 unit/16 browser tests, typecheck/build pass. External fresh fetch confirms private gate. Hosted visual/computed-style verification blocked by sandbox ERR_CONNECTION_CLOSED; remains in_progress, not fully accepted."
     }
   ],
   "delivery_status": "working_browser_local_release_not_complete"

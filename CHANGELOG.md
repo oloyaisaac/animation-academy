@@ -13,3 +13,20 @@
 - Passed 10 unit/content tests, 8 browser tests, TypeScript and production build. Recorded limits rather than claiming full acceptance.
 
 - Added and passed hosted fail-closed gate unit test (10 unit tests total). Corrective Vercel deployment reached READY; fresh production-alias retrieval verified the private-setup screen. Full hosted learner authentication remains incomplete.
+
+### UI-DARK-01 — default-dark design
+- Centralized semantic dark/light palettes, layered charcoal surfaces, peach accent, status/input/focus/media tokens across Academy and Studio; original media colours preserved.
+- Added prepaint dark fallback, independent persistent optional light preference, dark missing-page screen and themed private setup gate. Learner records, uploads, revision/QC rules and cloud boundary unchanged.
+- Passed 15 unit tests, 16 browser tests, typecheck and production build; desktop/mobile surface audits and populated editor/history/task/error checks included. Hosted verification tracked below after deployment.
+
+- Dark app commit bbd9086 deployed to production (READY); fresh external fetch verified private gate. Hosted visual/computed-style inspection remains blocked by sandbox network restrictions and is explicitly pending in PRD.
+
+### AUTH-01 — gated server/cloud checkpoint
+- Added Supabase server auth/session endpoints, dark account/recovery pages, HttpOnly cookie refresh and protected routes, guardian-managed learner nicknames.
+- Applied additive cloud record/progress schema with RLS, atomic revision CAS/idempotent retry, preserved histories/approval/QC guards. Fixed policy issues found by live negative tests.
+- Added private media proxy, server-confirmed save indicators and explicit additive local-import review/verification; originals never automatically deleted.
+- Configured public project connection and confirmation-required signup/production callbacks. Privacy gate remains; live auth/email/cross-device/Storage verification not complete.
+- Passed 23 unit tests, 20 browser tests (auth forms mocked; denial paths real), typecheck/build, live rolled-back SQL role matrix and document guards. Documented remaining 4MB cloud upload limit, non-durable offline edits, normalized domain/shared-editing gaps.
+- Hardened local import detection for notes/reflections-only learner work and verified duplicate detection ignores added cloud-location metadata while upload retries still check original bytes. Unit suite now 23/23.
+
+- Recorded user choice of custom SMTP and approved test recipient without publishing the address. Inspected connector capabilities; secure SMTP dashboard configuration remains an external prerequisite. No credentials requested or test emails sent in this follow-up.

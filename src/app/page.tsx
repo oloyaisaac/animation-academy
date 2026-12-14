@@ -30,6 +30,11 @@ export default function Page() {
               page.
             </span>
           </div>
+          <nav className="auth-links" aria-label="Adult account setup">
+            <a href="/login">Adult sign-in</a>
+            <a href="/register">Create adult account</a>
+            <a href="/forgot-password">Password recovery</a>
+          </nav>
           <p className="caption">
             The browser-local working release can be reviewed in the authorized
             Arena live preview. This page is not a completed academy deployment.
