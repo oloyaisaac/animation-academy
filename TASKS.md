@@ -1,3 +1,9 @@
+## Exact Task04 taxonomy reconciliation — 2026-12-14
+
+Renewed assignment supplied exact18 category names. Updated existing glossary categories to those names with a semantic adapter for existing authored content, not new term identities: Animation fundamentals, Movement and physics, Character design, Storytelling, Storyboarding, Cinematography, Background art, AI prompting, Image generation, Video generation, Character acting, Audio, Lip-sync, Editing,2D animation,3D animation,Production,Film business. All108 definitions/details/examples, original senses, lesson associations and stable bookmark IDs retained. Each category has substantive authored entries. No new lessons/projects needed in this reconciliation.
+
+60 unit/integration PASS, typecheck/build PASS,4 focused glossary/workshop browser tests PASS. No new failures. Task04 taxonomy acceptance is now satisfied; remaining hosted signed-in acceptance remains explicitly unverified. Preview animation-academy-c4196165. Proceed to independent Task05 library extension while the unavailable authorized hosted browser session is documented, not fabricated.
+
 ## PLAN30 reconciliation and Task01 integration — 2026-12-14 (latest)
 
 Re-read the renewed30-task assignment and current repository. Exactly30 existing PLAN30 stories retained, with all historical stories preserved; no duplicate registration. Task01 increment adds a shared production delivery response and executes the real005 migration and exact seed in embedded PostgreSQL through authenticated RLS/RPC into that response. All30 complete lesson documents match by stable ID; delivery order matches explicit catalog order. Tests cover empty catalog, hidden draft, stale edit, immutable history, idempotent publish, learner/anonymous denial, TRUNCATE revoke,503 sanitization/no bundled fallback, and unchanged learner/Studio fixture contents. These are embedded integration tests, not live hosted sign-in.

@@ -911,8 +911,8 @@
         },
         {
           "id": "04C",
-          "description": "Reconcile exact category taxonomy, complete editorial coverage and verify hosted signed-in bookmarks",
-          "status": "pending"
+          "description": "Exact18 requested category taxonomy reconciled and tested; hosted signed-in bookmarks acceptance remains unavailable",
+          "status": "in_progress"
         }
       ],
       "evidence": [
@@ -920,7 +920,8 @@
         "108 glossary entries;18 term-specific detailed entries;Resolution senses preserved",
         "56 unit/integration,30 browser,typecheck,build PASS",
         "Completed90 remaining legacy term-specific detail/examples; all108 current entries have bespoke teaching",
-        "Final56 unit/integration and30 browser tests PASS after exact-name precedence correction"
+        "Final56 unit/integration and30 browser tests PASS after exact-name precedence correction",
+        "Exact requested18 category names reconciled without changing stable term IDs;60 unit/integration and4 focused browser tests PASS"
       ]
     },
     {

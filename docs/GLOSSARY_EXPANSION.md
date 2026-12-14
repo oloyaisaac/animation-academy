@@ -21,3 +21,7 @@ Task04 remains open for reconciling the precise requested category taxonomy and 
 ## Verification
 
 56 unit/integration tests PASS; typecheck and production build PASS; full30 browser tests PASS. Preservation test checks every original definition/sense and lesson association, no duplicate IDs/dangling related-term or lesson links and no input mutation. UI tests cover search, filter, saving/refresh, separate young state, actual lesson navigation and no completion credit. Existing workshop glossary search/accessibility contract preserved. Initial checks caught the Resolution homonym and an accessible-search-name regression; later full-detail search exposed two exact-search regressions (incidental detail mentions). All corrected before final passing suites. Source review of current AI/commercial services remains a later dedicated task, not inferred from glossary content.
+
+## Exact category reconciliation
+
+The renewed assignment supplied the exact18 categories. The runtime category registry now matches those names exactly, with dedicated Storyboarding/Cinematography,2D/3D,Production/Film business filters. A semantic adapter preserves existing editorial data and all stable term IDs/bookmarks. A regression asserts the exact requested category list and substantive coverage in every category. Earlier taxonomy caveats above are superseded; hosted signed-in saved-term acceptance remains unverified.

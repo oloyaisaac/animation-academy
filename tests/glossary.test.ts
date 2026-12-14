@@ -92,3 +92,32 @@ test("published catalog changes affect glossary links and bookmarks never change
   validateState(state);
   assert.deepEqual(state.profiles.adult.completed, []);
 });
+
+test("category names exactly match the renewed Task04 acceptance taxonomy", () => {
+  assert.deepEqual(
+    [...glossaryCategories],
+    [
+      "Animation fundamentals",
+      "Movement and physics",
+      "Character design",
+      "Storytelling",
+      "Storyboarding",
+      "Cinematography",
+      "Background art",
+      "AI prompting",
+      "Image generation",
+      "Video generation",
+      "Character acting",
+      "Audio",
+      "Lip-sync",
+      "Editing",
+      "2D animation",
+      "3D animation",
+      "Production",
+      "Film business",
+    ],
+  );
+  const entries = buildGlossary(lessons);
+  assert.equal(entries.length, 108);
+  assert.equal(entries.find((e) => e.term === "Exposure")?.id, "term:exposure");
+});
