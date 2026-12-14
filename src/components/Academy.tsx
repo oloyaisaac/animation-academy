@@ -1,5 +1,7 @@
 "use client";
 import StoryLab from "./StoryLab";
+import DesignStudies from "./DesignStudies";
+import { designStudyNotes } from "@/lib/design-studies";
 import { storyEvidenceNotes } from "@/lib/story-lab";
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
@@ -1277,6 +1279,35 @@ export default function Academy({
                           episode
                             ? "Pilot draft saved in Studio Episode scripts; not approved."
                             : "Story evidence draft saved in My workspace; add your original work.",
+                        );
+                      }}
+                    />
+                    <DesignStudies
+                      lessonId={lesson.id}
+                      onDraft={(study) => {
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === "workspace" &&
+                            r.owner === learner &&
+                            r.designStudy === study.id &&
+                            r.status === "Draft",
+                        );
+                        putRecord(
+                          saveRecord(existing, {
+                            kind: "workspace",
+                            title: `Design study: ${study.title}`,
+                            owner: learner,
+                            status: "Draft",
+                            designStudy: study.id,
+                            lessonId: lesson.id,
+                            lesson: `Day ${lesson.day}: ${lesson.title}`,
+                            notes: existing?.notes ?? designStudyNotes(study),
+                          }),
+                        );
+                        notify(
+                          cloud
+                            ? "Design evidence draft queued; check cloud save status."
+                            : "Design evidence draft saved in My workspace.",
                         );
                       }}
                     />
