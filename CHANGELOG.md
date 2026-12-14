@@ -26,4 +26,5 @@
 - Applied additive cloud record/progress schema with RLS, atomic revision CAS/idempotent retry, preserved histories/approval/QC guards. Fixed policy issues found by live negative tests.
 - Added private media proxy, server-confirmed save indicators and explicit additive local-import review/verification; originals never automatically deleted.
 - Configured public project connection and confirmation-required signup/production callbacks. Privacy gate remains; live auth/email/cross-device/Storage verification not complete.
-- Passed 21 unit tests, 20 browser tests (auth forms mocked; denial paths real), typecheck/build, live rolled-back SQL role matrix and document guards. Documented remaining 4MB cloud upload limit, non-durable offline edits, normalized domain/shared-editing gaps.
+- Passed 23 unit tests, 20 browser tests (auth forms mocked; denial paths real), typecheck/build, live rolled-back SQL role matrix and document guards. Documented remaining 4MB cloud upload limit, non-durable offline edits, normalized domain/shared-editing gaps.
+- Hardened local import detection for notes/reflections-only learner work and verified duplicate detection ignores added cloud-location metadata while upload retries still check original bytes. Unit suite now 23/23.

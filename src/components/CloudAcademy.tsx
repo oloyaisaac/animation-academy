@@ -8,6 +8,7 @@ import {
   collectFileIds,
   validateState,
   canonical,
+  hasLocalWork,
 } from "@/lib/cloud/model";
 import { CloudSync, type SyncStatus } from "@/lib/cloud/sync";
 import {
@@ -85,17 +86,7 @@ export default function CloudAcademy() {
       if (raw) {
         const s = JSON.parse(raw);
         validateState(s);
-        if (
-          s.records.length ||
-          s.profiles.adult.completed.length ||
-          s.profiles.young.completed.length ||
-          s.profiles.adult.minutes ||
-          s.profiles.young.minutes ||
-          Object.keys(s.profiles.adult.answers).length ||
-          Object.keys(s.profiles.young.answers).length ||
-          collectFileIds(s).length
-        )
-          setLocal(s);
+        if (hasLocalWork(s)) setLocal(s);
       }
     } catch {
       setError(

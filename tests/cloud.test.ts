@@ -5,6 +5,7 @@ import {
   mergeProgress,
   collectFileIds,
   validateState,
+  hasLocalWork,
   type AcademyState,
 } from "../src/lib/cloud/model";
 import { CloudSync, type SaveRequest } from "../src/lib/cloud/sync";
@@ -122,4 +123,27 @@ test("conflict never silently overwrites other-device changes", async () => {
   sync.enqueue(state());
   await tick();
   assert.equal(calls, 1);
+});
+
+test("notes-only or reflection-only local progress is offered for migration", () => {
+  const s = state();
+  assert.equal(hasLocalWork(s), false);
+  s.profiles.young.reflections = { lesson1: "Original reflection" };
+  assert.equal(hasLocalWork(s), true);
+  s.profiles.young = progress();
+  s.profiles.adult.notes = { lesson2: "Original note" };
+  assert.equal(hasLocalWork(s), true);
+});
+test("reimport identifies cloud file-location metadata as the same stable record", () => {
+  const a = state(),
+    b = state();
+  const file = {
+    id: "file1",
+    name: "Original.png",
+    type: "image/png",
+    size: 3,
+  };
+  a.records = [{ ...record, file }];
+  b.records = [{ ...record, file: { ...file, cloudPath: "owner/file1" } }];
+  assert.equal(reviewImport(a, b).duplicates.length, 1);
 });

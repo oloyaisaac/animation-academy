@@ -49,7 +49,7 @@ Latest clean run: `npm test` 15/15; `npm run test:e2e` 16/16 (3.2 minutes), `npm
 - Next: open the production alias in a browser with Vercel network access and inspect gate at desktop/mobile sizes, confirm charcoal backgrounds/light text, no white loading frame and explicit stored light preference. Do not remove gate to test hosted learner workflows.
 
 ## AUTH-01 checkpoint — 2026-12-14 (not full acceptance)
-- `npm run typecheck`, `npm test` **21/21**, `npm run build`: passed.
+- `npm run typecheck`, `npm test` **23/23**, `npm run build`: passed.
 - Clean full `npm run test:e2e`: **20/20** (all 16 previous tests + 4 auth/API contract tests).
 - New unit tests: additive migration review/duplicate/conflict handling, learner overwrite refusal, historical file enumeration, MIME/size checks, uncertain retry operation reuse and cross-device conflict blocking.
 - Auth browser form success/error/loading/network tests intercept responses: they are **UI contract tests, not live auth/email proof**. Actual server checks deny anonymous `/api/cloud`, `/api/files`, `/api/auth`, redirect protected pages to login and reject cross-origin writes.

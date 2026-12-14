@@ -83,7 +83,7 @@
         "Full existing regression plus auth/session/recovery/CSRF tests, cloud synchronization, migration, RLS role matrix and private media permissions"
       ],
       "status": "in_progress",
-      "evidence": "Gated implementation: server-validated HttpOnly cookie sessions/auth endpoints and dark account forms, protected /app and /account, guardian nickname management. Additive Supabase adapter and live rolled-back RLS/Storage-metadata/retry/revision tests pass. 21 unit / 20 browser tests pass; form contracts are mocked, not proof of real registration/email/session/cross-device acceptance. SMTP/test-recipient/live hosted browser checks pending. CLOUD_AUTH_VERIFIED remains unset and hosted privacy gate retained."
+      "evidence": "Gated implementation: server-validated HttpOnly cookie sessions/auth endpoints and dark account forms, protected /app and /account, guardian nickname management. Additive Supabase adapter and live rolled-back RLS/Storage-metadata/retry/revision tests pass. 23 unit / 20 browser tests pass; form contracts are mocked, not proof of real registration/email/session/cross-device acceptance. SMTP/test-recipient/live hosted browser checks pending. CLOUD_AUTH_VERIFIED remains unset and hosted privacy gate retained."
     },
     {
       "id": "DB-01",

@@ -41,4 +41,4 @@ Master status: `prd.json`. Full requested scope is not complete.
 - [ ] Full regression and live auth/RLS/storage/cross-device tests
 - [ ] Deploy and verify before replacing hosted privacy gate
 
-AUTH-01 checkpoint: server session/auth pages, gated cloud adapter, guardian nickname controls, private media proxy, additive import and safe retry engine implemented. 21 unit / 20 browser tests pass; live SQL matrix and document guard tests pass. Browser auth form tests are mocked contracts, not live signup/session acceptance. Real registration/email recovery, authenticated cloud media/import and cross-device browser tests remain open. No activation flag was set.
+AUTH-01 checkpoint: server session/auth pages, gated cloud adapter, guardian nickname controls, private media proxy, additive import and safe retry engine implemented. 23 unit / 20 browser tests pass; live SQL matrix and document guard tests pass. Browser auth form tests are mocked contracts, not live signup/session acceptance. Real registration/email recovery, authenticated cloud media/import and cross-device browser tests remain open. No activation flag was set.

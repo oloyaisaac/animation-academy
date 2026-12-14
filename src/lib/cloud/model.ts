@@ -131,3 +131,20 @@ export function collectFileIds(value: unknown): string[] {
   visit(value);
   return [...ids];
 }
+
+export function hasLocalWork(state: AcademyState): boolean {
+  const populated = (value: unknown): boolean =>
+    Array.isArray(value)
+      ? value.length > 0
+      : value !== null && typeof value === "object"
+        ? Object.keys(value).length > 0
+        : typeof value === "number"
+          ? value > 0
+          : typeof value === "string"
+            ? value.length > 0
+            : false;
+  return (
+    state.records.length > 0 ||
+    Object.values(state.profiles).some((p) => Object.values(p).some(populated))
+  );
+}
