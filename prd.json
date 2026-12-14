@@ -881,8 +881,8 @@
         },
         {
           "id": "04B",
-          "description": "Term-specific editorial explanations/examples across18 categories;18 entries implemented,90 remain contextual",
-          "status": "in_progress"
+          "description": "Term-specific editorial explanations/examples for all108 current entries across18 configured categories",
+          "status": "complete"
         },
         {
           "id": "04C",
@@ -893,7 +893,9 @@
       "evidence": [
         "docs/GLOSSARY_EXPANSION.md",
         "108 glossary entries;18 term-specific detailed entries;Resolution senses preserved",
-        "56 unit/integration,30 browser,typecheck,build PASS"
+        "56 unit/integration,30 browser,typecheck,build PASS",
+        "Completed90 remaining legacy term-specific detail/examples; all108 current entries have bespoke teaching",
+        "Final56 unit/integration and30 browser tests PASS after exact-name precedence correction"
       ]
     },
     {

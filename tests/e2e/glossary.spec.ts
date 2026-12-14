@@ -28,6 +28,13 @@ test("glossary filters, saves per learner, follows related terms and opens actua
     .getByText("Detailed explanation & example", { exact: true })
     .click();
   await expect(glossary).toContainText("six drawings held two frames each");
+  await glossary.getByRole("button", { name: "FPS", exact: true }).click();
+  await expect(
+    glossary.getByRole("heading", { name: "FPS", exact: true }),
+  ).toBeVisible();
+  await glossary
+    .getByText("Detailed explanation & example", { exact: true })
+    .click();
   await glossary
     .getByRole("button", { name: "What makes a picture move?", exact: true })
     .click();

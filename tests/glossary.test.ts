@@ -34,7 +34,7 @@ test("original glossary definitions and all lesson associations survive additive
       assert.ok(lessons.some((l) => l.id === id));
   }
 });
-test("eighteen topic categories have original detailed example entries, without claiming legacy detail complete", () => {
+test("all current entries have original term-specific detail and examples across eighteen categories", () => {
   const entries = buildGlossary(lessons);
   assert.equal(glossaryCategories.length, 18);
   for (const category of glossaryCategories)
@@ -47,7 +47,15 @@ test("eighteen topic categories have original detailed example entries, without 
           e.example.length > 50,
       ),
     );
-  assert.ok(entries.some((e) => !e.authoredDetail));
+  assert.ok(
+    entries.every(
+      (e) =>
+        e.authoredDetail &&
+        e.detail.length > 150 &&
+        e.example.length > 50 &&
+        e.related.length > 0,
+    ),
+  );
 });
 test("published catalog changes affect glossary links and bookmarks never change completion", () => {
   const changed = lessons.map((l, i) =>

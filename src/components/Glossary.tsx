@@ -20,8 +20,12 @@ export default function Glossary({
   const [category, setCategory] = useState("All categories");
   const [savedOnly, setSaved] = useState(false);
   const entries = useMemo(() => buildGlossary(lessons), [lessons]);
+  const exact = entries.find(
+    (e) => e.term.toLowerCase() === search.trim().toLowerCase(),
+  );
   const filtered = entries.filter(
     (e) =>
+      (!exact || e.id === exact.id) &&
       (category === "All categories" || category === e.category) &&
       (!savedOnly || bookmarks.includes(e.id)) &&
       [
@@ -81,8 +85,10 @@ export default function Glossary({
         <p role="status">
           {filtered.length} terms shown.{" "}
           {entries.filter((e) => e.authoredDetail).length} entries have new
-          term-specific detail; other entries retain the original definition
-          with linked lesson context. Editorial expansion is ongoing.
+          term-specific detail.{" "}
+          {entries.some((e) => !e.authoredDetail)
+            ? "Some entries retain their original definition with labelled lesson context while awaiting editorial expansion."
+            : "Every current entry has a detailed explanation and original example; future vocabulary will be reviewed separately."}
         </p>
       </div>
       {!filtered.length && (

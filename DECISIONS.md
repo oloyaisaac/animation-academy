@@ -1,3 +1,7 @@
+## 2026-12-14 — Complete current glossary coverage and deterministic exact search
+
+Authored term-specific explanations and original examples for all108 current entries; retain contextual fallback only for future unenriched published vocabulary. Keep both meanings of homonyms with their original lesson references. Prefer exact normalized-name search to incidental textual mentions; otherwise search the complete educational text. Related terms can share category or a lesson, never point to missing entries.
+
 ## 2026-12-14 — Preserve glossary meanings and distinguish contextual from authored detail
 
 Build vocabulary from supplied published lessons, with stable normalized term IDs, all original senses and explicit related lesson IDs. Homonyms must not overwrite each other. Add original detailed educational entries without replacing adequate definitions. Label remaining legacy entries as lesson context, not complete bespoke editorial work. Saved terms are per-learner study reminders and never count as demonstrated skills. No invented future lesson links. See docs/GLOSSARY_EXPANSION.md.

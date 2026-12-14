@@ -1,3 +1,4 @@
+import { glossaryDetails } from "./glossary-details";
 import type { Lesson } from "./curriculum";
 export const glossaryCategories = [
   "Animation fundamentals",
@@ -248,13 +249,28 @@ export function buildGlossary(lessons: Lesson[]): GlossaryEntry[] {
       ],
     });
   }
+  for (const [term, category, detail, example] of glossaryDetails) {
+    const entry = map.get(termId(term));
+    if (entry)
+      Object.assign(entry, {
+        detail,
+        example,
+        category: glossaryCategories[category],
+        authoredDetail: true,
+      });
+  }
   const entries = [...map.values()];
   for (const entry of entries) {
     entry.related = Array.from(
       new Set([
         ...entry.related,
         ...entries
-          .filter((e) => e.id !== entry.id && e.category === entry.category)
+          .filter(
+            (e) =>
+              e.id !== entry.id &&
+              (e.category === entry.category ||
+                e.lessonIds.some((id) => entry.lessonIds.includes(id))),
+          )
           .map((e) => e.id),
       ]),
     )
