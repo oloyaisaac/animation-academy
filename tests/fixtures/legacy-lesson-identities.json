@@ -1,0 +1,146 @@
+[
+  {
+    "id": "day-1",
+    "day": 1,
+    "stage": 1,
+    "title": "What makes a picture move?"
+  },
+  {
+    "id": "day-2",
+    "day": 2,
+    "stage": 1,
+    "title": "A bouncing ball that feels alive"
+  },
+  {
+    "id": "day-3",
+    "day": 3,
+    "stage": 2,
+    "title": "A world of animation styles"
+  },
+  {
+    "id": "day-4",
+    "day": 4,
+    "stage": 2,
+    "title": "Study the method, not the character"
+  },
+  {
+    "id": "day-5",
+    "day": 5,
+    "stage": 3,
+    "title": "A character wants something"
+  },
+  {
+    "id": "day-6",
+    "day": 6,
+    "stage": 3,
+    "title": "Write a short episode script"
+  },
+  {
+    "id": "day-7",
+    "day": 7,
+    "stage": 4,
+    "title": "A silhouette with personality"
+  },
+  {
+    "id": "day-8",
+    "day": 8,
+    "stage": 4,
+    "title": "Build your first character bible"
+  },
+  {
+    "id": "day-9",
+    "day": 9,
+    "stage": 5,
+    "title": "Tell the story in six panels"
+  },
+  {
+    "id": "day-10",
+    "day": 10,
+    "stage": 5,
+    "title": "Continuity and the timed animatic"
+  },
+  {
+    "id": "day-11",
+    "day": 11,
+    "stage": 6,
+    "title": "Write a controllable image prompt"
+  },
+  {
+    "id": "day-12",
+    "day": 12,
+    "stage": 6,
+    "title": "Environments, references and selection"
+  },
+  {
+    "id": "day-13",
+    "day": 13,
+    "stage": 7,
+    "title": "Define what must never change"
+  },
+  {
+    "id": "day-14",
+    "day": 14,
+    "stage": 7,
+    "title": "Review twenty variations"
+  },
+  {
+    "id": "day-15",
+    "day": 15,
+    "stage": 8,
+    "title": "Direct one simple motion"
+  },
+  {
+    "id": "day-16",
+    "day": 16,
+    "stage": 8,
+    "title": "Select clips like an editor"
+  },
+  {
+    "id": "day-17",
+    "day": 17,
+    "stage": 9,
+    "title": "Act before you animate"
+  },
+  {
+    "id": "day-18",
+    "day": 18,
+    "stage": 9,
+    "title": "A clear two-character conversation"
+  },
+  {
+    "id": "day-19",
+    "day": 19,
+    "stage": 10,
+    "title": "Build a 30–60 second episode"
+  },
+  {
+    "id": "day-20",
+    "day": 20,
+    "stage": 10,
+    "title": "Export, subtitles and quality review"
+  },
+  {
+    "id": "day-21",
+    "day": 21,
+    "stage": 11,
+    "title": "A repeatable production pipeline"
+  },
+  {
+    "id": "day-22",
+    "day": 22,
+    "stage": 11,
+    "title": "Introduce Krita and Blender gradually"
+  },
+  {
+    "id": "day-23",
+    "day": 23,
+    "stage": 12,
+    "title": "An original brand with clear ownership"
+  },
+  {
+    "id": "day-24",
+    "day": 24,
+    "stage": 12,
+    "title": "Publish responsibly and plan ahead"
+  }
+]

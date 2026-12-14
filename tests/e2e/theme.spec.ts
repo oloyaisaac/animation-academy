@@ -61,7 +61,7 @@ test("legacy implicit light state migrates without losing learner work", async (
   await page.goto("/");
   await expectDark(page);
   await page.getByRole("button", { name: "My progress", exact: true }).click();
-  await expect(page.getByText("1 / 24", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 / 30", { exact: true })).toBeVisible();
   await expect(page.getByText("17 min", { exact: true })).toBeVisible();
   await page.reload();
   await expectDark(page);

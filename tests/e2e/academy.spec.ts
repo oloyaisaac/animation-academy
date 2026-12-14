@@ -14,7 +14,7 @@ test("dashboard navigation and truthful empty progress", async ({ page }) => {
     page.getByRole("heading", { name: "Your creative learning roadmap" }),
   ).toBeVisible();
   await expect(
-    page.getByText("24 authored foundation lessons are available."),
+    page.getByText("30 authored lessons are available (24 introductions and 6 foundation workshops)."),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Daily lessons", exact: false })
@@ -62,13 +62,13 @@ test("complete lesson, persist progress and isolate younger profile", async ({
   ).toBeVisible();
   await page.reload();
   await page.getByRole("button", { name: "My progress", exact: true }).click();
-  await expect(page.getByText("1 / 24", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 / 30", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await page
     .getByRole("button", { name: /Young creator Explorer track/ })
     .click();
   await page.getByRole("button", { name: "My progress", exact: true }).click();
-  await expect(page.getByText("0 / 24", { exact: true })).toBeVisible();
+  await expect(page.getByText("0 / 30", { exact: true })).toBeVisible();
 });
 test("create project, episode and script; preserve revisions and QC gate", async ({
   page,

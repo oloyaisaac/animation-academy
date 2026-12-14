@@ -4615,3 +4615,8 @@ code {
   border: 1px solid var(--border);
   border-radius: 12px;
 }
+
+/* Original workshop diagrams inherit the current theme and remain readable on mobile. */
+.workshop-figure { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; }
+.workshop-figure svg { display: block; width: 100%; max-width: 620px; height: auto; }
+.workshop-figure figcaption { font-size: .875rem; line-height: 1.6; }
