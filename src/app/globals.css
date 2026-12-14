@@ -4645,3 +4645,7 @@ code {
 .verified-resources select { min-width: 0; max-width: 100%; }
 .verified-resources .text-link { display: block; text-align: left; white-space: normal; margin-top: .6rem; }
 .verified-resources details { margin: 1rem 0; }
+
+.story-lab { min-width: 0; overflow-wrap: anywhere; }
+.story-lab .btn { white-space: normal; max-width: 100%; height: auto; text-align: left; }
+.story-lab article { margin: 1.5rem 0; }

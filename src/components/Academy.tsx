@@ -1,4 +1,6 @@
 "use client";
+import StoryLab from "./StoryLab";
+import { storyEvidenceNotes } from "@/lib/story-lab";
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
   ArrowUpRight,
@@ -1234,6 +1236,50 @@ export default function Academy({
                         </>
                       )}
                     </div>
+                    <StoryLab
+                      lessonId={lesson.id}
+                      onDraft={(study, episode) => {
+                        const kind = episode ? "episodes" : "workspace";
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === kind &&
+                            r.owner === learner &&
+                            r.storyStudy === study.id &&
+                            r.status === "Draft",
+                        );
+                        putRecord(
+                          saveRecord(existing, {
+                            kind,
+                            title: episode
+                              ? "Original pilot — screenplay draft"
+                              : `Story study: ${study.title}`,
+                            owner: learner,
+                            status: "Draft",
+                            storyStudy: study.id,
+                            lessonId: lesson.id,
+                            lesson: `Day ${lesson.day}: ${lesson.title}`,
+                            ...(episode
+                              ? {
+                                  script:
+                                    existing?.script ??
+                                    "TITLE: [Your original pilot]\n\nEXT. [LOCATION] – [TIME]\n[Write visible opening action, escalating attempts, a decisive choice and a complete ending.]",
+                                  concept: existing?.concept ?? "",
+                                  notes: storyEvidenceNotes(study),
+                                }
+                              : {
+                                  notes:
+                                    existing?.notes ??
+                                    storyEvidenceNotes(study),
+                                }),
+                          }),
+                        );
+                        notify(
+                          episode
+                            ? "Pilot draft saved in Studio Episode scripts; not approved."
+                            : "Story evidence draft saved in My workspace; add your original work.",
+                        );
+                      }}
+                    />
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
                     <h2>Let’s look a little closer</h2>

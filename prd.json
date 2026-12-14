@@ -965,9 +965,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: audited existing day-5/day-6 introductions and Studio episodes schema. Added four substantial supplemental studies within existing lesson navigation: concepts/arcs, scene turns/dialogue/comedy/suspense, episode/season/feature structure, complete original pilot assignment/formatting/revision. Differentiated practice, self-checks and evidence criteria; versioned workspace and Studio episode drafts preserve learner work. 64 tests/typecheck/build PASS; four focused browser PASS after fixing mobile button overflow and test navigation selectors. No completed learner pilot or hosted positive acceptance claimed. Supplemental content is not a new published DB lesson revision; human review workflow still uses existing Studio/evidence tools."
     },
     {
       "id": "PLAN30-07",
