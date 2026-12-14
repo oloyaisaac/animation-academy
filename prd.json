@@ -825,9 +825,31 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_steps": [
+        {
+          "id": "03A",
+          "description": "Audit existing prerequisites/tools/settings; implement eight practical preparation units with differentiated practice and dated sources",
+          "status": "complete"
+        },
+        {
+          "id": "03B",
+          "description": "Persist per-learner readiness and versioned workspace evidence; validation/import/mobile/regression tests",
+          "status": "complete"
+        },
+        {
+          "id": "03C",
+          "description": "Deploy and verify hosted signed-in preparation persistence with existing account boundaries",
+          "status": "pending"
+        }
+      ],
+      "evidence": [
+        "docs/PREPARATION_CENTRE.md",
+        "53 unit/integration and29 browser tests PASS; typecheck/build PASS",
+        "Four official Krita/Blender pages checked2026-12-14; regional/device unknowns labelled"
+      ]
     },
     {
       "id": "PLAN30-04",

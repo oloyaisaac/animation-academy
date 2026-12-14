@@ -86,6 +86,8 @@ import {
 } from "@/lib/storage";
 import World from "./World";
 import LearningStatus from "./LearningStatus";
+import PreparationCentre from "./PreparationCentre";
+import type { PreparationState } from "@/lib/preparation";
 import EvidenceReviews from "./EvidenceReviews";
 import type { EvidenceReview } from "@/lib/learning-review";
 import {
@@ -104,6 +106,7 @@ import {
 import type { Catalog } from "@/lib/curriculum/catalog";
 import type { Lesson } from "@/lib/curriculum";
 type Progress = {
+  preparation?: PreparationState;
   evidenceReviews?: EvidenceReview[];
   practiceEvidence?: Record<string, PracticeEvidence>;
   completed: string[];
@@ -133,6 +136,7 @@ const initial: State = {
 };
 const iconMap: Record<string, LucideIcon> = {
   Dashboard: LayoutDashboard,
+  "Before you start": HelpCircle,
   "Learning roadmap": MapIcon,
   "Daily lessons": CalendarDays,
   "Resource library": Library,
@@ -161,6 +165,7 @@ const iconMap: Record<string, LucideIcon> = {
 };
 const academyNav = [
   "Dashboard",
+  "Before you start",
   "Learning roadmap",
   "Daily lessons",
   "Resource library",
@@ -676,6 +681,50 @@ export default function Academy({
           </div>
         </header>
         <main id="main-content">
+          {view === "Before you start" && (
+            <PreparationCentre
+              value={progress.preparation}
+              onChange={(preparation) =>
+                updateProgress((p) => ({ ...p, preparation }))
+              }
+              onSaveEvidence={() => {
+                const existing = state.records.find(
+                  (r) =>
+                    r.kind === "workspace" &&
+                    r.preparationRecord === true &&
+                    r.owner === learner &&
+                    r.status === "Draft",
+                );
+                putRecord(
+                  saveRecord(existing, {
+                    kind: "workspace",
+                    title: "Before-you-start preparation evidence",
+                    preparationRecord: true,
+                    owner: learner,
+                    status: "Draft",
+                    notes: JSON.stringify(
+                      {
+                        readiness: progress.preparation ?? {
+                          checked: [],
+                          notes: "",
+                          route: "paper",
+                        },
+                        notice:
+                          "Self-reported preparation only. Add actual test outputs and restore observations before submitting.",
+                      },
+                      null,
+                      2,
+                    ),
+                  }),
+                );
+                notify(
+                  cloud
+                    ? "Preparation draft queued. Check cloud save status."
+                    : "Preparation evidence draft saved in My workspace.",
+                );
+              }}
+            />
+          )}
           {view === "Dashboard" && (
             <>
               <div className="page-heading">

@@ -1,3 +1,11 @@
+## Preparation centre checkpoint — 2026-12-14 (latest)
+
+Task03 implementation added: eight substantive preparation units in live Academy navigation; adult/younger/shared practice, retained evidence and readiness check for each. Covers folders/native-vs-export, browser/download safety, hardware/workload, supervised installation, separate backup/restore, optional AI and age eligibility, original rights/privacy, realistic routine. Per-learner preparation persists; actual workspace Draft evidence is versioned. No original lesson ID/progress reset or AI account/purchase requirement. Official Krita/Blender hardware/licence sources checked 2026-12-14; uncertainty/version inconsistencies/regional unknowns recorded in `docs/PREPARATION_CENTRE.md` and UI.
+
+Checks: 53 unit/integration PASS, typecheck/build PASS, full29 browser PASS including new preparation mobile/persistence/versioning check and existing regression/theme surfaces. Initial test-only literal-type comparison error corrected before final typecheck/build. No failed tests remain. Task03 remains in_progress for hosted signed-in acceptance, not represented as all30 complete; 01–03 in progress,04–30 pending. Preview process animation-academy-44299fcb,port3000.
+
+Task02 deployment dpl_HNr2Ji9DqSsJMFbJTwxrqtmEP2nz confirmed READY/PROMOTED exact b754ab45585aab757b78a661598ceace95b05325 at https://animation-academy-phi.vercel.app. Live SQL direct-write review checks passed under authenticated role, fixtures rolled back. Household review is not independent certification. Task03 awaits its own deployment.
+
 ## Direct-database review hardening — 2026-12-14 (supersedes prior direct-RPC caveat)
 
 Added `202612140006_household_reviews.sql`, applied live as `20261214172436 household_review_history_guards`. Learner-row trigger enforces append-only reviews on direct writes, prevents deletion of reviewed learner history/identity changes, checks submitted private owned/shared evidence and current version, requires observed criteria, rejects mismatched learner, enforces exact currently published lesson rubric and lesson link; authenticated/anonymous TRUNCATE revoked. Stage checkpoint rubric now names the actual current stage project brief. Household reviewer identity remains self-reported, not an independent examiner role.

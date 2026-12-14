@@ -155,6 +155,7 @@ for (const width of [1440, 390])
         await page.getByRole("button", { name: "Open navigation" }).click();
     };
     for (const name of [
+      "Before you start",
       "Learning roadmap",
       "Daily lessons",
       "Resource library",

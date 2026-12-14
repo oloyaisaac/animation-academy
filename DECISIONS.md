@@ -1,3 +1,7 @@
+## 2026-12-14 — Offline-first preparation is not skill completion
+
+Teach actual setup/reopen/restore tasks before optional software or AI accounts. Keep readiness per learner, with versioned workspace evidence drafts and no automated lesson/competency credit. Do not auto-detect or upload device identity. Dated official source checks are not local compatibility, regional download or vendor account clearance; unknowns stay explicit. No required spending or age-ineligible accounts. See docs/PREPARATION_CENTRE.md.
+
 ## Direct-database review hardening — 2026-12-14 (supersedes prior direct-RPC caveat)
 
 Added `202612140006_household_reviews.sql`, applied live as `20261214172436 household_review_history_guards`. Learner-row trigger enforces append-only reviews on direct writes, prevents deletion of reviewed learner history/identity changes, checks submitted private owned/shared evidence and current version, requires observed criteria, rejects mismatched learner, enforces exact currently published lesson rubric and lesson link; authenticated/anonymous TRUNCATE revoked. Stage checkpoint rubric now names the actual current stage project brief. Household reviewer identity remains self-reported, not an independent examiner role.

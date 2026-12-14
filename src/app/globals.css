@@ -4630,3 +4630,9 @@ code {
 .evidence-reviews fieldset { min-width: 0; margin: 0; padding: 1rem; border: 1px solid var(--border); border-radius: 8px; }
 .evidence-reviews legend { max-width: 100%; white-space: normal; }
 .evidence-reviews label:has(input[type="checkbox"]) { display: flex; align-items: flex-start; }
+
+.preparation-centre { min-width: 0; overflow-wrap: anywhere; }
+.preparation-centre .content-card { margin-bottom: 1.25rem; }
+.preparation-centre li { margin-bottom: .75rem; line-height: 1.65; }
+.preparation-centre .check-field { align-items: flex-start; white-space: normal; }
+.preparation-centre :is(select, textarea) { min-width: 0; max-width: 100%; }
