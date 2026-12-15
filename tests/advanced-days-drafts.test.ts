@@ -107,3 +107,105 @@ test("additive SQL draft/study guard preserves old progress and rejects invalid 
     await db.close();
   }
 });
+
+test("Brain uses only practiced study sources, retains parent FK and separates identical study fingerprints", async () => {
+  const { buildBrainSession } = await import("../src/lib/brain");
+  const { brainItemKey } = await import("../src/lib/brain-scheduling");
+  const { parent, study } = advancedDays(course)[0];
+  const attempt = createDailyAttempt(
+    dailyQuestions(advancedDayLesson(parent, study))[0],
+    parent.id,
+    "Actual study explanation",
+    study.id,
+  );
+  const history = {
+    completed: [],
+    dailyLearning: { version: 1 as const, attempts: [attempt] },
+  };
+  const session = buildBrainSession("Mixed", course, history)!;
+  assert.equal(session.questions.length, 10);
+  assert.ok(
+    session.questions.every(
+      (q) => q.lessonId === parent.id && q.studyId === study.id,
+    ),
+  );
+  const q = session.questions[0];
+  assert.notEqual(
+    brainItemKey(q),
+    brainItemKey({ ...q, studyId: "another-study" }),
+  );
+  assert.notEqual(brainItemKey(q), brainItemKey({ ...q, studyId: undefined }));
+  assert.equal(
+    buildBrainSession("Quick", course, { completed: [] }),
+    undefined,
+  );
+  const legacy = buildBrainSession("Quick", course, {
+    completed: [parent.id],
+  })!;
+  assert.ok(legacy.questions.every((q) => q.studyId === undefined));
+});
+
+test("restored malformed form fields cannot reach split/map/input consumers", async () => {
+  const { draftMatches } = await import("../src/lib/form-drafts");
+  for (const [bad, template] of [
+    [null, ""],
+    [{}, ""],
+    [["text"], {}],
+    [{ q: {} }, {}],
+    [[{}], [""]],
+    [[2], [false]],
+    [{ files: "bad" }, { files: [{ reference: "" }] }],
+  ])
+    assert.equal(draftMatches(bad, template), false);
+  assert.equal(draftMatches({ q: "unfinished" }, {}), true);
+  assert.equal(
+    draftMatches([{ id: "other", text: "" }], [{ id: "fixed", text: "" }]),
+    false,
+  );
+  assert.equal(
+    draftMatches(
+      { files: [{ reference: "work-v1" }] },
+      { files: [{ reference: "" }] },
+    ),
+    true,
+  );
+});
+
+test("SQL rejects deep draft trees, prototype keys and unpracticed Brain sources", async () => {
+  const db = new PGlite();
+  try {
+    await db.exec(
+      "create table learners(progress jsonb);create table lessons(id text,content jsonb);insert into learners values('{}');",
+    );
+    const { parent, study } = advancedDays(course)[0];
+    await db.query("insert into lessons values($1,$2)", [
+      parent.id,
+      JSON.stringify(parent),
+    ]);
+    await db.exec(
+      readFileSync(
+        "supabase/migrations/202612140014_advanced_days_and_drafts.sql",
+        "utf8",
+      ),
+    );
+    const put = (p: unknown) =>
+      db.query("update learners set progress=$1", [JSON.stringify(p)]);
+    await assert.rejects(
+      put({ formDrafts: JSON.parse('{"/x":{"constructor":"bad"}}') }),
+      /draft tree/,
+    );
+    let nested: unknown = "x";
+    for (let i = 0; i < 20; i++) nested = [nested];
+    await assert.rejects(put({ formDrafts: { "/x": nested } }), /draft tree/);
+    const brain = {
+      sessions: [{ questions: [{ lessonId: parent.id, studyId: study.id }] }],
+    };
+    await assert.rejects(put({ brain }), /unpracticed/);
+    await put({
+      brain,
+      dailyLearning: { attempts: [{ lessonId: parent.id, studyId: study.id }] },
+    });
+  } finally {
+    await db.close();
+  }
+});

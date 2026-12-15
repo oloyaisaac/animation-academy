@@ -1,3 +1,4 @@
+import { advancedDayLesson, advancedDays } from "./advanced-days";
 import {
   brainItemKey,
   brainSchedule,
@@ -23,6 +24,7 @@ export type BrainMode = (typeof brainModes)[number];
 export type BrainQuestion = {
   id: string;
   lessonId: string;
+  studyId?: string;
   kind: string;
   prompt: string;
   model: string;
@@ -64,8 +66,12 @@ export function buildBrainSession(
   const schedule = brainSchedule(history.brain);
   const eligible = new Set([
     ...history.completed,
-    ...(history.dailyLearning?.attempts.map((a) => a.lessonId) ?? []),
-    ...(work?.submissions.map((s) => s.lessonId) ?? []),
+    ...(history.dailyLearning?.attempts
+      .filter((a) => !a.studyId)
+      .map((a) => a.lessonId) ?? []),
+    ...(work?.submissions
+      .filter((s) => !s.target.startsWith("study:"))
+      .map((s) => s.lessonId) ?? []),
   ]);
   const weakLessons = new Set([
     ...(work?.mistakes.map((m) => m.lessonId) ?? []),
@@ -105,9 +111,40 @@ export function buildBrainSession(
     "Practical decision",
     "Teach back",
   ];
+  const studied = new Set([
+    ...(history.dailyLearning?.attempts.map((a) => a.studyId).filter(Boolean) ??
+      []),
+    ...(work?.submissions
+      .filter((s) => s.target.startsWith("study:"))
+      .map((s) => s.target.split(":")[1]) ?? []),
+  ]);
+  const sources = [
+    ...lessons
+      .filter((l) => eligible.has(l.id))
+      .map((l) => ({ l, studyId: undefined as string | undefined })),
+    ...advancedDays(lessons)
+      .filter((d) => studied.has(d.study.id))
+      .map((d) => ({
+        l: advancedDayLesson(d.parent, d.study),
+        studyId: d.study.id,
+      })),
+  ];
   const candidates: BrainQuestion[] = [];
-  for (const l of lessons.filter((l) => eligible.has(l.id))) {
-    const mistake = work?.mistakes.filter((m) => m.lessonId === l.id).at(-1);
+  for (const { l, studyId } of sources) {
+    const mistake = studyId
+      ? undefined
+      : work?.mistakes.filter((m) => m.lessonId === l.id).at(-1);
+    const sourceWeak = studyId
+      ? work?.submissions.some(
+          (s) =>
+            s.lessonId === l.id &&
+            s.target.startsWith(`study:${studyId}:`) &&
+            work.reviews
+              .filter((r) => r.submissionId === s.id)
+              .at(-1)
+              ?.ratings.some((n) => n < 2),
+        )
+      : weakLessons.has(l.id);
     for (let k = 0; k < kinds.length; k++) {
       if (mode === "Vocabulary" && k !== 1 && k !== 2) continue;
       if (mode === "Practical Thinking" && k < 6) continue;
@@ -134,6 +171,7 @@ export function buildBrainSession(
         const q: BrainQuestion = {
           id: "",
           lessonId: l.id,
+          ...(studyId ? { studyId } : {}),
           kind: kinds[k],
           prompt: prompts[k],
           model:
@@ -156,11 +194,25 @@ export function buildBrainSession(
         const due = !!state && Date.parse(state.dueAt) <= now.getTime();
         const weak = state
           ? state.rating === 0
-          : legacyWeak.has(q.itemKey) || weakLessons.has(l.id);
+          : legacyWeak.has(q.itemKey) || !!sourceWeak;
         if (mode === "Weak Areas" && !weak) continue;
         if (
           ["Daily Memory", "Weekly"].includes(mode) &&
-          !recent.has(l.id) &&
+          !(studyId
+            ? [
+                ...(history.dailyLearning?.attempts ?? []),
+                ...(work?.submissions ?? []),
+              ].some(
+                (a) =>
+                  ("studyId" in a
+                    ? a.studyId === studyId
+                    : "target" in a &&
+                      a.target.startsWith(`study:${studyId}:`)) &&
+                  now.getTime() >= Date.parse(a.created) &&
+                  now.getTime() - Date.parse(a.created) <
+                    (mode === "Daily Memory" ? 1 : 7) * 86400000,
+              )
+            : recent.has(l.id)) &&
           !due
         )
           continue;
@@ -248,6 +300,10 @@ export function validateBrain(v: unknown): asserts v is BrainState | undefined {
         ![q.id, q.lessonId, q.kind, q.prompt, q.model].every(
           (x) => typeof x === "string" && x.length > 0 && x.length <= 10000,
         ) ||
+        (q.studyId !== undefined &&
+          (typeof q.studyId !== "string" ||
+            !q.studyId ||
+            q.studyId.length > 200)) ||
         typeof q.response !== "string" ||
         q.response.length > 5000 ||
         ![null, 0, 1].includes(q.rating) ||

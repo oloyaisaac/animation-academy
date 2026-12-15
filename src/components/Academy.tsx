@@ -379,7 +379,7 @@ export default function Academy({
   const stages = curriculum?.stages || bundledStages;
   const recommendedLessons = curriculum
     ? curriculum.order.map((id) => lessons.find((l) => l.id === id)!)
-    : bundledRecommendedLessons;
+    : bundledRecommendedLessons.map(attachSupplements);
   const workspaceModule: Module = {
     ...bundledWorkspaceModule,
     fields: bundledWorkspaceModule.fields.map((f) =>
@@ -403,6 +403,13 @@ export default function Academy({
   } | null>(null);
   const [detail, setDetail] = useState<RecordData | null>(null);
   const [toast, setToast] = useState("");
+  const [draftWarning, setDraftWarning] = useState("");
+  useEffect(() => {
+    const warn = (e: Event) =>
+      setDraftWarning((e as CustomEvent<string>).detail);
+    window.addEventListener("academy-draft-warning", warn);
+    return () => window.removeEventListener("academy-draft-warning", warn);
+  }, []);
   const [filter, setFilter] = useState("All");
   const [projectFilter, setProjectFilter] = useState("All projects");
   const [boardView, setBoardView] = useState("Board");
@@ -561,11 +568,13 @@ export default function Academy({
             typeof change === "function"
               ? change(Object.hasOwn(previous, key) ? previous[key] : fallback)
               : change;
-          const formDrafts = { ...previous, [key]: value };
+          const formDrafts = { ...previous };
+          if (value === undefined) delete formDrafts[key];
+          else formDrafts[key] = value;
           try {
             validateFormDrafts(formDrafts);
           } catch (e) {
-            setTimeout(() => notify((e as Error).message), 0);
+            setTimeout(() => setDraftWarning((e as Error).message), 0);
             return current;
           }
           return {
@@ -579,6 +588,14 @@ export default function Academy({
       }
     >
       <div className="app-shell">
+        {draftWarning && (
+          <div role="alert" className="import-review error">
+            {draftWarning}
+            <button onClick={() => setDraftWarning("")}>
+              Dismiss draft warning
+            </button>
+          </div>
+        )}
         {mobile && (
           <button
             className="sidebar-scrim"
@@ -856,6 +873,22 @@ export default function Academy({
                 key={learner}
                 lessons={recommendedLessons}
                 progress={progress}
+                onStudy={(id) => {
+                  setState((s) => ({
+                    ...s,
+                    profiles: {
+                      ...s.profiles,
+                      [learner]: {
+                        ...s.profiles[learner],
+                        formDrafts: {
+                          ...s.profiles[learner].formDrafts,
+                          "/advanced:selected": id,
+                        },
+                      },
+                    },
+                  }));
+                  setView("Advanced learning days");
+                }}
                 onLesson={openLesson}
                 onChange={(brain) =>
                   setState((s) => ({
@@ -3999,11 +4032,18 @@ function RecordEditor({
   onClose: () => void;
   onSave: (values: Partial<RecordData>, file?: File) => Promise<void>;
 }) {
-  const [values, setValues] = useDraftState<Record<string, unknown>>(
+  const [values, setValues, discardDraft] = useDraftState<
+    Record<string, unknown>
+  >(
     `record:${module.id}:${record?.id ?? "new"}:${record?.version ?? 0}`,
     record
       ? { ...record }
       : {
+          ...Object.fromEntries(
+            module.fields
+              .filter((f) => f.type !== "file")
+              .map((f) => [f.key, ""]),
+          ),
           title: "",
           kind: module.id,
           status: module.id === "tasks" ? "To do" : "Draft",
@@ -4075,6 +4115,7 @@ function RecordEditor({
                 { ...values, kind: module.id } as Partial<RecordData>,
                 file,
               );
+              discardDraft();
             } catch (e) {
               setError(
                 e instanceof Error ? e.message : "Could not save your work.",
@@ -4114,6 +4155,14 @@ function RecordEditor({
                 placeholder={`Give your ${module.singular} a name…`}
               />
             </label>
+            <button type="button" className="text-link" onClick={discardDraft}>
+              Discard unfinished form draft
+            </button>
+            <p className="caption">
+              Closing preserves unfinished fields. Saving creates a record and
+              clears this editor draft. Other practice forms retain text for
+              revision; files must be reselected after reopening.
+            </p>
             <div className="form-grid">
               {module.fields.map((f) => {
                 const val = String(values[f.key] ?? "");

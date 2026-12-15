@@ -8,6 +8,7 @@ export function validateFormDrafts(
     !value ||
     typeof value !== "object" ||
     Array.isArray(value) ||
+    Object.getPrototypeOf(value) !== Object.prototype ||
     Object.keys(value).length > 600
   )
     throw new Error("Invalid form draft collection");
@@ -48,8 +49,47 @@ export function validateFormDrafts(
       throw new Error("Invalid form draft key");
     walk(v, 0);
   }
-  if (JSON.stringify(value).length > 1000000)
+  if (new TextEncoder().encode(JSON.stringify(value)).byteLength > 1000000)
     throw new Error(
       "Draft storage limit reached. Save or export work before continuing.",
     );
+}
+
+/** Validate restored input shape against the form's own initial schema before rendering it.
+ * Empty objects are string dictionaries; empty arrays require an explicit element example.
+ * This protects map/split/input consumers even when otherwise valid JSON was imported.
+ */
+export function draftMatches(value: unknown, template: unknown): boolean {
+  if (template === null) return value === null;
+  if (Array.isArray(template)) {
+    return (
+      Array.isArray(value) &&
+      value.length === template.length &&
+      value.every(
+        (v, i) =>
+          draftMatches(v, template[i]) &&
+          !(
+            template[i] &&
+            typeof template[i] === "object" &&
+            "id" in template[i] &&
+            v.id !== template[i].id
+          ),
+      )
+    );
+  }
+  if (template && typeof template === "object") {
+    if (!value || typeof value !== "object" || Array.isArray(value))
+      return false;
+    const t = template as Record<string, unknown>,
+      v = value as Record<string, unknown>;
+    return Object.keys(t).length === 0
+      ? Object.values(v).every((x) => typeof x === "string")
+      : Object.entries(t).every(
+          ([k, x]) => Object.hasOwn(v, k) && draftMatches(v[k], x),
+        );
+  }
+  return (
+    typeof value === typeof template &&
+    (typeof value !== "number" || Number.isFinite(value))
+  );
 }

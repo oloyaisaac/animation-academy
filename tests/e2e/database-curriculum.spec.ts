@@ -224,3 +224,64 @@ test("database loading, empty, network error and invalid-content states never si
   await page.getByRole("button", { name: "My progress", exact: true }).click();
   await expect(page.getByText("1 / 30", { exact: true })).toBeVisible();
 });
+
+test("cloud draft failure/retry/conflict UI preserves unsaved text and exports it (mock transport, not hosted proof)", async ({
+  page,
+}) => {
+  const c = authoredCatalog();
+  await harness(page, (r) => r.fulfill({ json: c }));
+  await page
+    .getByRole("button", { name: "Daily lessons", exact: false })
+    .first()
+    .click();
+  await page.getByRole("button", { name: /DAY 01/ }).click();
+  // Let initial snapshot/theme settle before inducing network outcomes.
+  await expect(page.getByText("Saved to cloud", { exact: true })).toBeVisible();
+  const sent: any[] = [];
+  let outcome: "failed" | "saved" | "conflict" = "failed";
+  await page.route("**/api/cloud", async (r) => {
+    if (r.request().method() !== "POST") {
+      await r.fallback();
+      return;
+    }
+    const body = r.request().postDataJSON();
+    sent.push(body);
+    if (outcome === "failed") await r.abort("failed");
+    else if (outcome === "conflict")
+      await r.fulfill({
+        status: 409,
+        json: { error: "Another tab saved first" },
+      });
+    else await r.fulfill({ json: { revision: body.revision + 1 } });
+  });
+  const response = page.getByRole("textbox", {
+    name: "Your response to question 1",
+    exact: true,
+  });
+  await response.fill("First draft survives a failed cloud save.");
+  await expect(
+    page.getByText("Save failed — changes not saved", { exact: true }),
+  ).toBeVisible();
+  outcome = "saved";
+  await page.getByRole("button", { name: "Retry save", exact: true }).click();
+  await expect(page.getByText("Saved to cloud", { exact: true })).toBeVisible();
+  expect(sent[1]).toEqual(sent[0]);
+  outcome = "conflict";
+  await response.fill("New draft after the other tab saved.");
+  await expect(
+    page.getByText("Cloud conflict — changes not saved", { exact: true }),
+  ).toBeVisible();
+  await expect(response).toHaveValue("New draft after the other tab saved.");
+  const downloadPromise = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Export current work", exact: true })
+    .click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  let text = "";
+  for await (const data of stream!) text += data.toString();
+  expect(text).toContain("New draft after the other tab saved.");
+  await expect(
+    page.getByRole("button", { name: "Reload cloud copy" }),
+  ).toBeVisible();
+});

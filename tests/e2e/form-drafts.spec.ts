@@ -23,3 +23,111 @@ test("unfinished daily responses survive reload without becoming attempts or cro
   expect(state.profiles.young.formDrafts).toBeUndefined();
   expect(state.profiles.adult.dailyLearning?.attempts ?? []).toHaveLength(0);
 });
+
+test("malformed restored answers warn without crashing and recover on edit", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start your first lesson" }).click();
+  await page
+    .getByRole("textbox", { name: "Your response to question 1", exact: true })
+    .fill("seed");
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem("animation-academy-v1")!);
+    const k = Object.keys(s.profiles.adult.formDrafts).find((k) =>
+      k.includes("knowledge:"),
+    )!;
+    s.profiles.adult.formDrafts[k] = { invalid: { nested: "not text" } };
+    localStorage.setItem("animation-academy-v1", JSON.stringify(s));
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Start your first lesson" }).click();
+  await expect(page.locator(".import-review[role=alert]")).toContainText(
+    "incompatible saved form draft",
+  );
+  const input = page.getByRole("textbox", {
+    name: "Your response to question 1",
+    exact: true,
+  });
+  await expect(input).toHaveValue("");
+  await input.fill("Recovered valid response");
+  await expect(input).toHaveValue("Recovered valid response");
+});
+
+test("advanced day questions/drafts stay scoped and practiced study is the actual Brain source", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Advanced learning days", exact: true })
+    .click();
+  const opens = page.getByRole("button", { name: /Open daily study:/ });
+  await opens.first().click();
+  const title = await page.getByRole("heading", { level: 1 }).textContent();
+  const response = page.getByRole("textbox", {
+    name: "Your response to question 1",
+    exact: true,
+  });
+  await response.fill("My original study response saved before leaving.");
+  await page
+    .getByRole("button", { name: "All advanced learning days" })
+    .click();
+  await opens.nth(1).click();
+  await expect(response).toHaveValue("");
+  await page
+    .getByRole("button", { name: "All advanced learning days" })
+    .click();
+  await opens.first().click();
+  await expect(response).toHaveValue(
+    "My original study response saved before leaving.",
+  );
+  await page
+    .getByRole("button", { name: "Submit question 1", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Test My Brain", exact: true })
+    .click();
+  await page
+    .getByRole("button", {
+      name: /Start .*session|Start grounded|Start test|Build.*session/,
+    })
+    .click();
+  await expect(
+    page.getByText(`Source: ${title}`, { exact: false }).first(),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Revisit source advanced study" })
+    .first()
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(title!);
+});
+
+test("Studio editor resumes cancelled input, preserves failed save, and clears draft after successful creation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: /Studio/, exact: true })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "New animation project" }).click();
+  const title = page.getByRole("textbox", { name: "Title / name" });
+  await title.fill("Unfinished original production");
+  await page
+    .getByRole("textbox", { name: "Description", exact: true })
+    .fill("A versioned original draft, still planning.");
+  await page.getByRole("button", { name: "Close editor" }).click();
+  await page.getByRole("button", { name: "New animation project" }).click();
+  await expect(title).toHaveValue("Unfinished original production");
+  await page.getByRole("button", { name: "Save project", exact: true }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "New animation project" }).click();
+  await expect(title).toHaveValue("");
+  await title.fill("Discard this scratch idea");
+  await page
+    .getByRole("button", { name: "Discard unfinished form draft" })
+    .click();
+  await expect(title).toHaveValue("");
+  await page.getByRole("button", { name: "Save project", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});

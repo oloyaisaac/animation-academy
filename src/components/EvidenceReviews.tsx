@@ -25,18 +25,30 @@ export default function EvidenceReviews({
   onSave: (review: EvidenceReview) => void;
 }) {
   const [target, setTarget] = useDraftState("evidence-review:target", "");
-  const [recordId, setRecord] = useDraftState("evidence-review:record", "");
-  const [reviewer, setReviewer] = useDraftState("evidence-review:reviewer", "");
+  const [recordId, setRecord] = useDraftState(
+    `evidence-review:${target}:record`,
+    "",
+  );
+  const [reviewer, setReviewer] = useDraftState(
+    `evidence-review:${target}:${recordId}:reviewer`,
+    "",
+  );
   const [observations, setObservations] = useDraftState<string[]>(
-    "evidence-review:observations",
-    [],
+    `evidence-review:${target}:${recordId}:observations`,
+    ["", "", ""],
   );
   const [passed, setPassed] = useDraftState<boolean[]>(
-    "evidence-review:passed",
-    [],
+    `evidence-review:${target}:${recordId}:passed`,
+    [false, false, false],
   );
-  const [feedback, setFeedback] = useDraftState("evidence-review:feedback", "");
-  const [nextAction, setNext] = useDraftState("evidence-review:next", "");
+  const [feedback, setFeedback] = useDraftState(
+    `evidence-review:${target}:${recordId}:feedback`,
+    "",
+  );
+  const [nextAction, setNext] = useDraftState(
+    `evidence-review:${target}:${recordId}:next`,
+    "",
+  );
   const [message, setMessage] = useState("");
   const targets = [
     ...lessons.map((l) => ({
@@ -68,11 +80,6 @@ export default function EvidenceReviews({
   const record = eligible.find((r) => r.id === recordId);
   function reset(value: string) {
     setTarget(value);
-    setRecord("");
-    setObservations([]);
-    setPassed([]);
-    setFeedback("");
-    setNext("");
     setMessage("");
   }
   return (

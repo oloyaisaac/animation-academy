@@ -27,13 +27,13 @@ export const defaultBrainPreferences = (
 });
 /** Source fingerprint, not an identity/security hash. Age/difficulty never alter the item's identity. */
 export function brainItemKey(
-  q: Pick<BrainQuestion, "lessonId" | "kind" | "prompt" | "model">,
+  q: Pick<BrainQuestion, "lessonId" | "studyId" | "kind" | "prompt" | "model">,
 ) {
   let hash = 2166136261;
   const source = JSON.stringify([q.prompt, q.model]);
   for (let i = 0; i < source.length; i++)
     hash = Math.imul(hash ^ source.charCodeAt(i), 16777619) >>> 0;
-  return `${q.lessonId}:${q.kind}:${hash.toString(16).padStart(8, "0")}`;
+  return `${q.lessonId}${q.studyId ? `:study:${q.studyId}` : ""}:${q.kind}:${hash.toString(16).padStart(8, "0")}`;
 }
 export function brainSchedule(
   brain?: BrainState,

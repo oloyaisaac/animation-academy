@@ -1824,18 +1824,19 @@
   },
   "advanced_days_drafts_increment": {
     "date": "2026-12-14",
-    "status": "implemented-locally-acceptance-incomplete",
+    "status": "hardening-and-source-identity-implemented-local-validation-passed-hosted-acceptance-pending",
     "published_advanced_days": 50,
     "original_diagnostic_cases": 8,
-    "unit_integration_passed": 118,
+    "unit_integration_passed": 121,
     "existing_browser_regression_passed": 51,
     "new_draft_browser_passed": 1,
     "migration": "202612140014_advanced_days_and_drafts.sql (local only)",
     "remaining": [
-      "study-specific Brain source identity",
-      "draft field-shape/lifecycle and full form coverage acceptance",
-      "authenticated production browser/cloud CAS",
-      "hosted migration and exact-SHA deployment"
-    ]
+      "hosted migration and exact-SHA deployment",
+      "fresh authenticated production browser cloud-save/conflict acceptance (network/session access blocker; not API keys)"
+    ],
+    "browser_full_passed": 54,
+    "final_affected_browser_passed": 7,
+    "coverage_inventory": "docs/FORM_DRAFT_COVERAGE.md"
   }
 }
