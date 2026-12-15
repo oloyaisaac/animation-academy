@@ -1,3 +1,4 @@
+import { movementStudies } from "./movement-studies";
 import { imageStudies } from "./image-studies";
 export type DesignStudy = {
   id: string;
@@ -16,6 +17,7 @@ export type DesignStudy = {
 };
 export const designStudies: DesignStudy[] = [
   ...imageStudies,
+  ...movementStudies,
   {
     id: "character-construction",
     task: 7,

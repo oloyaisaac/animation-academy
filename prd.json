@@ -1174,9 +1174,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: four substantial action/cycle/fictional choreography supplements with original examples, differentiated exercises and evidence criteria; day15 interactive8-frame schematic Walk/Run/Jump explorer. 70 unit/integration,typecheck/build,2 targeted mobile browsers PASS. Schematic marker is explicitly not anatomical gait demonstration; full character motion demonstrations and actual learner rendered cycles/short remain outstanding. No contact or real fighting technique taught."
     },
     {
       "id": "PLAN30-16",
@@ -1197,9 +1198,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: four substantial action/cycle/fictional choreography supplements with original examples, differentiated exercises and evidence criteria; day15 interactive8-frame schematic Walk/Run/Jump explorer. 70 unit/integration,typecheck/build,2 targeted mobile browsers PASS. Schematic marker is explicitly not anatomical gait demonstration; full character motion demonstrations and actual learner rendered cycles/short remain outstanding. No contact or real fighting technique taught."
     },
     {
       "id": "PLAN30-17",

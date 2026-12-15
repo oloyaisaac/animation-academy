@@ -2,6 +2,7 @@
 import StoryLab from "./StoryLab";
 import DesignStudies from "./DesignStudies";
 import VariantLedger from "./VariantLedger";
+import MotionExplorer from "./MotionExplorer";
 import type { VariantReview } from "@/lib/image-studies";
 import PromptCentre from "./PromptCentre";
 import { designStudyNotes } from "@/lib/design-studies";
@@ -1396,6 +1397,7 @@ export default function Academy({
                           />
                         );
                       })()}
+                    {lesson.id === "day-15" && <MotionExplorer />}
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
                     <h2>Let’s look a little closer</h2>
