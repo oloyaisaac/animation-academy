@@ -182,3 +182,31 @@ test("live OpenRouter environment requires explicit upstream pinning", async () 
     }),
   );
 });
+
+test("Server setup trims accidental surrounding secret whitespace, but rejects embedded newlines", async () => {
+  const { assistantConfig } =
+    await import("../src/lib/assistant/openrouter-setup");
+  const env = {
+    AI_PRIMARY_PROVIDER: "openrouter",
+    AI_PRIMARY_MODEL: "openai/gpt-4.1-mini",
+    AI_PRIMARY_UPSTREAM: "openai",
+    OPENROUTER_API_KEY: "  test-not-a-live-key\r\n",
+  };
+  const { primary: parsed } = assistantConfig(env);
+  assert.equal(parsed!.key, "test-not-a-live-key");
+  const { validateAssistantConfig } =
+    await import("../src/lib/assistant/providers");
+  assert.doesNotThrow(() => validateAssistantConfig(parsed!));
+  const broken = assistantConfig({
+    ...env,
+    OPENROUTER_API_KEY: "test\nembedded",
+  });
+  assert.throws(() => validateAssistantConfig(broken.primary!), ProviderError);
+  assert.throws(
+    () =>
+      validateAssistantConfig(
+        assistantConfig({ ...env, OPENROUTER_API_KEY: "  " }).primary!,
+      ),
+    ProviderError,
+  );
+});

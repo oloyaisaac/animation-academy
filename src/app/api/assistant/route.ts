@@ -137,9 +137,11 @@ export async function POST(request: Request) {
     return reply(
       {
         error:
-          e instanceof Error && e.message === "UNAUTHENTICATED"
-            ? "UNAUTHENTICATED"
-            : "Optional assistant unavailable. Your learning records are unchanged.",
+          e instanceof ProviderError && e.category === "configuration"
+            ? "Assistant server configuration is incomplete or invalid. The owner must check the Production provider settings and secret formatting, then redeploy. No provider request was made."
+            : e instanceof Error && e.message === "UNAUTHENTICATED"
+              ? "UNAUTHENTICATED"
+              : "Optional assistant unavailable. Your learning records are unchanged.",
       },
       e instanceof Error && e.message === "UNAUTHENTICATED" ? 401 : 503,
     );
