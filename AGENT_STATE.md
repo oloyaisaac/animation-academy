@@ -1,3 +1,7 @@
+## Current final handoff
+
+PR8 OPEN: https://github.com/oloyaisaac/animation-academy/pull/8. Implementation5c2bc59; final acceptance7ee2f2d; both pushed on arena/3ac9111c-animation-academy. Working tree clean before this handoff note. All30course deliverables accepted with explicit authored/development/runtime/learner boundaries below. No pending application tests, catalog publication or runtime deployment for these artifacts. No merge or branch switch performed.
+
 ## Final acceptance —2026-12-14: all30course deliverables verified
 
 **30/30complete at documented authored teaching/worked-example scope.** Remaining23/27/30nowclosed from actual fine-cut2/story/design/source/integration evidence, not tests alone. Full feature movie, confirmed screen runtime, independent human approval, financed production and learner competency are NOT claimed. Exactly30stable major tasks and original30lessonIDs/12stages/50studies/historicalprogress remain. Current30rowtable docs/PLAN30_CURRENT_ACCEPTANCE.md; prior27/30table archived docs/history/PLAN30_FINISH_V1_ACCEPTANCE.md. Full67minute screenplay timing is an estimate; actual5819.136second synthetic all-text read includes directions, not film runtime/human table-read approval. Authored development handoff is ready for representative boards/design/budget; whole-film production/release remain separate future gates.
