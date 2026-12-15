@@ -1,3 +1,4 @@
+import { rateBrainQuestion } from "../src/lib/brain-scheduling";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { lessons } from "../src/lib/curriculum";
@@ -123,9 +124,9 @@ test("Brain handles empty/weak/recent histories truthfully and saves ten taught-
   assert.equal(buildBrainSession("Weak Areas", lessons, history), undefined);
   const b = { version: 1 as const, sessions: [s] };
   validateBrain(b);
-  const answered = structuredClone(b);
-  answered.sessions[0].questions[0].response = "Two seconds.";
-  answered.sessions[0].questions[0].rating = 0;
+  const draft = structuredClone(b);
+  draft.sessions[0].questions[0].response = "Two seconds.";
+  const answered = rateBrainQuestion(draft, s.id, s.questions[0].id, 0);
   validateBrainTransition(b, answered);
   assert.ok(
     buildBrainSession("Weak Areas", lessons, { ...history, brain: answered }),

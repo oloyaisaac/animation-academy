@@ -1,3 +1,9 @@
+## 2026-12-14 — BRAIN-02 persisted item-level age/difficulty/retry scheduling
+- Added stable question/term/source identity and append-only dated repetition receipts with due times, attempts/failures/streak, adaptive next level and interval. Preferences persist by learner without birth dates.
+- Added younger/teen/adult scaffolding and timing; five supported-to-transfer levels; failure retries and due-success spacing; no artificial gains from early/same-session repeats.
+- Added saved due queue, selection reasons, old taught due-item eligibility and item-specific Weak Areas recovery. Preserved old sessions/ratings; no retroactive timestamp invention.
+-114unit/integration,typecheck/build,FULL51browserPASS. Hosted migration013applied, private progress fingerprint unchanged; synthetic owner/forgery/deletion/difficulty/isolation checks passed and rolled back. Runtime deployment follows separately.
+
 ## 2026-12-14 — verified production follow-up
 - Runtime d774bd5 deployed exactSHA as dpl_51cBxvW3aN7dUUcvvUXz3FH9Qstx READY/PROMOTED on the existing production domain.
 - Fresh hosted SQL synthetic-owner submission/review/projection/history/isolation/disabled-quota assertions passed; fixture rollback verified. Real HTTPS disabledAI200, cross-origin400, anonymouscloud401.

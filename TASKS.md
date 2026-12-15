@@ -1,3 +1,11 @@
+## BRAIN-02 — persisted item scheduling
+- [x] Stable term/type/source keys, per-learner support-band/starting-level preferences and actual rated-at receipts.
+- [x] Per-item due dates, attempt/lapse/streak counters, adaptive1–5level and support-aware intervals; prioritize due failures/reviews, label early practice.
+- [x] Prevent repeated/early successes from inflating spacing; preserve legacy sessions without invented rating timestamps.
+- [x] Shared import/API replay validation and additive migration013 direct-write checks; hosted applied/owner behavior verified with rollback fixtures.
+- [x]114unit/integration,typecheck/build,FULL51browserPASS including clock-driven mobile retry/reload/profile isolation.
+- [ ] Exact-source production deployment/verification for this increment (next).
+
 ## Deployment verification follow-up
 - [x] Pushed runtime d774bd5 and deployed exact SHA; production READY/PROMOTED dpl_51cBxvW3aN7dUUcvvUXz3FH9Qstx.
 - [x] Real production HTTPS disabled-assistant200, foreign-origin400 and anonymous-cloud401.

@@ -774,6 +774,7 @@ export default function Academy({
           )}
           {view === "Test My Brain" && (
             <TestMyBrain
+              learner={learner}
               key={learner}
               lessons={recommendedLessons}
               progress={progress}

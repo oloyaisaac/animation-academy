@@ -1,3 +1,11 @@
+## 2026-12-14 — per-item Brain scheduling rules and preservation
+- Persist immutable per-rating receipts as the schedule source of truth, rather than a separate mutable cache; replay validates counters/due dates in TypeScript and Postgres.
+- Identity includes lesson/type/source fingerprint, excluding support/difficulty so retries survive preference changes. Different vocabulary terms/source revisions cannot inherit a different item's score.
+- Guardian selects a coarse support band; do not collect exact age/birth date. Age/difficulty changes scaffold reasoning and interval choices, not provider access or practical mastery.
+- A success advances spacing only when due and in a new session; a failure resets success streak and reduces difficulty. Preserve all repeated attempts without allowing small-bank repeats to inflate success spacing.
+- Legacy rating timestamps are unknown: retain scores and exact-source weakness hints, but never invent dated backfill receipts. New dated practice creates the schedule.
+- This completes rule-based scheduling, not clinical calibration; broader authored daily-contract/hosted authenticated workflow acceptance remains separately tracked.
+
 ## 2026-12-14 — functioning workflows with explicit evidence/AI boundaries
 - Reuse loaded lesson material to generate five progressive evidence tasks and a distinct production scenario, rather than duplicate the teaching. Do not equate generated brief coverage with150bespoke human-reviewed exercises.
 - Save immutable submission/rubric/evidence snapshots and project them into FK-linked private SQLtables transactionally. Revision needs changed saved evidence, not the same version with a checked box. Household competency can only derive from reviewed evidence; mastery requires3dates/3versions plus transfer, never legacy completion.
