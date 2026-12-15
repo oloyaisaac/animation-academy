@@ -1824,7 +1824,7 @@
   },
   "advanced_days_drafts_increment": {
     "date": "2026-12-14",
-    "status": "implementation-and-hosted-migration-complete-final-manager-rollout-pending-authenticated-browser-blocked",
+    "status": "implemented-deployed-authenticated-browser-acceptance-blocked",
     "published_advanced_days": 50,
     "original_diagnostic_cases": 8,
     "unit_integration_passed": 122,
@@ -1832,11 +1832,12 @@
     "new_draft_browser_passed": 1,
     "migration": "014 applied as 20261215150903; fingerprint unchanged",
     "remaining": [
-      "final draft-manager exact-SHA deployment",
-      "fresh authenticated production browser cloud-save/conflict acceptance (network/session blocker; no API keys needed)"
+      "fresh authenticated production browser save/reload/two-tab CAS conflict proof; owner-operated checklist docs/PRODUCTION_DRAFT_ACCEPTANCE.md; no API keys needed"
     ],
-    "browser_full_passed": 56,
+    "browser_full_passed": 57,
     "final_affected_browser_passed": 7,
-    "coverage_inventory": "docs/FORM_DRAFT_COVERAGE.md"
+    "coverage_inventory": "docs/FORM_DRAFT_COVERAGE.md",
+    "production_runtime": "99c3bdda4e44988f747c13d0a4560c75191262a1",
+    "deployment": "dpl_EoCAPiJKGTdAUY9C8Br8Zb8torUr"
   }
 }

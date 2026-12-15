@@ -1,3 +1,11 @@
+## RELEASE LIVE — implementation complete; authenticated browser acceptance OPEN
+
+Productionruntime99c3bdda4e44988f747c13d0a4560c75191262a1 verified exact-SHA READY/PROMOTED dpl_EoCAPiJKGTdAUY9C8Br8Zb8torUr with alias https://animation-academy-phi.vercel.app. FINAL122unit/integration/typecheck/build/FULL57browserPASS. Hosted014ledger20261215150903/guards enabled;2learners and fingerprint395df3ca17e3391a69fc6d1212e2a458 unchanged. Real postdeploy server-side HTTPS login200/anonymouscloud401/curriculum401PASS, not authenticated UI proof. All implementation/deployment blockers for requested draft hardening, coverage/lifecycle controls, study/revision-specific Brain identities and hosted migration are closed.
+
+Only remaining requested acceptance: fresh authorized production browser save/reload/two-tab CAS conflict check. This sandbox cannot connect to production HTTPS directly; GitHub Actions secrets access denied403. No credentials or fixtures were created, no RLS weakened, no real user password requested. Exact next action: owner signs in normally and follows docs/PRODUCTION_DRAFT_ACCEPTANCE.md; report pass/fail steps without posting passwords/cookies/private backups. APIkeys are NOT needed. Optional AI remains disabled pending separate provider eligibility review and secure server setup.
+
+Commits a8e958f (draft safety/source IDs),95a9141(revision provenance),99c3bdd(draft lifecycle manager); PR10OPENhttps://github.com/oloyaisaac/animation-academy/pull/10. Do not reapply014. This final checkpoint supersedes deployment-pending notes below.
+
 ## Draft lifecycle controls complete / hosted browser action remains — 2026-12-14
 
 FULL56browser suite PASS on runtime95a9141. Final small addition: Settings exposes per-learner raw draft export/key count/individually confirmed discard to free bounded storage without deleting attempts, reviews, plans, records or approved assets. Account sign-out still completes when sessionStorage is blocked. Typecheck/buildPASS and final7affectedbrowserPASS (all5draft tests plus desktop/mobile every-view dark audits).122unit/integrationPASS unchanged by this small UI delta.
