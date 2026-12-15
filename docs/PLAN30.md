@@ -1,6 +1,6 @@
 # Authoritative30task execution ledger —2026-12-14
 
-Exactly30major tasks are preserved alongside historical PRD stories. **26complete at stated course/example scope;4in_progress.** Completion does not mean learner mastery, human certification or a produced feature. Read the current [criterion-level acceptance table](PLAN30_CURRENT_ACCEPTANCE.md) for actual artifacts, limitations, tests and remaining work.
+Exactly30major tasks are preserved alongside historical PRD stories. **30complete at stated course/example scope;0in_progress.** Completion does not mean learner mastery, human certification or a produced feature. Read the current [criterion-level acceptance table](PLAN30_CURRENT_ACCEPTANCE.md) for actual artifacts, limitations, tests and remaining work.
 
 |Task|Deliverable|Status|Evidence|
 |---|---|---|---|
@@ -26,13 +26,13 @@ Exactly30major tasks are preserved alongside historical PRD stories. **26complet
 |20|Lip-sync and facial speech animation|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
 |21|Sound design and audio production|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
 |22|Complete AI video generation and clip direction|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
-|23|Professional video editing and post-production|in_progress|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
+|23|Professional video editing and post-production|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
 |24|Animation finishing and delivery standards|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
 |25|Manual animation tools and 2D/3D production|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
 |26|Professional animation pipeline and asset management|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
-|27|Feature-film development and pre-production|in_progress|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
-|28|Feature-film production and post-production|in_progress|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
+|27|Feature-film development and pre-production|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
+|28|Feature-film production and post-production|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
 |29|Animation business, intellectual property and distribution|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
-|30|Complete curriculum integration, capstone and final audit|in_progress|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
+|30|Complete curriculum integration, capstone and final audit|complete|[Current evidence](PLAN30_CURRENT_ACCEPTANCE.md)|
 
 [Historical small-step notes](history/PLAN30_EARLIER_EXECUTION_NOTES.md) are preserved but no longer describe current status.
