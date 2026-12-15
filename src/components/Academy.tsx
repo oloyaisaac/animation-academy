@@ -3,6 +3,7 @@ import StoryLab from "./StoryLab";
 import DesignStudies from "./DesignStudies";
 import VariantLedger from "./VariantLedger";
 import MotionExplorer from "./MotionExplorer";
+import DialogueWorkbench from "./DialogueWorkbench";
 import type { VariantReview } from "@/lib/image-studies";
 import PromptCentre from "./PromptCentre";
 import { designStudyNotes } from "@/lib/design-studies";
@@ -1398,6 +1399,83 @@ export default function Academy({
                         );
                       })()}
                     {lesson.id === "day-15" && <MotionExplorer />}
+                    {lesson.id === "day-18" &&
+                      (() => {
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === "workspace" &&
+                            r.owner === learner &&
+                            r.dialogueCueSheet === true &&
+                            r.status === "Draft",
+                        );
+                        return (
+                          <DialogueWorkbench
+                            key={`${learner}-dialogue`}
+                            initial={
+                              existing
+                                ? {
+                                    text: String(existing.cueText ?? ""),
+                                    fps: Number(existing.cueFps ?? 12),
+                                  }
+                                : undefined
+                            }
+                            onSave={(cueText, cueFps) => {
+                              putRecord(
+                                saveRecord(existing, {
+                                  kind: "workspace",
+                                  title: "Manual dialogue cue sheet",
+                                  owner: learner,
+                                  status: "Draft",
+                                  lessonId: lesson.id,
+                                  lesson: `Day ${lesson.day}: ${lesson.title}`,
+                                  dialogueCueSheet: true,
+                                  cueText,
+                                  cueFps,
+                                  notes:
+                                    existing?.notes ??
+                                    "Manual listening-led cue chart. Link approved audio and actual synchronized output; no automatic audio analysis or professional approval.",
+                                }),
+                              );
+                            }}
+                            onProfile={(name) => {
+                              const profile = state.records.find(
+                                (r) =>
+                                  r.kind === "audio" &&
+                                  r.owner === learner &&
+                                  r.teachingVoice === name &&
+                                  r.status === "Draft",
+                              );
+                              putRecord(
+                                saveRecord(profile, {
+                                  kind: "audio",
+                                  title:
+                                    profile?.title ??
+                                    `${name} — original voice profile`,
+                                  owner: learner,
+                                  status: "Draft",
+                                  teachingVoice: name,
+                                  category: "Character voice",
+                                  voice: profile?.voice ?? name,
+                                  description:
+                                    profile?.description ??
+                                    "Write original personality, intention, comfortable pitch/resonance, pace, articulation, emotional range and pronunciation. Do not imitate a real person.",
+                                  consent:
+                                    profile?.consent ??
+                                    "Not recorded or cleared yet. Document performer, recording/upload/publication permissions and limits before use.",
+                                  notes:
+                                    profile?.notes ??
+                                    "TEST LINE / INTENTION:\nTAKES AND RAW FILE REFERENCES:\nCOMPARISON / REVISION:\nNo generated audio or publication approval implied.",
+                                }),
+                              );
+                              notify(
+                                cloud
+                                  ? "Voice profile draft queued; check cloud save status."
+                                  : "Voice profile draft saved in Studio Voice & audio.",
+                              );
+                            }}
+                          />
+                        );
+                      })()}
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
                     <h2>Let’s look a little closer</h2>

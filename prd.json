@@ -1268,9 +1268,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: six substantial voice/lip-sync/sound studies integrated with day18 and versioned workspace evidence. Dialogue workbench has six schematic mouth shapes, validated listening-led frame cue parsing/saving and three editable unapproved Studio voice-profile draft actions. Two official Audacity recording guides retrieved/read with scope caveats.71 unit/integration,typecheck/build,2 focused browser PASS. Actual recorded profiles, rendered synchronized exchange, complete mixed scene and hosted sync/review remain outstanding; no audio generation or automatic sync claimed."
     },
     {
       "id": "PLAN30-20",
@@ -1290,9 +1291,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: six substantial voice/lip-sync/sound studies integrated with day18 and versioned workspace evidence. Dialogue workbench has six schematic mouth shapes, validated listening-led frame cue parsing/saving and three editable unapproved Studio voice-profile draft actions. Two official Audacity recording guides retrieved/read with scope caveats.71 unit/integration,typecheck/build,2 focused browser PASS. Actual recorded profiles, rendered synchronized exchange, complete mixed scene and hosted sync/review remain outstanding; no audio generation or automatic sync claimed."
     },
     {
       "id": "PLAN30-21",
@@ -1312,9 +1314,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: six substantial voice/lip-sync/sound studies integrated with day18 and versioned workspace evidence. Dialogue workbench has six schematic mouth shapes, validated listening-led frame cue parsing/saving and three editable unapproved Studio voice-profile draft actions. Two official Audacity recording guides retrieved/read with scope caveats.71 unit/integration,typecheck/build,2 focused browser PASS. Actual recorded profiles, rendered synchronized exchange, complete mixed scene and hosted sync/review remain outstanding; no audio generation or automatic sync claimed."
     },
     {
       "id": "PLAN30-22",

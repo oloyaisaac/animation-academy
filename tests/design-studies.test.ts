@@ -7,8 +7,8 @@ import {
 } from "../src/lib/design-studies";
 import { lessons } from "../src/lib/curriculum";
 test("tasks 07–10 have substantial differentiated studies linked to preserved lessons", () => {
-  assert.equal(new Set(designStudies.map((s) => s.id)).size, 22);
-  for (const task of [7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18])
+  assert.equal(new Set(designStudies.map((s) => s.id)).size, 28);
+  for (const task of [7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21])
     assert.equal(designStudies.filter((s) => s.task === task).length, 2);
   for (const s of designStudies) {
     assert.ok(lessons.some((l) => l.id === s.lessonId));
