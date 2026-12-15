@@ -1,3 +1,6 @@
+import { validateLearningTransition } from "@/lib/learning-system";
+import { validateBrainTransition } from "@/lib/brain";
+import { validateDailyTransition } from "@/lib/daily-learning";
 import { validateReviewTransition } from "@/lib/learning-review";
 import { ownedState } from "@/lib/cloud/snapshot";
 import { authenticated, assertWrite, failure } from "@/lib/cloud/server";
@@ -77,8 +80,26 @@ export async function POST(request: Request) {
     if (previousError || !previous)
       throw new Error("Cannot validate review history before saving");
     // A retry of an acknowledged operation is handled by the database's idempotency key.
-    if (previous.profile.last_operation !== operation)
-      validateReviewTransition(ownedState(previous, user.id), state);
+    if (previous.profile.last_operation !== operation) {
+      const owned = ownedState(previous, user.id);
+      validateReviewTransition(owned, state);
+      for (const learner of ["adult", "young"]) {
+        validateLearningTransition(
+          owned.profiles[learner].learningSystem,
+          state.profiles[learner].learningSystem,
+          learner,
+          state.records,
+        );
+        validateBrainTransition(
+          owned.profiles[learner].brain,
+          state.profiles[learner].brain,
+        );
+        validateDailyTransition(
+          owned.profiles[learner].dailyLearning,
+          state.profiles[learner].dailyLearning,
+        );
+      }
+    }
     const { data, error } = await db.rpc("save_academy_state", {
       expected_revision: revision,
       operation_id: operation,

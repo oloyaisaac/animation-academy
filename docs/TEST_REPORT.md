@@ -1,3 +1,22 @@
+## Daily-system follow-up — runtime d774bd5, local + hosted evidence
+
+- `npm test`:105/105PASS, including separate mocked provider contracts and real embeddedPostgres constraints/RLS/quota tests.
+- `npm run typecheck` and productionbuildPASS.
+- FULL `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3002 npm run test:e2e`:50/50PASS(5.8min). Newflow submits all5exercises/scenario/shared/weekly, observedrubric and weaknessrevisioncard,7reflections/resume,10Brainanswers/ratings, personalmistakesearch, disabledAIandforeignorigin, youngerprofiledenials; priorStudio/provenance/auth/darkmobile/contentregressions pass.
+- Newbrowser first failures: exact label locators included selectoptions/filledtextareacontents. Use accessible role+name selectors; kept all assertions. Scoped historical completioncheckboxassertions to explicitly labelled legacycompletionregion rather than new sessionchecklist.
+- Hosted migrations010/011/012 verified by ledger versions20261215125648/20261215125749/20261215125809; guardsenabled,5tablesRLS,0AIownersenabled. Privateprogressfingerprint59be2ae9322d755758d8c67614c08632UNCHANGED across migration.
+- Hosted SQL fresh rollback-only syntheticowner/outsider: versionedevidence/submissionprojection,3criterionreviewprojection,append-onlydenial,otherownerreadexclusion,directhistorywritedenial and disabledAIreservationdenialPASS. All syntheticusers/progress/evidence/submissions rolledbackandabsenceverified. No email/providerrequest or existingrecordmutation. This verifies real hostedSQL/RLS, not a new authenticatedHTTPSUI/CASsession.
+- Verceldeploymentdpl_51cBxvW3aN7dUUcvvUXz3FH9Qstx exactSHA d774bd5044866ef1c98ab6abc1cb7f259531151f READY/PROMOTED at https://animation-academy-phi.vercel.app.
+- Real productionHTTPS: same-originPOST/api/assistant200/disabledtrue;foreignOrigin400;anonymousPOST/api/cloud401. No liveconfiguredproviderchecks,paidactivationorcostclaim. Gemini live use server-blocked by current terms; OpenRouter remainsdisabled.
+
+Remaining acceptance is explicit in DAILY_SYSTEM_AUDIT.md, including item-level age/adaptive scheduling, all-form drafts, advanced-study daily conversion/bespoke authoring and fresh authenticated hosted full workflow verification.
+
+## Daily enhancement DAILY-01 — 2026-12-14 (local)
+
+Implementation f16513b; follow-up test-harness fixes use configured Playwright baseURL rather than hard-coded port3000. Fresh npm test **96/96**, typecheck **PASS**, production build **PASS**, targeted browser **9/9** and follow-up FULL browser **47/47 PASS (5.3min)**. First full run45/47failed: auth same-origin test supplied the wrong port and fresh-context theme tests opened old-server URLs; corrected URL selection without weakening assertions, reran entire suite. No runtime changes after tested build.
+
+New coverage: exactly five mixed grounded questions across 30 bundled+30 hosted-v4 lesson inputs, malformed/empty/duplicate responses, append-only transitions and local Postgres trigger, unchanged legacy progress, model gating, saved revisions, mobile layout and separated profile storage. Existing Studio/approval/evidence/auth/dark/responsive regressions pass. No hosted migration010 application, live auth/RLS/provider verification, AI feature or full daily-system acceptance is implied.
+
 # Test report — 2026-12-14
 
 ## Passed

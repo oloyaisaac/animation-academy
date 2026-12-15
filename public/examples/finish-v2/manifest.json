@@ -1,0 +1,367 @@
+{
+  "id": "shared-signal-finish-v2",
+  "date": "2026-12-14",
+  "scope": "Finished54second original limited-animation course short and full authored feature-development screenplay/design/handoff. Not a completed feature, independent approval, human table read, confirmed feature runtime or learner achievement.",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 1465,
+      "sha256": "c44ae16ecdb1442cc0dea2b599f5e0ba8a54a5a8432c74f9126ac5ff1de1c433"
+    },
+    {
+      "file": "archive-layered.ora",
+      "bytes": 24362,
+      "sha256": "6fce7a35b87fcaa070b0b7626527b2a94d1e15275fc570cb9d6816310641db73"
+    },
+    {
+      "file": "build_feature_handoff.py",
+      "bytes": 8994,
+      "sha256": "9e9268095b1b61e95f9ebc6bb8810edf4a5f58fb0e36d5665d775d3f4fd5d4c6"
+    },
+    {
+      "file": "build_feature_revision.py",
+      "bytes": 4573,
+      "sha256": "3d41a23ed798bff7a4c0fe91db7b6c892c28c645406cc9dffbaafe75d1cc5d61"
+    },
+    {
+      "file": "build_finish_editor_v2.py",
+      "bytes": 4031,
+      "sha256": "250e6769d6dec7266acb122ea46b02d52d75b5b68e8026ace53029fdfd5d1175"
+    },
+    {
+      "file": "build_polished_short.py",
+      "bytes": 14336,
+      "sha256": "f666c3f55a6602238353ff049f4bb1823a97934cb229688bbedcdc12b3c06885"
+    },
+    {
+      "file": "development-review.md",
+      "bytes": 10213,
+      "sha256": "6505b64ca33a69eead29e1276cc89f698eb155c2fd5dd78e5584ca1dde27b50d"
+    },
+    {
+      "file": "episode-board-01.png",
+      "bytes": 22832,
+      "sha256": "d0ff61a497bc746f33db3fca4f6a21f6e49f2cd442c81905aad6e6bf976abc00"
+    },
+    {
+      "file": "episode-board-02.png",
+      "bytes": 112455,
+      "sha256": "0bf02984542218fcffdb94c1ba05fbc4b2bdfe7fb668985465941f363f3a1b9a"
+    },
+    {
+      "file": "episode-board-03.png",
+      "bytes": 93593,
+      "sha256": "cf96b3711657fc9ec80513462d34eca8151c0452be6d43c3a09a18bf9dce5acc"
+    },
+    {
+      "file": "episode-board-04.png",
+      "bytes": 100503,
+      "sha256": "accc4cf0f48a5b287d573918512d52c7e14c6323b016bac8567c91fa215f58b6"
+    },
+    {
+      "file": "episode-board-05.png",
+      "bytes": 66371,
+      "sha256": "886d838f499d263f8172ec1c00c89d4f7b38493d57cd13b7054e7fd08838de0d"
+    },
+    {
+      "file": "episode-board-06.png",
+      "bytes": 69599,
+      "sha256": "f698119c95a53588993a64790fa2f429d97d190dff48049f3370a324193c65f9"
+    },
+    {
+      "file": "episode-board-07.png",
+      "bytes": 111487,
+      "sha256": "e280f4462f46a722a4a61b0e1c5a20c3a943e92b4761797c06eb5484f63b830e"
+    },
+    {
+      "file": "episode-board-08.png",
+      "bytes": 116409,
+      "sha256": "15cd426d507eaeb50e20f7adc0e62d586cd6ddab994bd184afb32cdc670ece0c"
+    },
+    {
+      "file": "episode-board-09.png",
+      "bytes": 19169,
+      "sha256": "b4e8b3f5ea1e39011dcdcadfa40df855cf53edd23b78f2c9cf809bfa318ba9b5"
+    },
+    {
+      "file": "episode-board-10.png",
+      "bytes": 31507,
+      "sha256": "4bd4993567ee7978c2101d740de56d924e5cea98558f45c94bbffee99a9af681"
+    },
+    {
+      "file": "episode-dialogue.flac",
+      "bytes": 1147227,
+      "sha256": "6e15d5d366fd72356f34fd636e7892ba17498e129150d4dcfa76c04cbe5b3265"
+    },
+    {
+      "file": "episode-edit.blend",
+      "bytes": 419720,
+      "sha256": "577b8beeb3465c1a1df8bb03dd72eaaa45a7a671f28ba8dc044d225d7c76285e"
+    },
+    {
+      "file": "episode-effects.flac",
+      "bytes": 82659,
+      "sha256": "ced54b11c10fba3d42205c28e5f652b53e90cb02671761c0ee4c6ad89dca44df"
+    },
+    {
+      "file": "episode-mix.flac",
+      "bytes": 2138036,
+      "sha256": "d9a693d4fe583e84774298a64eb01818f23c8ac5337557397ac83f199a4f8950"
+    },
+    {
+      "file": "episode-music.flac",
+      "bytes": 1361314,
+      "sha256": "519c0da71d037c208b9b2620a4d0ccf5278f7b1280c477b00651aa78ceb6ac49"
+    },
+    {
+      "file": "episode-native-vse.png",
+      "bytes": 195822,
+      "sha256": "9c8fd73d10131bc940e98f33819025b9d72564ab7784b2c42b3cfab34d88913f"
+    },
+    {
+      "file": "episode-timeline.json",
+      "bytes": 5032,
+      "sha256": "df5fc5db0deed1d3f17b28add30b60b5d0a8efbe746a3d51dc26428cda0402f0"
+    },
+    {
+      "file": "episode-vertical.mp4",
+      "bytes": 2427533,
+      "sha256": "a7767118a5089035c3822394f369059bb1f91ad62e75b49b999685da097aed03"
+    },
+    {
+      "file": "episode.mp4",
+      "bytes": 3117411,
+      "sha256": "7f19a7c6d7b6623d2cda79f32fcbaddb25d61ae067eecd4e220dccb972ae2602"
+    },
+    {
+      "file": "episode.vtt",
+      "bytes": 574,
+      "sha256": "dcb415690f77c2b11e3b180d9513d695586e337bac39702ea12e0e50f72c7c71"
+    },
+    {
+      "file": "final-quality-review.md",
+      "bytes": 5257,
+      "sha256": "8b0dfdd5b00e8799895506a147a9e898f13c4c0bbea7a2b27bf5cee81e6cc9b8"
+    },
+    {
+      "file": "final-source.zip",
+      "bytes": 13050117,
+      "sha256": "88d84cb84937031f839b1d873bdb72c9e7585c9f81ed7db3b20542f54bb6dee3"
+    },
+    {
+      "file": "loudness-export-measured.json",
+      "bytes": 264,
+      "sha256": "124adf464abb85c9e0e6605a8fb069b2614df45cb0bce4e0691ad77058e72d81"
+    },
+    {
+      "file": "loudness-first-pass.json",
+      "bytes": 265,
+      "sha256": "41ce8433875e6e353bbd79bcdb52f2e4fb10e41b442dbbf56cd71fb423be110e"
+    },
+    {
+      "file": "native-editor-acceptance.json",
+      "bytes": 795,
+      "sha256": "fdb819a3f1ed03d5e27e7668e337f7612d1746fd87fc263dc5c478e5fcf7006c"
+    },
+    {
+      "file": "neri-back.png",
+      "bytes": 3257,
+      "sha256": "8ec31d535e2f5254a40abc1700e39cc47c0751c7b212c78252a28d103f50ef0d"
+    },
+    {
+      "file": "neri-expressions.png",
+      "bytes": 21441,
+      "sha256": "bb397feb394261648610e10f540bd8d91948be316fc256d4ecf9304612806e6c"
+    },
+    {
+      "file": "neri-front.png",
+      "bytes": 2997,
+      "sha256": "81d1a37418938ffb4a4a0e456cc57d5d495f02bd86ffe981866b533a801bb445"
+    },
+    {
+      "file": "neri-side.png",
+      "bytes": 2604,
+      "sha256": "7643fb5149e34dbde7f06997c488b4c526aca82550b0af71c0ebba172a5de042"
+    },
+    {
+      "file": "neri-three-quarter.png",
+      "bytes": 3187,
+      "sha256": "3b3a726bfcc8938e39dae27cc7b9fb3c75c6fd54708ce02b413041ef18360d25"
+    },
+    {
+      "file": "neri-turnaround.png",
+      "bytes": 12938,
+      "sha256": "688f384ce592e016a1aaec7a2a9245f7254b949959dc6e3a08e4ab81f353854c"
+    },
+    {
+      "file": "package_final_finish.py",
+      "bytes": 3143,
+      "sha256": "9133a8ef0c032b9b9cbb932afb09cce7e58a31d79124473fa44caed1ac7c90ef"
+    },
+    {
+      "file": "performance-after.mp4",
+      "bytes": 161240,
+      "sha256": "832db375be9512db9afc35bf2531090f6d223118032b39f9227b6299bb10cdaa"
+    },
+    {
+      "file": "performance-before.mp4",
+      "bytes": 144471,
+      "sha256": "80fd556019a300af673b8b27eb1b7476fe1518e17b96ce92c449c8af3673186f"
+    },
+    {
+      "file": "portrait-layout.png",
+      "bytes": 16452,
+      "sha256": "810bb7ff3e5fa15499d239a9ccae8f431c67111bf23aa122f617d58348c5eac9"
+    },
+    {
+      "file": "render-time.json",
+      "bytes": 120,
+      "sha256": "130464ba443737b4eda3c1f3d5b948ad458175f73dfdf5addd6ae2345038f77e"
+    },
+    {
+      "file": "requirements.txt",
+      "bytes": 103,
+      "sha256": "138fe96439163de61e31331fa223126b2780cbd0c66ba7274bd2525b4e084cf7"
+    },
+    {
+      "file": "restore-acceptance.json",
+      "bytes": 567,
+      "sha256": "541b51fd4e07273a208673de86bc2bc4d9c6534f086902904d84bd951f389b03"
+    },
+    {
+      "file": "restore_final_finish.py",
+      "bytes": 1701,
+      "sha256": "4123e0a887701576f143353155a6c91f27418ff0ec6572217cbb161de963e62b"
+    },
+    {
+      "file": "screenplay-index.json",
+      "bytes": 29562,
+      "sha256": "1ca727cf269642f48cd45ae8ac8a7e28b38f8defe61f0f9a6ab12e59658def4a"
+    },
+    {
+      "file": "short-script.md",
+      "bytes": 2251,
+      "sha256": "31cfc0582a0098b9d47a3ee8bf5576362ff2809242d95a402a1be204b8822403"
+    },
+    {
+      "file": "shots/episode-01-TITLE.mp4",
+      "bytes": 33267,
+      "sha256": "088ae82df420b0b154422e90b905c30347c1f974659e26e632e2acbbee1751e4"
+    },
+    {
+      "file": "shots/episode-02-13A.mp4",
+      "bytes": 270462,
+      "sha256": "ee31f6355c8452c89f28962bd59556e1488097a40a44216b581cc91830fd7516"
+    },
+    {
+      "file": "shots/episode-03-14A.mp4",
+      "bytes": 136223,
+      "sha256": "98616f49e8bf86377bfbacf1557536853c6c5c3eed3394cd112b6b12871fd9a9"
+    },
+    {
+      "file": "shots/episode-04-14B.mp4",
+      "bytes": 160903,
+      "sha256": "3cdf0285635162bca8830b5131e729d5529a0bf3cde7c415267ae3a9c16d1a53"
+    },
+    {
+      "file": "shots/episode-05-15A.mp4",
+      "bytes": 215692,
+      "sha256": "e77181a219b9e9bd98cec0fe2ab6de400a2ffec00de6e504f7c23387f1a30540"
+    },
+    {
+      "file": "shots/episode-06-15B.mp4",
+      "bytes": 239305,
+      "sha256": "5d67e39977f38621d2d9badd38706f1ef66558c6d8d7f363d0f3c0779db44f5e"
+    },
+    {
+      "file": "shots/episode-07-16A.mp4",
+      "bytes": 292856,
+      "sha256": "70e7b3e7c762cbda71da39f1c1e2a49a2a086ac2af789cd9b3a0a9cb73a4493f"
+    },
+    {
+      "file": "shots/episode-08-16B.mp4",
+      "bytes": 308080,
+      "sha256": "d670aceea4c1294e3612d823bdba8b32722480efdf20c6645b09ea1bcb183155"
+    },
+    {
+      "file": "shots/episode-09-16D.mp4",
+      "bytes": 29694,
+      "sha256": "f81b868be94768904a660eff0ac71e6b6de233d2ec6e953632124534a582ef0d"
+    },
+    {
+      "file": "shots/episode-10-CREDITS.mp4",
+      "bytes": 45328,
+      "sha256": "5c1a7739c24adba5f5206a04db58561b3f59927deb2ec25b796c7c0540af1143"
+    },
+    {
+      "file": "synthetic-read-through.json",
+      "bytes": 8691,
+      "sha256": "8d1be19ed7a8c3ddc1d98315651cfbb50431744b9bc59c4a163d1556c93e7be5"
+    },
+    {
+      "file": "take-13A.wav",
+      "bytes": 162390,
+      "sha256": "0e4d67bb23324a367d9d4c0ab9bbec1a2cf07eff607da203a443708174063c3a"
+    },
+    {
+      "file": "take-13B.wav",
+      "bytes": 89666,
+      "sha256": "f7dbf482c550ab100d3cc173d33745d608e057a81d54458eb60011c4f7525357"
+    },
+    {
+      "file": "take-13C.wav",
+      "bytes": 129118,
+      "sha256": "4502a21e55fa8b28abd7b645f06811d05466e20fc5816bb8e17f07daf0c3a0df"
+    },
+    {
+      "file": "take-14A.wav",
+      "bytes": 67530,
+      "sha256": "d88c8abc6c37870c7da2e203d20c9cd22a840fe2ed5f8037f5335fc33e7be506"
+    },
+    {
+      "file": "take-14B.wav",
+      "bytes": 90078,
+      "sha256": "8ffc5627ba4151818f905ee2fe2342d5901cc4964d22e1b2c1226357b50c971c"
+    },
+    {
+      "file": "take-15A.wav",
+      "bytes": 121968,
+      "sha256": "c930fe4e036d55cb9aa062fb44ab7196caee8566c1ca3beb7d212c43cb33dab5"
+    },
+    {
+      "file": "take-15B.wav",
+      "bytes": 132840,
+      "sha256": "51c6c8bbf868f529b66bd3795772e8607508eb9a0b5058a8ba48e44895683b51"
+    },
+    {
+      "file": "take-15C.wav",
+      "bytes": 102730,
+      "sha256": "f55a58391951f29d4e4c5b1306f3cb69a387d441da0b419b0a55816f2480380c"
+    },
+    {
+      "file": "take-16B.wav",
+      "bytes": 110680,
+      "sha256": "d0b9bc8ca90118eac9a4616139dda8b67719b072935a821f9ef03e98d4c68cdd"
+    },
+    {
+      "file": "technical-acceptance.json",
+      "bytes": 1585,
+      "sha256": "5585f0b178fba72ab9ca6d7b3c6679b08bd6c736554590b29c6f83e8437ab0b8"
+    },
+    {
+      "file": "the-shared-signal-revision-2.fountain",
+      "bytes": 87078,
+      "sha256": "a04dbf58e37c256d033607ff540ed42144bde5f7b68daca68353ba92b2db46a1"
+    },
+    {
+      "file": "the-shared-signal-revision-2.pdf",
+      "bytes": 98193,
+      "sha256": "ec7088351c2211992aec2379652df58b4755f2636b16a09a7146e5e1a4742d52"
+    },
+    {
+      "file": "verify_final_finish.py",
+      "bytes": 3687,
+      "sha256": "4631ac644a09f496bce98ae6cde792dd69faa3b03587994e3cfd8f84a6371fb0"
+    }
+  ]
+}

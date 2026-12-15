@@ -1,4 +1,10 @@
 import {
+  validateLearningSystem,
+  type LearningSystem,
+} from "../learning-system";
+import { validateBrain, type BrainState } from "../brain";
+import { validateDailyLearning, type DailyLearning } from "../daily-learning";
+import {
   validateCapstoneReview,
   type CapstoneGateReview,
 } from "../capstone-review";
@@ -13,6 +19,9 @@ import { validatePreparation, type PreparationState } from "../preparation";
 import { validateReviewHistory, type EvidenceReview } from "../learning-review";
 import type { RecordData } from "../studio";
 export type LearnerProgress = {
+  learningSystem?: LearningSystem;
+  brain?: BrainState;
+  dailyLearning?: DailyLearning;
   resourceBookmarks?: string[];
   glossaryBookmarks?: string[];
   preparation?: PreparationState;
@@ -72,6 +81,12 @@ export function validateState(value: unknown): asserts value is AcademyState {
     validatePreparation(s.profiles[learner].preparation);
   for (const learner of ["adult", "young"])
     validateReviewHistory(s.profiles[learner].evidenceReviews, learner);
+  for (const learner of ["adult", "young"])
+    validateDailyLearning(s.profiles[learner].dailyLearning);
+  for (const learner of ["adult", "young"]) {
+    validateLearningSystem(s.profiles[learner].learningSystem, learner);
+    validateBrain(s.profiles[learner].brain);
+  }
   for (const p of [s.profiles.adult, s.profiles.young])
     if (
       !Array.isArray(p.completed) ||

@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "file": "episode.mp4",
+      "fullActualAVDecode": true,
+      "frames": 1296,
+      "fps": 24.0,
+      "dimensions": [
+        960,
+        540
+      ],
+      "seconds": 54
+    },
+    {
+      "file": "episode-vertical.mp4",
+      "fullActualAVDecode": true,
+      "frames": 1296,
+      "fps": 24.0,
+      "dimensions": [
+        608,
+        1080
+      ],
+      "seconds": 54
+    },
+    {
+      "file": "performance-before.mp4",
+      "fullActualAVDecode": true,
+      "frames": 192,
+      "fps": 24.0,
+      "dimensions": [
+        960,
+        540
+      ],
+      "seconds": 8
+    },
+    {
+      "file": "performance-after.mp4",
+      "fullActualAVDecode": true,
+      "frames": 216,
+      "fps": 24.0,
+      "dimensions": [
+        960,
+        540
+      ],
+      "seconds": 9
+    },
+    {
+      "actualEncodedAACIntegratedLUFS": -16.18,
+      "actualEncodedAACTruePeakDBTP": -1.94,
+      "scope": "Measured input fields from final file, not the filter hypothetical output fields or universal platform compliance."
+    },
+    {
+      "screenplayWords": 15241,
+      "writtenScenes": 64,
+      "typesetPages": 48,
+      "syntheticFullTextReadSeconds": 5819.136462585035,
+      "plannedScreenMinutes": 67,
+      "scope": "Complete authored development screenplay/read coverage/design handoff, NOT measured screen runtime, independent approval or completed film."
+    }
+  ],
+  "scope": "Actual decode/count/loudness/source/read-coverage/design-format/native picture checks; artistic acceptance is a separate authored review, not a result of these tests."
+}

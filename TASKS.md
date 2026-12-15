@@ -1,3 +1,32 @@
+## Deployment verification follow-up
+- [x] Pushed runtime d774bd5 and deployed exact SHA; production READY/PROMOTED dpl_51cBxvW3aN7dUUcvvUXz3FH9Qstx.
+- [x] Real production HTTPS disabled-assistant200, foreign-origin400 and anonymous-cloud401.
+- [x] Fresh hosted SQL synthetic evidence/submission/review/isolation/append-only/disabled-quota checks; all fixtures rolled back and absence verified.
+- [ ] Full newly authenticated browser/cloud-CAS workflow acceptance (SQL/anonymous smoke is not that).
+- [ ] Next: item-level age/difficulty-aware Brain due-date scheduling, then advanced-study daily conversion/bespoke cases/all-form drafts as detailed in audit.
+
+## Daily-system follow-up runtime delivered — final acceptance still open
+- [x] Five progressive source-grounded exercises per30lessonpages, versioned workspace evidence, scored observed rubric review; no checkbox mastery.
+- [x] One independent adult scenario; younger has no scenario/provider controls; gated model/revisions.
+- [x] Shared contributions, five-lesson-group weekly brief/submissions, reviewed-weakness revision cards;7reflections,5levels,configurabletiming/checklist/resume.
+- [x] Dated searchable personal mistake records and clearly labelled reference pitfalls.
+- [x] Standalone10prompt/7modeBrain with actual-history eligibility, weakness/recency priority, saved answers/recall ratings/retries/recommendations.
+- [x] Optional disabled server adapters, origin/auth/owner gates, bounded transient fallback, private DBquota reservations/usage;105unit and50browserPASS.
+- [x] Hosted migrations010/011/012 applied; progress fingerprint unchanged;0AIownersenabled.
+- [ ] Exact-source production deployment and fresh hosted workflow acceptance.
+- [ ] Full acceptance refinements in DAILY_SYSTEM_AUDIT: advanced-study daily contract, bespoke case authoring, all-form drafts, calibrated age/item scheduling and legacy-completion integration.
+- [!] Gemini live use blocked by current provider under18-client terms; do not bypass with guardian checkbox. OpenRouter live verification awaits eligible explicit owner setup, no keys/credits assumed.
+
+## Active daily-system enhancement — 2026-12-14
+- [x] DAILY-01: five grounded knowledge questions, gated guidance, persistent append-only attempt revisions, actual-history links; local tests only.
+- [ ] DAILY-02: five evidence exercises, adult-only independent scenario, seven reflections, five levels, persisted checklist/resume and timing.
+- [ ] DAILY-03: separate shared/weekly work, planned weakness revision, mistake library and longitudinal competency.
+- [ ] BRAIN-01: grounded adaptive seven-mode Test My Brain.
+- [ ] AI-01: secure disabled-by-default Gemini/OpenRouter adapters, quotas, fallback, terms/setup and mock/live separation.
+- [ ] DAILY-04: fresh hosted config audit, migration010+future schema application, publication/deployment and all integrated acceptance workflows.
+
+Prior course completion below is historical and does not close these stories. Next: DAILY-02 evidence exercise authoring/schema.
+
 ## Final deployment checkpoint —2026-12-14
 
 Finalruntimea5250372a862c27b73b679d3f5b486ec56060486,deploymentdpl_CVw17mw2fpR1qB7cZ8NxReFmFLaKREADY/PROMOTED,https://animation-academy-phi.vercel.app. Bothfinalassetpack/characterlabmanifestsexactSHAverifiedoverrealHTTP200; no pendingpublication/deploymentfortheimplementedv3package. Database15v3lessons/8cases/50studies/all30v1preserved.88unit/integration,typecheck/buildPASS;full45browserPASSbeforelinkonlydelta;threeaffectedbrowserPASSafterfinalrebuild.11additionalfreshsessionHTTPacceptancechecksandfixturecleanuprecordedinHOSTED_ACCEPTANCE. OfficialResolveStudio21.2.1hardwaresectionnowreadinfull/versionbounded;exact21.2.2unknown,Kdenlivefreefallbacksupported.
@@ -297,3 +326,23 @@ Implementation commit `1ed714a952a35a9a9eed3ef6233bee0c803e3851` pushed on the s
 **90/90 unit/integration, typecheck, production build and FULL46/46 browser PASS**. Browser includes actual54second metadata/dimensions, mobile navigation, idempotent nine-linked-draft import, no adult/young completion/review awards, dark desktop/mobile and all prior regression coverage. Earlier attempt overlapped rebuilding `.next` under a running server; three later tests failed/timed out and run was interrupted. Restarted against finalized unchanged build and reran ENTIRE suite:46passed in5.7minutes, no application/test assertions loosened. Earlier first focused test also found a test-only wrong state.progress field; corrected assertion to real profiles.adult/young.completed/evidenceReviews, then fullPASS. Source package initially raced last native render causing hash test failure; repackaged AFTER render completion,90testsPASS with exact hashes. No hidden failed acceptance.
 
 Actual media decode/native/repair reports under `public/examples/finish/`; manifestSHA256 `dbc71d0107ea3d0e89c5592f44e207396c688b1e564e61a5ddfcce367cf01cbb`, shortSHA `f71caea84e8aeba56dd5091d77b49b24435b5212713a34de6e03d4fef4e80eae`, workprintSHA `2cec86da241a4c5648753cf51484866593a910a86b85f12cf4c4330d5c266cc0`. No DB migration or existing learner mutation. Exactly30major tasks retained;27complete;23/27/30OPEN. Existing draft is condensed, NOT feature-length production screenplay. Short is actual edited example, NOT professionally polished acceptance. Full-film release HOLD. Next actual work: stronger short performance/polish and full screenplay read-through/expansion/revision/design turnaround, not another false all30audit closure.
+
+## Final three deliverables implementation — 2026-12-14 (publication in progress)
+
+Actual new fine-cut2 short54seconds/10shots/24fpsdrawings with intentional holds, directed arm/gaze/brow/settle, antialiased puppets, question/reaction edit, resolved return-answer/duty ending, designed portrait, separate48kHzstereo losslessFLAC stems and actual encoded master measured-16.18LUFS/-1.94dBTP. V1 remains immutable. Real independent source-ZIP extraction/native picture reopen/10cliprelink/frame97pixelcomparisonPASS. No Audaspace/nativeaudio/GUI claim.
+
+Full original feature-development screenplay revision2:15241words/64scenes/48naturallytypeset12ptCourierpages, all action/dialogue/ending. Adds actual garden-tray stake/Pipcapacitypromises/Neriownrecordrigidityarcs, replaces duplicate/contradictory rehearsal beats. Authored67minute blocking budget is estimated, NOT measured screen runtime; actual local synthetic full-text read5819.136s/64scenes includes directions, NOT human read or proof of film length. New Neri4views/8expressions and real archiveORA. Authored production handoff accepted for representative development work; wholefilm performance/production/release lock remain actual future gates. Previous84sworkprint is explicitly draft1compressedadaptation, not silentlyv2footage.
+
+Corrected lesson mapping: major tasks27/28/30 are NOT nonexistent day-27/day-28/day-30lessonIDs (those daynumbers belong to immutable foundationIDs). Final supplement uses actual day20/21/23/24software/feature/capstone lessons. Ten linked v2Studio drafts separate short/featureepisode records, keep originalv1imports/learnerwork, noapproval/progress. V4catalog appends finalcase tofourlessons only; basev3 SHA062073...bb49d unchanged. Trusted publisher rejects editorialdrift and learnerexecute, preserves everyotherfield/history/50studies. EmbeddedPostgres real publish/replay/conflict/unchangedhistory/progressPASS;93unit/typecheck/buildPASS; FULL46browser running against finalized build (do not rebuild under it). Production publication/deployment pending; don't claim final30closure before those checks. PR7foundMERGEDexternally; samefixedbranch, no switch/merge performed.
+
+## Final acceptance —2026-12-14: all30course deliverables verified
+
+**30/30complete at documented authored teaching/worked-example scope.** Remaining23/27/30nowclosed from actual fine-cut2/story/design/source/integration evidence, not tests alone. Full feature movie, confirmed screen runtime, independent human approval, financed production and learner competency are NOT claimed. Exactly30stable major tasks and original30lessonIDs/12stages/50studies/historicalprogress remain. Current30rowtable docs/PLAN30_CURRENT_ACCEPTANCE.md; prior27/30table archived docs/history/PLAN30_FINISH_V1_ACCEPTANCE.md. Full67minute screenplay timing is an estimate; actual5819.136second synthetic all-text read includes directions, not film runtime/human table-read approval. Authored development handoff is ready for representative boards/design/budget; whole-film production/release remain separate future gates.
+
+Runtime/content commit5c2bc59d077fdd032c4e1cdbdbc61da9981119d0; Verceldpl_BNbB7MKHuqEFN6ruootkTAer3949explicitREADY/PROMOTED, https://animation-academy-phi.vercel.app. Real production manifestGET200/exactSHAeae6098a1565eddfdae38f7df9f632d42a5f261598355a08cd3d93597da5c20c; nativeevidenceGET200/10picture/0audio. ActualHEAD200/exactbytes:short3117411,portrait2427533,sourceZIP13050117,PDF98193. HEAD is not remote fullbinary/playback validation. Local actual fullAVdecode and framechecksPASS. Source native restore extracted independent ZIP/reopened/resolved10clips/renderedframe97/maxchanneldiff0PASS, not GUI/audio/nativefullfilmproof.
+
+Hostedv4published from exact reviewed GitHub source/hash2173b96867208a12816cbac7c740c01cfe28f3c5761d1ca584ecaaacd991cf18. Four append-only revisionsday20/21/24=4,day23=3;30publishedlessons/30v1versions/50studies/finalcaseon4lessons. Replay0; publisherdeniedanon/authenticated; allhistoricalversionrows and profile/learner/StudiofingerprintscomparedwithintransactionUNCHANGED. No newfixture/account/key/privateuserdata mutation. Existing prior hostedauth/storage/reviewerchecksremainhistorical, NOTnewfreshsessionclaims.
+
+**93/93unit/integration,typecheck,productionbuild,FULL46/46browserPASS(5.6min)**. Browser includes actual54smedia/PDF, tenlinkedv2draftidempotence/persistence, distinctshort/featureepisode relationships, no learnerapproval/progress, dark desktop/mobile and all oldregressions. Final closure onlychangesPRD/docs/ledgerassertion; no runtime change after5c2. SourceZIP losslessFLAC reduces newtrackedassetfolder27MB, not74MBrawWAV duplication.
+
+Observed implementation failures fixed without hiding acceptance: FFmpegloudnessJSON had trailingprogress ->raw_decodecorrectlyparses; actualportraitdecodecaught25fps/1349frames ->explicit24fpssource/output and54s now1296frames; initialsyntheticreadsplitignoredB-suffix ->regexnowcoversall64scenes, actualreadtime5819.136s; embeddedDBtestcomparedunrelatedearlierday1editorialedit tobasecatalog ->assertionsnowexplicitlyverifyunchangedexistingedit/history, publisheralreadyrefuseddrift. No tests relaxed to call filmprofessional. NativeAudaspacelimitationremainsvisible; finalauthorqualitybrief distinguishes schematic syntheticperformance fromhumanacting. PR7alreadymergedexternally; samefixedbranch retained, followupPRcreationnext.

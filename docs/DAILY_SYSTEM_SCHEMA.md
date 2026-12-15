@@ -1,0 +1,32 @@
+# Daily system schema — additive, 2026-12-14
+
+No existing lesson IDs, progress fields, Studio versions or approved assets are replaced. Browser local mode and export use the existing profile envelope. Cloud saves retain owner RLS, transactional CAS and append-only validation.
+
+## Knowledge: migration010
+Optional `learners.progress.dailyLearning` stores immutable prompt/model/criteria snapshots, response and date. Existing answers/completion are preserved separately. Trigger guards direct writes, duplicate IDs, stable lesson references, history deletion and identity changes.
+
+## Workflows: migration011
+`learners.progress.learningSystem` contains version1 submissions, household reviews, personal mistakes and mutable day plans (five-level selection,8timeboxes, explicit session checklist,7reflection answers and resume draft). Before-write trigger projects new immutable entries into:
+- `learning_submissions`: owner/profile FK, learner FK, lesson FK, workspace evidence FK + preserved version, kind/target/date, snapshotted brief/rubric/response.
+- `learning_work_reviews`: owner/learner FKs and composite submission+learner FK; three scored0–2criteria with required observations, reviewer/date.
+- `learning_mistakes`: owner/learner/lesson FKs, date and cause/detection/correction/before/after record.
+
+Owner-only select RLS; anon/authenticated direct writes revoked. A narrowly scoped definer trigger performs projection transactionally from an owner-authorized learner write, checks workspace ownership/current or historical evidence version, blocks younger scenarios and immutable history changes. New indexes support learner/lesson/date and submission review retrieval. Revisions require a source submission from the same learner/lesson and a changed evidence version or record.
+
+Brain sessions remain private version1 learner progress:10question snapshots, source lesson IDs, saved answer and one immutable recall rating per prompt. New attempts use new sessions, not edited scores. API validates shapes/transitions; DB trigger guards session identity, saved answers and ratings. These self-ratings do not confer competency.
+
+Household lesson competency derives only from reviewed practical/scenario/revision evidence: demonstrated after a fully evidenced rubric; mastered only after at least3distinct submission days and3evidence versions including a transfer-level submission. This is household assessment, not independent certification or authenticated reviewer-role separation. Legacy completion/session checkboxes do not count.
+
+## Optional AI: migration012
+Private operator-written `assistant_settings` and owner-readable `assistant_requests` contain caps/receipts, not secrets or prompt/response histories. Security-definer reservation locks per owner before counting UTCdaily/monthly requests and reserved tokens. Quotas are conservative reservations, never refunded on errors. Missing settings/disabled row denies use. Owner can finalize their own receipt once, never edit caps/refund reservations. See AI_ASSISTANT_SETUP.md.
+
+## Hosted application
+Project `wqzuukeolaayqljaskqb`; connector-generated ledger versions:
+-010 `20261215125648` daily_knowledge_history_guard
+-011 `20261215125749` versioned_learning_workflow_projection
+-012 `20261215125809` disabled_optional_assistant_quotas
+
+The connector's initial migration result has null version; follow-up catalog query verified actual ledger entries, both enabled learner triggers, RLS on all5new tables,0enabled AI owners and0new submissions. Existing learner-progress aggregate fingerprint before011/012 and after: `59be2ae9322d755758d8c67614c08632`, unchanged. Service timestamps are Dec15 while task date is Dec14. No existing private record was modified and no AI owner enabled. This is schema/catalog verification, not fresh hosted end-to-end owner submission testing.
+
+
+Follow-up hosted behavioral verification used a temporary invoker test routine with fresh synthetic auth/profile/learner/evidence IDs. Within a rolled-back subtransaction it exercised authenticated-owner projection, immutable history denial, observed rubric projection, outsider read exclusion, direct projected-table write denial and disabled AI reservation denial. Every assertion passed and fixture absence was verified after rollback. This is stronger than catalog-only verification, but still not a new authenticated browser/HTTP/CAS session. Production deployment and actual disabled/security HTTP smoke evidence are in TEST_REPORT.md.

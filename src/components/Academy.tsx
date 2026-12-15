@@ -127,7 +127,17 @@ import {
 
 import type { Catalog } from "@/lib/curriculum/catalog";
 import type { Lesson } from "@/lib/curriculum";
+import DailyKnowledge from "./DailyKnowledge";
+import type { DailyLearning } from "@/lib/daily-learning";
+import DailyWorkflows from "./DailyWorkflows";
+import OptionalAssistant from "./OptionalAssistant";
+import { TestMyBrain, MistakeLibrary } from "./LearningPracticeHub";
+import type { LearningSystem } from "@/lib/learning-system";
+import type { BrainState } from "@/lib/brain";
 type Progress = {
+  learningSystem?: LearningSystem;
+  brain?: BrainState;
+  dailyLearning?: DailyLearning;
   resourceBookmarks?: string[];
   glossaryBookmarks?: string[];
   preparation?: PreparationState;
@@ -168,6 +178,9 @@ const iconMap: Record<string, LucideIcon> = {
   "Shared workspace": Users,
   Assessments: CheckCircle2,
   "My progress": Target,
+  "Test My Brain": Lightbulb,
+  "Mistake library": BookOpen,
+  "Optional assistant": Sparkles,
   Glossary: BookOpen,
   "Research & tools": Lightbulb,
   Settings: Settings,
@@ -197,6 +210,9 @@ const academyNav = [
   "Shared workspace",
   "Assessments",
   "My progress",
+  "Test My Brain",
+  "Mistake library",
+  "Optional assistant",
 ];
 const studioNav = [
   "Studio dashboard",
@@ -747,6 +763,47 @@ export default function Academy({
                     : "Preparation evidence draft saved in My workspace.",
                 );
               }}
+            />
+          )}
+          {view === "Optional assistant" && (
+            <OptionalAssistant
+              key={learner}
+              learner={learner}
+              lessons={recommendedLessons}
+            />
+          )}
+          {view === "Test My Brain" && (
+            <TestMyBrain
+              key={learner}
+              lessons={recommendedLessons}
+              progress={progress}
+              onLesson={openLesson}
+              onChange={(brain) =>
+                setState((s) => ({
+                  ...s,
+                  profiles: {
+                    ...s.profiles,
+                    [learner]: { ...s.profiles[learner], brain },
+                  },
+                }))
+              }
+            />
+          )}
+          {view === "Mistake library" && (
+            <MistakeLibrary
+              key={learner}
+              lessons={recommendedLessons}
+              saved={progress.learningSystem}
+              onLesson={openLesson}
+              onChange={(learningSystem) =>
+                setState((s) => ({
+                  ...s,
+                  profiles: {
+                    ...s.profiles,
+                    [learner]: { ...s.profiles[learner], learningSystem },
+                  },
+                }))
+              }
             />
           )}
           {view === "Dashboard" && (
@@ -1808,6 +1865,49 @@ export default function Academy({
                       <FolderOpen size={16} /> Open your workspace
                     </button>
                   </section>
+                  <DailyKnowledge
+                    key={`daily-${learner}-${lesson.id}`}
+                    lesson={lesson}
+                    lessons={lessons}
+                    saved={progress.dailyLearning}
+                    onLesson={openLesson}
+                    onAttempt={(attempt) =>
+                      setState((current) => ({
+                        ...current,
+                        profiles: {
+                          ...current.profiles,
+                          [learner]: {
+                            ...current.profiles[learner],
+                            dailyLearning: {
+                              version: 1,
+                              attempts: [
+                                ...(current.profiles[learner].dailyLearning
+                                  ?.attempts ?? []),
+                                attempt,
+                              ],
+                            },
+                          },
+                        },
+                      }))
+                    }
+                  />
+                  <DailyWorkflows
+                    key={`workflow-${learner}-${lesson.id}`}
+                    lesson={lesson}
+                    order={recommendedLessons}
+                    learner={learner}
+                    records={state.records}
+                    saved={progress.learningSystem}
+                    onChange={(learningSystem) =>
+                      setState((s) => ({
+                        ...s,
+                        profiles: {
+                          ...s.profiles,
+                          [learner]: { ...s.profiles[learner], learningSystem },
+                        },
+                      }))
+                    }
+                  />
                   <LessonAssessment
                     key={`${learner}-${lesson.id}`}
                     lesson={lesson}
@@ -3592,7 +3692,10 @@ function LessonAssessment({
   const [evidenceId, setEvidenceId] = useState("");
   const [error, setError] = useState("");
   return (
-    <section className="content-card assessment-card">
+    <section
+      className="content-card assessment-card"
+      aria-label="Legacy lesson completion"
+    >
       <span className="eyebrow">PAUSE. NOTICE. GROW.</span>
       <h2>Your knowledge check & reflection</h2>
       {completed ? (

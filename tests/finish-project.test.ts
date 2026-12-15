@@ -6,7 +6,7 @@ import { finishProjectDrafts } from "../src/lib/finish-project";
 
 test("worked finish imports linked isolated ordinary Studio drafts idempotently without approval or progress", () => {
   const rows = finishProjectDrafts("adult", []);
-  assert.equal(rows.length, 9);
+  assert.equal(rows.length, 10);
   assert.ok(
     rows.every(
       (r) =>
@@ -20,14 +20,26 @@ test("worked finish imports linked isolated ordinary Studio drafts idempotently 
   const episode = rows.find((r) => r.kind === "episodes")!;
   assert.equal(episode.project, project.id);
   assert.equal(rows.filter((r) => r.kind === "scenes").length, 4);
+  const feature = rows.find(
+    (r) => r.kind === "episodes" && r.id !== episode.id,
+  )!;
+  assert.ok(feature.script?.toString().includes("revision-2.fountain"));
   for (const r of rows.filter((r) => ["scenes", "assembly"].includes(r.kind))) {
     assert.equal(r.project, project.id);
-    assert.equal(r.episode, episode.id);
+    assert.equal(
+      r.episode,
+      r.kind === "scenes" || r.title.startsWith("feature-workprint")
+        ? feature.id
+        : episode.id,
+    );
   }
+  const v1 = [{ ...project, exampleImport: "shared-signal-finish-v1" }];
+  assert.equal(finishProjectDrafts("adult", v1).length, 10);
+  assert.equal(v1[0].exampleImport, "shared-signal-finish-v1");
   const before = JSON.stringify(rows);
   assert.deepEqual(finishProjectDrafts("adult", rows), []);
   const young = finishProjectDrafts("young", rows);
-  assert.equal(young.length, 9);
+  assert.equal(young.length, 10);
   assert.ok(young.every((r) => r.owner === "young"));
   assert.equal(JSON.stringify(rows), before);
 });

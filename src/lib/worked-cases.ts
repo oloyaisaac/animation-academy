@@ -1,3 +1,4 @@
+import { finishFinalCase } from "./finish-final-case";
 import { voiceRigCases } from "./voice-rig-cases";
 import { featureCase } from "./feature-case";
 import { characterCases } from "./character-cases";
@@ -280,6 +281,7 @@ Handoff packet: location ID, layout/map, horizon and intended camera, palette/li
   ...characterCases,
   featureCase,
   ...voiceRigCases,
+  finishFinalCase,
 ];
 export function casesForLesson(id: string) {
   return workedCases.filter((c) => c.lessonIds.includes(id));

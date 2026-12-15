@@ -69,10 +69,11 @@ test("legacy implicit light state migrates without losing learner work", async (
 
 test("dark server fallback without JavaScript and blocked/corrupt preference storage", async ({
   browser,
+  baseURL,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const noJS = await context.newPage();
-  await noJS.goto("http://127.0.0.1:3000");
+  await noJS.goto(baseURL!);
   await expectDark(noJS);
   await context.close();
   const blocked = await browser.newContext();
@@ -84,7 +85,7 @@ test("dark server fallback without JavaScript and blocked/corrupt preference sto
     }),
   );
   const page = await blocked.newPage();
-  await page.goto("http://127.0.0.1:3000");
+  await page.goto(baseURL!);
   await expectDark(page);
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await page.getByRole("button", { name: "Light", exact: true }).click();

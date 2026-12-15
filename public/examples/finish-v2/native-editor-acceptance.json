@@ -1,0 +1,23 @@
+[
+  {
+    "timeline": "episode",
+    "application": "4.2.0",
+    "nativeSave": true,
+    "nativeReopen": true,
+    "movieStrips": 10,
+    "nativeSoundStrips": 0,
+    "audaspaceSupported": false,
+    "externalSoundStems": [
+      "episode-dialogue.flac",
+      "episode-effects.flac",
+      "episode-music.flac"
+    ],
+    "frameStart": 1,
+    "frameEnd": 1296,
+    "fps": 24,
+    "relativeSourcesResolved": true,
+    "renderedFrame": 97,
+    "nativeSHA256": "577b8beeb3465c1a1df8bb03dd72eaaa45a7a671f28ba8dc044d225d7c76285e",
+    "scope": "Actual headless native VSE PICTURE save/reopen/source resolution/frame render. This build lacks Audaspace; three separate external FLACs mixed through actual FFmpeg, not falsely claimed native audio strips. Not desktop GUI/full-feature acceptance."
+  }
+]

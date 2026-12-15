@@ -205,6 +205,66 @@ test("real publication SQL -> authenticated RPC -> delivery response preserves a
       ).rows[0].count,
       0,
     );
+    await db.exec(
+      readFileSync("supabase/migrations/202612140009_finish_v4.sql", "utf8"),
+    );
+    const v4 = JSON.parse(readFileSync("content/curriculum-v4.json", "utf8"));
+    await db.exec("set role authenticated");
+    await assert.rejects(
+      db.query("select public.publish_finish_v4('{}','{}')"),
+      /permission denied/,
+    );
+    await db.exec("reset role");
+    const oldHistory = await db.query(
+      "select lesson_id,revision,content,published_at from public.lesson_versions order by lesson_id,revision",
+    );
+    await db.exec(
+      "begin; update public.lessons set content=jsonb_set(content,'{title}','\"Unreviewed editorial change\"') where id='day-23'",
+    );
+    await assert.rejects(
+      db.query("select public.publish_finish_v4($1::jsonb,$2::jsonb)", [
+        JSON.stringify(v4),
+        JSON.stringify(v3),
+      ]),
+      /CONFLICT/,
+    );
+    await db.exec("rollback");
+    const publishFinal = () =>
+      db.query<{ count: number }>(
+        "select public.publish_finish_v4($1::jsonb,$2::jsonb) count",
+        [JSON.stringify(v4), JSON.stringify(v3)],
+      );
+    assert.equal((await publishFinal()).rows[0].count, 4);
+    assert.equal((await publishFinal()).rows[0].count, 0);
+    await db.exec("set role authenticated");
+    const finalCatalog = await (await publishedCurriculumResponse(read)).json();
+    assert.deepEqual(finalCatalog.order, v4.order);
+    for (const lesson of finalCatalog.lessons) {
+      const changed = ["day-20", "day-21", "day-23", "day-24"].includes(
+        lesson.id,
+      );
+      assert.deepEqual(
+        lesson,
+        (changed ? v4 : withCases).lessons.find((x: any) => x.id === lesson.id),
+      );
+      assert.equal(
+        finalCatalog.versions[lesson.id],
+        (changed ? v4 : withCases).versions[lesson.id],
+      );
+    }
+    await db.exec("reset role");
+    const newHistory = await db.query(
+      "select lesson_id,revision,content,published_at from public.lesson_versions order by lesson_id,revision",
+    );
+    assert.deepEqual(
+      newHistory.rows.filter((row: any) =>
+        oldHistory.rows.some(
+          (old: any) =>
+            old.lesson_id === row.lesson_id && old.revision === row.revision,
+        ),
+      ),
+      oldHistory.rows,
+    );
     assert.deepEqual(
       (
         await db.query(

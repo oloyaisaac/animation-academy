@@ -1,0 +1,172 @@
+{
+  "id": "episode",
+  "revision": "fine-cut-2",
+  "fps": 24,
+  "drawingFPS": 24,
+  "resolution": [
+    960,
+    540
+  ],
+  "seconds": 54,
+  "timeline": [
+    {
+      "id": "TITLE",
+      "file": "shots/episode-01-TITLE.mp4",
+      "start": 0,
+      "duration": 3,
+      "frames": 72,
+      "lineKeys": [],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    },
+    {
+      "id": "13A",
+      "file": "shots/episode-02-13A.mp4",
+      "start": 3,
+      "duration": 6,
+      "frames": 144,
+      "lineKeys": [
+        "13A"
+      ],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    },
+    {
+      "id": "14A",
+      "file": "shots/episode-03-14A.mp4",
+      "start": 9,
+      "duration": 4,
+      "frames": 96,
+      "lineKeys": [
+        "14A"
+      ],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    },
+    {
+      "id": "14B",
+      "file": "shots/episode-04-14B.mp4",
+      "start": 13,
+      "duration": 5,
+      "frames": 120,
+      "lineKeys": [
+        "14B"
+      ],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    },
+    {
+      "id": "15A",
+      "file": "shots/episode-05-15A.mp4",
+      "start": 18,
+      "duration": 7,
+      "frames": 168,
+      "lineKeys": [
+        "15A"
+      ],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    },
+    {
+      "id": "15B",
+      "file": "shots/episode-06-15B.mp4",
+      "start": 25,
+      "duration": 9,
+      "frames": 216,
+      "lineKeys": [
+        "15B",
+        "15C"
+      ],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    },
+    {
+      "id": "16A",
+      "file": "shots/episode-07-16A.mp4",
+      "start": 34,
+      "duration": 6,
+      "frames": 144,
+      "lineKeys": [],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    },
+    {
+      "id": "16B",
+      "file": "shots/episode-08-16B.mp4",
+      "start": 40,
+      "duration": 7,
+      "frames": 168,
+      "lineKeys": [
+        "16B"
+      ],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    },
+    {
+      "id": "16D",
+      "file": "shots/episode-09-16D.mp4",
+      "start": 47,
+      "duration": 3,
+      "frames": 72,
+      "lineKeys": [],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    },
+    {
+      "id": "CREDITS",
+      "file": "shots/episode-10-CREDITS.mp4",
+      "start": 50,
+      "duration": 4,
+      "frames": 96,
+      "lineKeys": [],
+      "acting": "Controlled anticipation/action/settle, directed eye-line, two-frame blink, asymmetrical costume fixed, shot-specific camera. No perpetual bob.",
+      "revision": "fine-cut-2"
+    }
+  ],
+  "captions": [
+    {
+      "start": 3.45,
+      "end": 7.1313125,
+      "text": "Mira: Higher than the reeds. We can test both banks from here."
+    },
+    {
+      "start": 9.45,
+      "end": 10.980291666666666,
+      "text": "Pip: Which one do I answer?"
+    },
+    {
+      "start": 13.45,
+      "end": 15.491583333333333,
+      "text": "Mira: I made the test easier than the job."
+    },
+    {
+      "start": 18.45,
+      "end": 21.214708333333334,
+      "text": "Neri: If that moves, the water has to move too."
+    },
+    {
+      "start": 25.45,
+      "end": 28.46125,
+      "text": "Mira: I kept asking whether everyone could see my answer."
+    },
+    {
+      "start": 28.69125,
+      "end": 31.019729166666668,
+      "text": "Mira: I didn't ask where the questions were."
+    },
+    {
+      "start": 40.45,
+      "end": 42.95875,
+      "text": "Neri: Who keeps this one working when you're away?"
+    }
+  ],
+  "audioStems": [
+    "episode-dialogue.flac",
+    "episode-effects.flac",
+    "episode-music.flac",
+    "episode-mix.flac"
+  ],
+  "sampleRate": 48000,
+  "channels": 2,
+  "scope": "Authored limited-animation finished course example; not professional mastery, independent human approval or full feature film."
+}
