@@ -40,7 +40,7 @@ with zipfile.ZipFile('public/examples/first-light-keys.kra') as original,zipfile
     expected=Image.open(io.BytesIO(original.read('mergedimage.png'))).convert('RGBA')
     actual=Image.open(out/'roundtrip.png').convert('RGBA')
     assert expected.size==actual.size==(640,360)
-    # Ignore alpha byte representation only when both pixels are fully transparent.
+    # Native exports must match the authored projection, without onion-skin ghosts.
     difference=ImageChops.difference(expected,actual)
     extrema=difference.getextrema();maximum=max(high for low,high in extrema)
     assert maximum<=3, f'Native rendering differs: {extrema}; expected RGB at bg/body/head: {[expected.getpixel(p) for p in [(0,0),(220,150),(190,110)]]}; actual: {[actual.getpixel(p) for p in [(0,0),(220,150),(190,110)]]}; saved doc: {saved.read("maindoc.xml").decode()[:1400]}'
