@@ -1689,7 +1689,7 @@
       "testing_requirements": [
         "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
       ],
-      "status": "in_progress"
+      "status": "completed"
     },
     {
       "id": "AI-01",
@@ -1723,6 +1723,25 @@
         "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
       ],
       "status": "in_progress"
+    },
+    {
+      "id": "BRAIN-02",
+      "description": "Persist item-level Brain due scheduling by support age band, adaptive difficulty and retry history",
+      "priority": "P1",
+      "dependencies": [
+        "DAILY-01"
+      ],
+      "acceptance_criteria": [
+        "Stable question/term/source identities with saved actual rating timestamps, due dates and append-only repetition receipts",
+        "Younger/teen/adult support and per-learner preferences; five meaningful difficulty levels; no birth dates collected",
+        "Due failures and reviews prioritized; difficulty/spacing adapt per item; early/same-session success cannot inflate progress",
+        "Preserve legacy sessions and ratings without invented backfilled review times; maintain actual-history eligibility and mode filters",
+        "Validate receipt calculations on import/API and direct database writes; verify reload/profile isolation and hosted schema behavior"
+      ],
+      "testing_requirements": [
+        "Deterministic unit schedules, malformed/history/legacy tests, embedded Postgres guards, full responsive browser regressions; production verification separately recorded"
+      ],
+      "status": "completed"
     }
   ],
   "delivery_status": "prior_30_authored_deliverables_accepted_daily_system_enhancement_in_progress",

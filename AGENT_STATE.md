@@ -1,3 +1,17 @@
+## BRAIN-02 COMPLETE / deployed and verified — 2026-12-14
+
+Runtime7a2536795a898f572646ce77470c607a0f0dfe94 is productionREADY/PROMOTEDdpl_E5UnXw6kjTf4sW6HunTPRs3XP8F6athttps://animation-academy-phi.vercel.app. ExactGitSHA/aliasesverified; realpostdeployHTTPSdisabledAI200/crossorigin400/anonymouscloud401PASS. Hosted013ledger20261215133047/guardenabled, existingprogressfingerprintunchanged and rollback-onlyownerreceipt/date/deletion/bounds/isolationchecksPASS.114unit/integration,typecheck/build,FULL51browserPASS. NoAIactivation/keys/credits or learner/Studioreset.
+
+This requested item-level scheduling task is CLOSED: persisted age-support/starting-level preferences, immutable per-item rated-at/due/retry receipts, adaptive1–5difficulty and interval growth/lapses, due priority, early-practice protection, visible saved due queue, reload/profile separation and legacy preservation. Full rule/test contract docs/BRAIN_ITEM_SCHEDULING.md. Heuristic spacing is not empirical age calibration or mastery certification.
+
+PR8 was merged externally at997912f (mainada9585); retained fixed active branch and opened follow-upPR9https://github.com/oloyaisaac/animation-academy/pull/9for this change. No branch switch or PRmergeperformed. Exactnextbroaderprojecttask: fresh authenticated hosted UI/cloud-CAS acceptance of new daily workflows, then remaining advanced-study day conversion/bespoke authoring/all-form drafts. These are not unfinished item-scheduling work. Older deployment-next checkpoints below are historical.
+
+## BRAIN-02 item scheduling COMPLETE locally and hosted SQL — deployment next
+
+114unit/integration,typecheck/build,FULL51browserPASS(5.5min). Stable per-item/source identities, support-band+starting difficulty preferences, actual rating timestamps and append-only due/counter/next-level receipts now persist through existing local/cloud profile storage. Younger/teen/adult intervals, five supported→transfer levels, failure-driven downshift/retry, due-success spacing/growth; early/same-session successes cannot inflate intervals. UI shows due queue and question selection reason; prior sessions remain unchanged with no fictional timestamps. Mobile clock-driven reload/retry/profile isolation proven. docs/BRAIN_ITEM_SCHEDULING.md is authoritative for this task.
+
+Hosted013ledger20261215133047 applied; schedulingguardenabled. Existingprogressfingerprint59be2ae9322d755758d8c67614c08632unchanged; rollback-onlyhostedSQLownerreceipt/12houryounginterval/forgeddate/deletion/bound/isolationchecksPASSandfixturesabsent. NoAI/Studio/contentchanges. Next: commit/push tested source, deploy exactSHA and verify promoted state/securitysmoke; document final deployedSHA. Full broaderdaily-system tasks below remain separate; this specific scheduling task is not being left open for future clinical calibration.
+
 ## Current deployed follow-up — d774bd5, production verified
 
 Runtime commitd774bd5044866ef1c98ab6abc1cb7f259531151f pushed on fixedbranch/PR8. Productiondpl_51cBxvW3aN7dUUcvvUXz3FH9QstxREADY/PROMOTEDhttps://animation-academy-phi.vercel.app; exactGitSHAverified. Hosted010/011/012applied with ledger/guards/RLSverified and privateprogressfingerprintunchanged. HostedSQLfreshsyntheticowner evidence/submission/review/projection/append-only/otherownerread/directwrite/disabledAIquota checksPASS; allfixturewritesrolledbackandrollbackverified. RealproductionHTTPdisabledAI200/crossorigin400/anonymouscloud401PASS. NoAIsettingsenabled/keys/credits/paidactivation.

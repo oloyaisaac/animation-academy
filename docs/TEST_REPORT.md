@@ -1,3 +1,6 @@
+## BRAIN-02 production closure
+Runtime7a2536795a898f572646ce77470c607a0f0dfe94 deployed exactSHAas dpl_E5UnXw6kjTf4sW6HunTPRs3XP8F6READY/PROMOTEDathttps://animation-academy-phi.vercel.app. FreshpostdeployrealHTTPSdisabledAI200,foreignorigin400,anonymouscloud401PASS. Hosted013ledger20261215133047/behavior/isolation/unchangedprivateprogress and114unit/typecheck/build/FULL51browserPASS recorded below and in BRAIN_ITEM_SCHEDULING.md. No new authenticated productionbrowser/CASsession or provideractivation is claimed. This specific item-scheduling task iscomplete; broaderworkflowacceptance remainsdistinct. Follow-upPR9open after externalPR8merge.
+
 ## Daily-system follow-up — runtime d774bd5, local + hosted evidence
 
 - `npm test`:105/105PASS, including separate mocked provider contracts and real embeddedPostgres constraints/RLS/quota tests.
@@ -112,3 +115,8 @@ New workshops require an appropriate Submitted workspace record before self-asse
 **Deployment:** exact implementation `04a94234c29c0eea7d5c122f0a26cb4656c332b7`, Vercel `dpl_7LXJQGW76N6Fe4UUopgGw1No2yn4`, READY/PROMOTED, alias `https://animation-academy-phi.vercel.app`. Authenticated hosted visual/readiness/recovery/second-device acceptance remains unverified here.
 
 **Next, not implemented:** CURR-EXP-02 database-backed published lesson delivery using existing curriculum tables (reader still bundles reusable content), full evidence-based skill/assignment/shared milestone review; then preparation/tool verification, deeper core, prompt centre, environments, movement/action, acting/lip-sync/audio, video, substantial post/manual/feature/business courses and categorized saved glossary. No new stage placeholders or live schema changes were made. No claim that the fifteen-course beginner-to-professional programme is complete.
+
+## BRAIN-02 — fresh item-scheduling acceptance
+114/114unit/integration,typecheck,productionbuild and FULL51/51browserPASS(5.5min). Includes all3supportbandintervals,1–5adaptivebounds,30dayintervalcap,source/termidentity,early/same-sessioninflationprevention,duepriorities,retryrecovery,modeeligibility,JSONBroundtrip,legacyhistorypreservation and forged/deleted/missingreceiptdenial. New mobile browser flow uses an actual lesson attempt, persists teen/level4, fails one item, reloads its20minutedue, tests explicitly labelled early practice, advances clock to due, succeeds atlevel3 with18hourspacing, preserves old score and isolates younger defaults/history.
+
+Migration013 applied hosted as20261215133047. Real hosted synthetic-owner SQL verified persisted12houryounger interval, forged-date/deletion/difficulty denial and outsider read exclusion; all fixtures rolled back and absence verified. Existing private-progress fingerprint59be2ae9322d755758d8c67614c08632unchanged. No live provider/paidactivation/newauthenticatedbrowserclaim. New deployment evidence follows in current AGENT_STATE.

@@ -1,5 +1,13 @@
 "use client";
 import { useState } from "react";
+import {
+  brainAgeBands,
+  brainSchedule,
+  brainSupport,
+  defaultBrainPreferences,
+  rateBrainQuestion,
+  type BrainAgeBand,
+} from "@/lib/brain-scheduling";
 import type { Lesson } from "@/lib/curriculum";
 import {
   brainModes,
@@ -16,11 +24,13 @@ import {
 
 export function TestMyBrain({
   lessons,
+  learner = "adult",
   progress,
   onChange,
   onLesson,
 }: {
   lessons: Lesson[];
+  learner?: string;
   progress: {
     completed: string[];
     dailyLearning?: DailyLearning;
@@ -34,9 +44,23 @@ export function TestMyBrain({
   const [message, setMessage] = useState("");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const b = progress.brain ?? { version: 1 as const, sessions: [] };
+  const preferences = b.preferences ?? defaultBrainPreferences(learner);
+  const schedule = Object.values(brainSchedule(b)).sort(
+    (a, b) => Date.parse(a.dueAt) - Date.parse(b.dueAt),
+  );
+  const [clock, setClock] = useState(() => new Date());
   const current = b.sessions.at(-1);
   const update = (id: string, response: string, rating: number | null) => {
     if (!current || !response.trim()) return;
+    if (rating !== null) {
+      try {
+        onChange(rateBrainQuestion(b, current.id, id, rating));
+        setClock(new Date());
+      } catch (error) {
+        setMessage((error as Error).message);
+      }
+      return;
+    }
     onChange({
       ...b,
       sessions: b.sessions.map((s) =>
@@ -62,6 +86,101 @@ export function TestMyBrain({
         from different angles.
       </p>
       <label className="form-label">
+        Learning support band
+        <select
+          aria-label="Learning support band"
+          value={preferences.ageBand}
+          onChange={(e) =>
+            onChange({
+              ...b,
+              preferences: {
+                ...preferences,
+                ageBand: e.target.value as BrainAgeBand,
+              },
+            })
+          }
+        >
+          {brainAgeBands.map((a) => (
+            <option key={a} value={a}>
+              {a === "child"
+                ? "Younger — guardian-supported"
+                : a === "teen"
+                  ? "Teen — guided independence"
+                  : "Adult — independent"}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="form-label">
+        Starting difficulty for new items
+        <select
+          aria-label="Starting difficulty for new items"
+          value={preferences.difficulty}
+          onChange={(e) =>
+            onChange({
+              ...b,
+              preferences: {
+                ...preferences,
+                difficulty: Number(e.target.value),
+              },
+            })
+          }
+        >
+          {[
+            "Supported observation",
+            "Guided example",
+            "Independent explanation",
+            "Constrained comparison",
+            "Transfer to a new subject",
+          ].map((s, i) => (
+            <option key={s} value={i + 1}>
+              {i + 1} — {s}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p>
+        No birth date is collected. The guardian selects an appropriate support
+        band. Younger/teen/adult bands use shorter-to-longer spacing and
+        different explanation support; this is a transparent practice heuristic,
+        not a validated age assessment. Existing items adapt from their own
+        retry history; starting difficulty applies only to unseen items.
+      </p>
+      <details>
+        <summary>Saved item schedule ({schedule.length} items)</summary>
+        <button className="btn outline" onClick={() => setClock(new Date())}>
+          Refresh due queue
+        </button>
+        <p>
+          {
+            schedule.filter((r) => Date.parse(r.dueAt) <= clock.getTime())
+              .length
+          }{" "}
+          due now. Unrated answers do not advance the schedule. Early practice
+          and repeated items in the same session do not inflate success spacing.
+        </p>
+        {schedule.length === 0 && (
+          <p>
+            No scheduled ratings yet. Older sessions stay unchanged; their
+            unknown rating times are not invented.
+          </p>
+        )}
+        {schedule.slice(0, 30).map((r) => (
+          <p key={r.itemKey} data-item-key={r.itemKey}>
+            {r.itemKey} · attempts {r.attempts} · retries needed {r.failures} ·
+            success streak {r.streak} · next difficulty {r.nextDifficulty} · due{" "}
+            <time dateTime={r.dueAt}>{new Date(r.dueAt).toLocaleString()}</time>{" "}
+            ({Date.parse(r.dueAt) <= clock.getTime() ? "due now" : "scheduled"})
+          </p>
+        ))}
+        {schedule.length > 30 && (
+          <p>
+            Showing the first 30 by due date; all saved items participate in
+            selection.
+          </p>
+        )}
+      </details>
+      <label className="form-label">
         Practice mode
         <select
           value={mode}
@@ -75,14 +194,19 @@ export function TestMyBrain({
       <button
         className="btn primary"
         onClick={() => {
-          const s = buildBrainSession(mode, lessons, progress);
+          const s = buildBrainSession(mode, lessons, {
+            ...progress,
+            learner,
+            brain: { ...b, preferences },
+          });
           if (!s) {
             setMessage(
-              "No eligible saved learning history for this mode. Attempt a lesson or submit work first; Weak Areas also needs an actual mistake or low rating. Daily/Weekly modes need recent attempts.",
+              "No eligible saved learning history for this mode. Attempt a lesson or submit work first; Weak Areas also needs an actual mistake or low rating. Daily/Weekly modes need recent learning or an item due for review.",
             );
             return;
           }
-          onChange({ ...b, sessions: [...b.sessions, s] });
+          onChange({ ...b, preferences, sessions: [...b.sessions, s] });
+          setClock(new Date());
           setDrafts({});
           setMessage("Session saved. Responses resume after reload.");
         }}
@@ -99,6 +223,15 @@ export function TestMyBrain({
                 {i + 1}. {q.kind}
               </h3>
               <p>{q.prompt}</p>
+              {q.ageBand && q.difficulty && (
+                <p>
+                  {brainSupport(q.ageBand, q.difficulty)} Selection:{" "}
+                  {q.selectionReason}.{" "}
+                  {q.selectionReason === "early-practice"
+                    ? "Not due yet: this practice cannot increase the success interval."
+                    : ""}
+                </p>
+              )}
               <label className="form-label">
                 Brain response {i + 1}
                 <textarea
@@ -178,10 +311,14 @@ export function TestMyBrain({
         })
       )}
       <p>
-        Selection prioritizes recorded weaknesses and less recently practiced
-        lessons, rotates topics between sessions and avoids untaught topics.
-        Changing difficulty is supported in the practical classroom; these
-        memory prompts are not age-certified adaptive testing.
+        Selection prioritizes due failed items, due successful reviews, unseen
+        items, then clearly labelled early practice. Each concept/term and
+        response type has a source-fingerprinted identity: a new curriculum item
+        does not inherit another item's score. Successes space to 1/3/7/14/30
+        days before support-band scaling; failures retry after 10/20/30 minutes
+        for younger/teen/adult support. Two due successes increase difficulty, a
+        failure reduces it, and all changes remain recall self-assessments—not
+        practical mastery.
       </p>
     </section>
   );
