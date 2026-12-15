@@ -3,12 +3,25 @@
 set -euo pipefail
 out=/tmp/academy-krita-acceptance
 mkdir -p "$out"
+# Surface bounded diagnostics as check annotations: sandbox clients may not have
+# access to GitHub's separate log/artifact download hosts.
+diagnostics() {
+  code=$?
+  python3 <<'DIAG'
+from pathlib import Path
+for p in Path('/tmp/academy-krita-acceptance').glob('*.log'):
+    text=p.read_text(errors='replace')[-3500:].replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+    print('::error file=scripts/examples/verify_krita.sh::'+p.name+': '+text)
+DIAG
+  exit "$code"
+}
+trap diagnostics ERR
 xvfb-run -a krita --version | tee "$out/version.txt"
 # Exporting to KRA exercises Krita's real native reader and writer. Export that
 # saved native file to PNG in a fresh process to exercise reopening and rendering.
 timeout 90 xvfb-run -a krita --nosplash --export --export-filename "$out/roundtrip.kra" "$PWD/public/examples/first-light-keys.kra" >"$out/save.log" 2>&1
 timeout 90 xvfb-run -a krita --nosplash --export --export-filename "$out/roundtrip.png" "$out/roundtrip.kra" >"$out/reopen.log" 2>&1
-python3 - <<'PY'
+python3 - >"$out/assertions.log" 2>&1 <<'PY'
 from PIL import Image,ImageChops
 from pathlib import Path
 import zipfile,io,xml.etree.ElementTree as ET,json
