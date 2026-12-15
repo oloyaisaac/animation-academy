@@ -474,6 +474,24 @@ export function validateLearningTransition(
       );
   }
 }
+/** Resolve revision provenance without changing historical target IDs. */
+export function workStudyId(
+  submission: LearningSubmission,
+  data: LearningSystem,
+): string | undefined {
+  const seen = new Set<string>();
+  let current: LearningSubmission | undefined = submission;
+  while (current && !seen.has(current.id)) {
+    seen.add(current.id);
+    if (current.target.startsWith("study:"))
+      return current.target.split(":")[1];
+    current =
+      current.kind === "revision"
+        ? data.submissions.find((s) => s.id === current!.target)
+        : undefined;
+  }
+  return undefined;
+}
 export function revisionTargets(d: LearningSystem) {
   return d.submissions
     .filter((s) => workStatus(s, d.reviews) === "needs-improvement")

@@ -19,6 +19,7 @@ import {
   reviewWork,
   workStatus,
   revisionTargets,
+  workStudyId,
   revisionBrief,
   type WorkBrief,
   type LearningSystem,
@@ -306,11 +307,9 @@ export default function DailyWorkflows({
     onChange,
   };
   const exercises = exerciseBriefs(lesson).map(scope);
-  const inUnit = (s: { lessonId: string; target: string }) =>
+  const inUnit = (s: LearningSubmission) =>
     s.lessonId === lesson.id &&
-    (unitId
-      ? s.target.startsWith(`${unitId}:`)
-      : !s.target.startsWith("study:"));
+    (unitId ? `study:${workStudyId(s, d)}` === unitId : !workStudyId(s, d));
   const revisions = revisionTargets(d).filter(inUnit);
   const counts = (kind: string) =>
     d.submissions.filter((s) => inUnit(s) && s.kind === kind).length;

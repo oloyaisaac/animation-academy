@@ -1827,16 +1827,16 @@
     "status": "hardening-and-source-identity-implemented-local-validation-passed-hosted-acceptance-pending",
     "published_advanced_days": 50,
     "original_diagnostic_cases": 8,
-    "unit_integration_passed": 121,
+    "unit_integration_passed": 122,
     "existing_browser_regression_passed": 51,
     "new_draft_browser_passed": 1,
-    "migration": "202612140014_advanced_days_and_drafts.sql (local only)",
+    "migration": "014 applied as 20261215150903; fingerprint unchanged",
     "remaining": [
-      "hosted migration and exact-SHA deployment",
-      "fresh authenticated production browser cloud-save/conflict acceptance (network/session access blocker; not API keys)"
+      "exact-SHA final runtime deployment",
+      "fresh authenticated production browser cloud-save/conflict acceptance (network/session blocker; no API keys needed)"
     ],
     "browser_full_passed": 54,
-    "final_affected_browser_passed": 7,
+    "final_affected_browser_passed": 11,
     "coverage_inventory": "docs/FORM_DRAFT_COVERAGE.md"
   }
 }

@@ -1,3 +1,9 @@
+## Hosted014 applied / final revision provenance — 2026-12-14
+
+Hosted migration ledger20261215150903 advanced_day_drafts_and_brain_sources applied from immutablea8e958f28adf4014c0dc3f86c118a495b074b80c with SHA25688caa0cf6ccfbd0b0e750347c4439f2e7e1eafee3c83a9b724e5c8891a034e8d verification. Both learner guards enabledO; valid tree accepted/forbidden constructor key rejected. Existing2learner fingerprint395df3ca17e3391a69fc6d1212e2a458 unchanged. No new credentials/fixtureusers/AIactivation.
+
+Final small runtime correction follows original revision target IDs back to their advanced study without rewriting history, so advanced correction work cannot leak into the parent's Brain eligibility/weakness/counters.122unit/integration,typecheck/buildPASS. FULL54browserPASS before final bounds/revision-provenance delta; FINAL11affectedbrowserPASS (includes all7draft/database tests plus scheduler/daily workflows). Production final-runtime deployment next; authenticated hosted browser acceptance still requires authorized network/session, not APIkeys.
+
 # Real hosted acceptance — publication, storage and household reviews
 
 These are **real HTTPS requests**, not mocked browser responses or embedded SQL. Target: `https://animation-academy-phi.vercel.app` and its configured Supabase project `wqzuukeolaayqljaskqb`. The connector recorded service timestamps on2026-12-15; the session's task/checkpoint date is2026-12-14.

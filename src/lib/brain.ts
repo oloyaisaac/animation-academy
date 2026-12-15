@@ -10,7 +10,7 @@ import {
 } from "./brain-scheduling";
 import type { Lesson } from "./curriculum";
 import type { DailyLearning } from "./daily-learning";
-import type { LearningSystem } from "./learning-system";
+import { workStudyId, type LearningSystem } from "./learning-system";
 export const brainModes = [
   "Quick",
   "Daily Memory",
@@ -70,7 +70,7 @@ export function buildBrainSession(
       .filter((a) => !a.studyId)
       .map((a) => a.lessonId) ?? []),
     ...(work?.submissions
-      .filter((s) => !s.target.startsWith("study:"))
+      .filter((s) => !workStudyId(s, work!))
       .map((s) => s.lessonId) ?? []),
   ]);
   const weakLessons = new Set([
@@ -114,9 +114,8 @@ export function buildBrainSession(
   const studied = new Set([
     ...(history.dailyLearning?.attempts.map((a) => a.studyId).filter(Boolean) ??
       []),
-    ...(work?.submissions
-      .filter((s) => s.target.startsWith("study:"))
-      .map((s) => s.target.split(":")[1]) ?? []),
+    ...(work?.submissions.map((s) => workStudyId(s, work!)).filter(Boolean) ??
+      []),
   ]);
   const sources = [
     ...lessons
@@ -138,7 +137,7 @@ export function buildBrainSession(
       ? work?.submissions.some(
           (s) =>
             s.lessonId === l.id &&
-            s.target.startsWith(`study:${studyId}:`) &&
+            workStudyId(s, work!) === studyId &&
             work.reviews
               .filter((r) => r.submissionId === s.id)
               .at(-1)

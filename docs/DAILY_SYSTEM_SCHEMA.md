@@ -1,3 +1,9 @@
+## Hosted014 applied / final revision provenance — 2026-12-14
+
+Hosted migration ledger20261215150903 advanced_day_drafts_and_brain_sources applied from immutablea8e958f28adf4014c0dc3f86c118a495b074b80c with SHA25688caa0cf6ccfbd0b0e750347c4439f2e7e1eafee3c83a9b724e5c8891a034e8d verification. Both learner guards enabledO; valid tree accepted/forbidden constructor key rejected. Existing2learner fingerprint395df3ca17e3391a69fc6d1212e2a458 unchanged. No new credentials/fixtureusers/AIactivation.
+
+Final small runtime correction follows original revision target IDs back to their advanced study without rewriting history, so advanced correction work cannot leak into the parent's Brain eligibility/weakness/counters.122unit/integration,typecheck/buildPASS. FULL54browserPASS before final bounds/revision-provenance delta; FINAL11affectedbrowserPASS (includes all7draft/database tests plus scheduler/daily workflows). Production final-runtime deployment next; authenticated hosted browser acceptance still requires authorized network/session, not APIkeys.
+
 ## Draft hardening and study-specific Brain sources — 2026-12-14
 
 Implemented: full substantive form coverage inventory in docs/FORM_DRAFT_COVERAGE.md, field-shape restoration checks with persistent warning/safe fallback (incompatible data remains exportable), UTF-8 size limits, record editor close/resume/discard/success-clear lifecycle, evidence reviews separated by target AND record, same-tab account-ID-scoped nickname drafts (not cloud-applied until explicit Save). Authentication/password/file bytes/consent remain excluded. Practice text remains intentionally available for revisions rather than silently erased on submission.

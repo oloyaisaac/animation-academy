@@ -209,3 +209,31 @@ test("SQL rejects deep draft trees, prototype keys and unpracticed Brain sources
     await db.close();
   }
 });
+
+test("revision provenance resolves back to the study without renaming saved targets", async () => {
+  const { workStudyId, emptyLearningSystem } =
+    await import("../src/lib/learning-system");
+  const data = emptyLearningSystem();
+  const first = {
+    id: "a",
+    kind: "exercise",
+    lessonId: "day-1",
+    target: "study:causal-concepts:exercise-1",
+  } as any;
+  const revision = {
+    id: "b",
+    kind: "revision",
+    lessonId: "day-1",
+    target: "a",
+  } as any;
+  data.submissions = [first, revision];
+  assert.equal(workStudyId(revision, data), "causal-concepts");
+  assert.equal(revision.target, "a");
+  assert.equal(
+    workStudyId(
+      { ...revision, id: "loop", target: "loop" },
+      { ...data, submissions: [] },
+    ),
+    undefined,
+  );
+});
