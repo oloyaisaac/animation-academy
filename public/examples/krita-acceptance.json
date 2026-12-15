@@ -1,0 +1,13 @@
+{
+  "nativeContainer": true,
+  "rawTileRoundTrip": true,
+  "layers": 2,
+  "keys": [
+    0,
+    6,
+    12
+  ],
+  "fps": 12,
+  "desktopKritaReopen": false,
+  "blocker": "AppImage release-asset host is not available in this sandbox. Do not claim desktop reopening or save acceptance."
+}

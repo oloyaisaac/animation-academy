@@ -138,7 +138,7 @@ test("real publication SQL -> authenticated RPC -> delivery response preserves a
     }>("select id,content from public.lessons order by position");
     await db.exec(
       readFileSync(
-        "supabase/migrations/202612140006_published_supplements.sql",
+        "supabase/migrations/202612140007_published_supplements.sql",
         "utf8",
       ),
     );

@@ -1570,7 +1570,7 @@
   },
   "supplement_checkpoint": {
     "date": "2026-12-14",
-    "status": "implemented_locally_hosted_publication_and_acceptance_pending",
+    "status": "hosted_curriculum_published_native_and_speech_examples_implemented_deployment_pending",
     "evidence": [
       "docs/WORKED_EXAMPLES.md",
       "content/curriculum-v2.json",
@@ -1578,6 +1578,6 @@
       "tests/supplements.test.ts",
       "tests/e2e/study-assessment.spec.ts"
     ],
-    "notes": "50 catalog-driven studies with transfer assessments, glossary/source links and persisted Studio responses; original 36-second animatic and media examples.75 unit tests, typecheck/build and existing41 browser tests pass; focused assessment browser passes after correcting test viewport. Hosted publication not executed. Native KRA/BLEND and spoken lip-sync examples remain open; all30 major tasks retain their existing in_progress statuses."
+    "notes": "50 catalog-driven studies with transfer assessments, glossary/source links and persisted Studio responses; original 36-second animatic and media examples.75 unit tests, typecheck/build and existing41 browser tests pass; focused assessment browser passes after correcting test viewport. Hosted publication not executed. Native KRA/BLEND and spoken lip-sync examples remain open; all30 major tasks retain their existing in_progress statuses. Follow-up: hosted publication confirmed19revision2/50studies, all30v1 retained; real hosted HTTPS acceptance21/21PASS using isolated accounts, no admin key. Added native BLEND (Blender save/reopen/CPU render), native KRA (tile/container roundtrip only; GUI blocked by release-asset network restriction),8.56second spoken robot-voice lip-sync.76unit and43browserPASS, typecheck/buildPASS. Final deployment/cleanup evidence will follow in docs/HOSTED_ACCEPTANCE.md. No all30 completion claim."
   }
 }

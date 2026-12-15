@@ -85,6 +85,82 @@ export default function WorkedExamples() {
         contain no spoken dialogue, actor performance or music; they do not
         fulfill a synchronized spoken-conversation example.
       </p>
+      <h3>Spoken two-character lip-sync study</h3>
+      <p>
+        Mira and Pip speak an original eight-second exchange using clearly
+        synthetic eSpeak NG robot voices with two pitch settings. No real
+        performer is cloned. Mouth drawings follow synthesizer phoneme onsets at
+        24 FPS, using five coarse shapes. This is inspectable sound-to-mouth
+        timing, not naturalistic acting or proof that automatic visemes need no
+        correction.
+      </p>
+      <video
+        controls
+        preload="metadata"
+        style={{ width: "100%" }}
+        src="/examples/spoken-lipsync.mp4"
+      >
+        <track
+          kind="captions"
+          src="/examples/spoken-dialogue.vtt"
+          srcLang="en"
+          label="Mira and Pip dialogue"
+          default
+        />
+      </video>
+      <p>
+        <strong>Mira:</strong> Pip, move the blue seed by the lamp.
+        <br />
+        <strong>Pip:</strong> The blue seed? Fine. Now the lamp can glow.
+      </p>
+      <p>
+        <a href="/examples/spoken-dialogue.wav" download>
+          Download isolated speech
+        </a>
+        {" · "}
+        <a href="/examples/dialogue-cues.json" download>
+          Download phoneme/viseme cue sheet
+        </a>
+        {" · "}
+        <a href="/examples/spoken-lipsync.mp4" download>
+          Download synchronized study
+        </a>
+      </p>
+      <p>
+        Pause on “Pip”, “move”, “blue” and “Fine”: compare MBP closures, FV
+        tooth/lip contact and round vowels. Re-time three cues by one or two
+        frames in your editor and explain which version reads more clearly. The
+        displayed frame count and downloadable onset times permit an actual A/B
+        timing test. Robot speech is not a substitute for directing an actor.
+      </p>
+      <h3>Native project exercises</h3>
+      <p>
+        <a href="/examples/first-light-bounce.blend" download>
+          Download native Blender bounce project
+        </a>
+        {" — "}original meshes, materials, lights, camera, six animated channels
+        and labeled release/impact/apex markers. Saved and reopened in Blender
+        4.2; impact frame 12 rendered with CPU Cycles. Open the embedded READ
+        ME, adjust the impact spacing in the Graph Editor and render a
+        comparison. This is a procedural bounce study, not a finished character
+        rig.
+      </p>
+      <img
+        src="/examples/blender-impact-preview.png"
+        alt="CPU-rendered native Blender scene: original golden seed squashes on the floor beside a simple teal courier"
+        style={{ width: "100%" }}
+      />
+      <p>
+        <a href="/examples/first-light-keys.kra" download>
+          Download native Krita three-key project
+        </a>
+        {" — "}native tiled paint layers and timeline keys 0, 6 and 12 at 12
+        FPS, with a locked background and original courier artwork. This is not
+        a renamed OpenRaster archive. Native container and raw pixel round-trip
+        checks pass; opening/editing/saving in the Krita desktop application is
+        still unverified because its runtime download is blocked here. Keep a
+        backup, inspect both layers and add in-betweens before relying on it.
+      </p>
       <h3>Editable source and reproducibility</h3>
       <p>
         <a href="/examples/courier-layered.ora" download>

@@ -1,7 +1,7 @@
 {
   "fps": 12,
   "seconds": 36,
-  "origin": "Original procedural course artwork and non-vocal synthesized foley. Not generated speech or a finished professional film.",
+  "origin": "Original procedural artwork, non-vocal foley, native editing studies and separately labeled synthetic robot-voice dialogue. Not a finished professional film.",
   "files": {
     "acting-keys.gif": {
       "bytes": 39882,
@@ -11,6 +11,14 @@
       "bytes": 5184,
       "sha256": "8e9a42aca4c08ad128324cd49719cfeb50d82f5e8860caf41b405723ac69d7b9"
     },
+    "blender-acceptance.json": {
+      "bytes": 266,
+      "sha256": "ec3c8f182a31fb9bad240f75fc798a844b751c859759d6efb0f46b76983ae2ca"
+    },
+    "blender-impact-preview.png": {
+      "bytes": 136758,
+      "sha256": "b82ec633d91671a0a8ebd58e027f55d8976be40dd063cb0b17df5d8cf403bbea"
+    },
     "courier-layered.ora": {
       "bytes": 22173,
       "sha256": "2a7f46b9b02758170ee7dc51c2116c79ba61d024e828b1809ad919f7cbdac0e3"
@@ -19,9 +27,21 @@
       "bytes": 17249,
       "sha256": "2db89fa290edb48f699e83e98bb2c55c63c686b1a50c2677ca486d17eabe0329"
     },
+    "dialogue-cues.json": {
+      "bytes": 6887,
+      "sha256": "275db9f60cde8d34b7b6b456f4727d2784160a297af1e21eb4e7d1ad6d7d16f1"
+    },
+    "first-light-bounce.blend": {
+      "bytes": 589548,
+      "sha256": "d8f0a94549bd916f87c5cfa67cc3b9e09d1908148991c0934405bdc90032779a"
+    },
     "first-light-horizontal.mp4": {
       "bytes": 120511,
       "sha256": "b5904f19a13626215d1da0fcc5ac836749a972b59916badb1a13b47bc1f8b0fb"
+    },
+    "first-light-keys.kra": {
+      "bytes": 18090,
+      "sha256": "a12154964007592171ebd6d4b64e168542715a4cda28dd9232aa371e4ca3f169"
     },
     "first-light-vertical.mp4": {
       "bytes": 98054,
@@ -39,9 +59,25 @@
       "bytes": 96044,
       "sha256": "d24fc52d41dc7cfc3d48eeea0d278560036587207584bda230d0553eb5e6658e"
     },
+    "krita-acceptance.json": {
+      "bytes": 284,
+      "sha256": "8541f0edb085cef2f16b27c8ccf60d50b7015cbcd19e4bbdb92bb4dd204ab23c"
+    },
     "scene-foley.wav": {
       "bytes": 1728044,
       "sha256": "400b6883d6762409e6d10990c855b8d3dfcd8f9b91439031ef338aae63c3f433"
+    },
+    "spoken-dialogue.vtt": {
+      "bytes": 165,
+      "sha256": "24fc6d2dcd467cc9c46d3e758e7f5986db9868184c45fc072b2e8e841e95e601"
+    },
+    "spoken-dialogue.wav": {
+      "bytes": 377638,
+      "sha256": "b257f80484457370bdf59db4b091d1a6c9cc53d927db407336c576dc6f393e30"
+    },
+    "spoken-lipsync.mp4": {
+      "bytes": 96333,
+      "sha256": "82e3bb1d373ba92f7486be1724e553dd705ffa5fd02a7798cba19f6d0ab58c79"
     },
     "storyboard.png": {
       "bytes": 31327,

@@ -1,0 +1,377 @@
+{
+  "fps": 24,
+  "sampleRate": 22050,
+  "seconds": 8.562222222222223,
+  "voice": "Local eSpeak NG English, two pitch settings; synthetic robot voices, not cloned performers.",
+  "timing": "Synthesizer phoneme event onsets; coarse educational viseme mapping, not forced alignment of a human performance.",
+  "utterances": [
+    {
+      "speaker": "Mira",
+      "text": "Pip, move the blue seed by the lamp.",
+      "start": 0.5,
+      "end": 3.3524716553287983
+    },
+    {
+      "speaker": "Pip",
+      "text": "The blue seed? Fine. Now the lamp can glow.",
+      "start": 3.9024943310657596,
+      "end": 8.01219954648526
+    }
+  ],
+  "cues": [
+    {
+      "speaker": "Mira",
+      "seconds": 0.556,
+      "phoneme": "p",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 0.594,
+      "phoneme": "'I",
+      "shape": "WIDE"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 0.785,
+      "phoneme": "p",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 0.874,
+      "phoneme": "_:",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.078,
+      "phoneme": "_",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.078,
+      "phoneme": "m",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.185,
+      "phoneme": "'u:",
+      "shape": "ROUND"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.319,
+      "phoneme": "v",
+      "shape": "FV"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.403,
+      "phoneme": "D",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.464,
+      "phoneme": "@",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.554,
+      "phoneme": "b",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.612,
+      "phoneme": "l",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.693,
+      "phoneme": "'u:",
+      "shape": "ROUND"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.829,
+      "phoneme": "s",
+      "shape": "WIDE"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 1.913,
+      "phoneme": "'i:",
+      "shape": "WIDE"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.058,
+      "phoneme": "d",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.176,
+      "phoneme": "b",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.202,
+      "phoneme": "aI",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.342,
+      "phoneme": "D",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.394,
+      "phoneme": "@",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.482,
+      "phoneme": "l",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.572,
+      "phoneme": "'a",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.685,
+      "phoneme": "m",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.854,
+      "phoneme": "p",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 2.943,
+      "phoneme": "_:",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 3.352,
+      "phoneme": "_",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Mira",
+      "seconds": 3.352,
+      "phoneme": "_",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 3.915,
+      "phoneme": "D",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 3.976,
+      "phoneme": "@",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 4.066,
+      "phoneme": "b",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 4.124,
+      "phoneme": "l",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 4.206,
+      "phoneme": "'u:",
+      "shape": "ROUND"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 4.352,
+      "phoneme": "s",
+      "shape": "WIDE"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 4.436,
+      "phoneme": "'i:",
+      "shape": "WIDE"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 4.668,
+      "phoneme": "d",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 4.744,
+      "phoneme": "_:",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 5.153,
+      "phoneme": "_",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 5.167,
+      "phoneme": "f",
+      "shape": "FV"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 5.255,
+      "phoneme": "'aI",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 5.536,
+      "phoneme": "n",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 5.649,
+      "phoneme": "_:",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.058,
+      "phoneme": "_",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.058,
+      "phoneme": "n",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.168,
+      "phoneme": "'aU",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.334,
+      "phoneme": "D",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.395,
+      "phoneme": "@",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.504,
+      "phoneme": "l",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.576,
+      "phoneme": "'a",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.646,
+      "phoneme": "m",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.781,
+      "phoneme": "p",
+      "shape": "MBP"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.927,
+      "phoneme": "k",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 6.98,
+      "phoneme": "a",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 7.076,
+      "phoneme": "n",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 7.209,
+      "phoneme": "g",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 7.229,
+      "phoneme": "l",
+      "shape": "OPEN"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 7.351,
+      "phoneme": "'oU",
+      "shape": "ROUND"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 7.602,
+      "phoneme": "_:",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 8.011,
+      "phoneme": "_",
+      "shape": "REST"
+    },
+    {
+      "speaker": "Pip",
+      "seconds": 8.012,
+      "phoneme": "_",
+      "shape": "REST"
+    }
+  ]
+}

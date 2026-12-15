@@ -49,3 +49,51 @@ test("worked files have reproducible digests and actual media headers", () => {
     "PK",
   );
 });
+
+test("native project and spoken lip-sync artifacts disclose tested scope and carry timed dialogue", () => {
+  const root = "public/examples/";
+  assert.equal(
+    readFileSync(root + "first-light-bounce.blend")
+      .subarray(0, 7)
+      .toString(),
+    "BLENDER",
+  );
+  assert.equal(
+    readFileSync(root + "first-light-keys.kra")
+      .subarray(0, 2)
+      .toString(),
+    "PK",
+  );
+  const blender = JSON.parse(
+    readFileSync(root + "blender-acceptance.json", "utf8"),
+  );
+  assert.equal(blender.nativeReopen, true);
+  assert.equal(blender.animatedChannels, 6);
+  const krita = JSON.parse(
+    readFileSync(root + "krita-acceptance.json", "utf8"),
+  );
+  assert.equal(krita.nativeContainer, true);
+  assert.equal(krita.rawTileRoundTrip, true);
+  assert.equal(krita.desktopKritaReopen, false);
+  const dialogue = JSON.parse(
+    readFileSync(root + "dialogue-cues.json", "utf8"),
+  );
+  assert.equal(dialogue.utterances.length, 2);
+  assert.equal(dialogue.fps, 24);
+  assert.ok(dialogue.seconds > 8 && dialogue.seconds < 10);
+  assert.ok(dialogue.cues.length > 40);
+  const allowed = new Set(["REST", "MBP", "FV", "ROUND", "WIDE", "OPEN"]);
+  let prev = -1;
+  for (const cue of dialogue.cues) {
+    assert.ok(cue.seconds >= prev && cue.seconds <= dialogue.seconds);
+    assert.ok(allowed.has(cue.shape));
+    prev = cue.seconds;
+  }
+  assert.ok(dialogue.cues.some((c: any) => c.shape === "MBP"));
+  assert.ok(dialogue.cues.some((c: any) => c.shape === "FV"));
+  assert.ok(
+    readFileSync(root + "spoken-dialogue.vtt", "utf8").includes(
+      "Mira: Pip, move",
+    ),
+  );
+});

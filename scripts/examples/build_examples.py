@@ -108,6 +108,6 @@ for name in ['first-light-horizontal','first-light-vertical']:
     src=OUT/(name+'.mp4');temp=OUT/(name+'-mix.mp4')
     subprocess.run([ff,'-y','-v','error','-i',str(src),'-i',str(OUT/'scene-foley.wav'),'-c:v','copy','-c:a','aac','-shortest','-movflags','+faststart',str(temp)],check=True);temp.replace(src)
 (OUT/'first-light.vtt').write_text('WEBVTT\n\n00:00.000 --> 00:06.000\nA courier finds an unlit lamp.\n\n00:12.000 --> 00:18.000\nA glowing seed offers a new possibility.\n\n00:24.000 --> 00:36.000\nThe lamp shines. The courier shares its light.\n')
-manifest={p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(OUT.iterdir()) if p.is_file() and p.suffix in ['.mp4','.wav','.gif','.png','.ora','.vtt']}
-(OUT/'manifest.json').write_text(json.dumps({'fps':FPS,'seconds':DURATION,'origin':'Original procedural course artwork and non-vocal synthesized foley. Not generated speech or a finished professional film.','files':manifest},indent=2)+'\n')
-print('Built',len(manifest),'original assets')
+import runpy
+runpy.run_path(str(Path(__file__).with_name('update_manifest.py')))
+print('Built original base examples; manifest refreshed')
