@@ -1,5 +1,5 @@
 {
-  "name": "Animation Academy \u2014 Learn. Create. Animate.",
+  "name": "Animation Academy — Learn. Create. Animate.",
   "version": 1,
   "created": "2026-12-14",
   "source": "requirement_file.md",
@@ -1416,7 +1416,7 @@
         "Timeline/tracks/import/organization/trim/split/cut/transition/order/pacing/continuity/match/montage/J-L cuts",
         "Dialogue sync/mix/subtitles/correction/grading/compositing/masks/chroma/VFX/titles/credits/render/compress/export",
         "Verified Kdenlive/Resolve hardware and access research",
-        "Edit/export polished 30\u201360 second episode"
+        "Edit/export polished 30–60 second episode"
       ],
       "testing_requirements": [
         "Inspect existing implementation; add focused unit/integration/browser coverage",
@@ -1426,10 +1426,11 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row23 (in_progress); earlier missing hosted/native/pilot/world notes are superseded.",
+      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row23 (in_progress); earlier missing hosted/native/pilot/world notes are superseded. New finish v1 supersedes obsolete artifact-missing claims: see public/examples/finish/production-handoff.md and quality-review.md; row23 in authoritative audit. 54s actual edited example/84s actual feature sequence, not full feature or polished episode acceptance.",
       "evidence": [
         "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row23; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature.",
-        "OfficialBlackmagicStudio21.2.1entirehardwaresectionretrieved2026-12-14; version-bounddetailsandKdenlivemacOScontradictionin docs/EDITOR_HARDWARE_VERIFICATION.md. Exactcurrent21.2.2hardwareandpolishedepisodeacceptanceremainopen."
+        "OfficialBlackmagicStudio21.2.1entirehardwaresectionretrieved2026-12-14; version-bounddetailsandKdenlivemacOScontradictionin docs/EDITOR_HARDWARE_VERIFICATION.md. Exactcurrent21.2.2hardwareandpolishedepisodeacceptanceremainopen.",
+        "Finish v1 actual media/source/timelines/boards/stems/native picture-edit proof/technical QA and idempotent per-learner Studio example drafts; professional short polish and feature-length production screenplay remain open. No learner approval/progress created."
       ]
     },
     {
@@ -1479,7 +1480,7 @@
       "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row25 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20–24 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row25 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
       "evidence": [
         "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row25; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
       ]
@@ -1505,7 +1506,7 @@
       "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row26 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20–24 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row26 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
       "evidence": [
         "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row26; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
       ]
@@ -1531,9 +1532,10 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row27 (in_progress); earlier missing hosted/native/pilot/world notes are superseded.",
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20–24 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row27 (in_progress); earlier missing hosted/native/pilot/world notes are superseded. New finish v1 supersedes obsolete artifact-missing claims: see public/examples/finish/production-handoff.md and quality-review.md; row27 in authoritative audit. 54s actual edited example/84s actual feature sequence, not full feature or polished episode acceptance.",
       "evidence": [
-        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row27; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row27; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature.",
+        "Finish v1 actual media/source/timelines/boards/stems/native picture-edit proof/technical QA and idempotent per-learner Studio example drafts; professional short polish and feature-length production screenplay remain open. No learner approval/progress created."
       ]
     },
     {
@@ -1554,12 +1556,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row28 (in_progress); earlier missing hosted/native/pilot/world notes are superseded.",
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20–24 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row28 (in_progress); earlier missing hosted/native/pilot/world notes are superseded. New finish v1 supersedes obsolete artifact-missing claims: see public/examples/finish/production-handoff.md and quality-review.md; row28 in authoritative audit. 54s actual edited example/84s actual feature sequence, not full feature or polished episode acceptance.",
       "evidence": [
-        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row28; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row28; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature.",
+        "Finish v1 actual media/source/timelines/boards/stems/native picture-edit proof/technical QA and idempotent per-learner Studio example drafts; professional short polish and feature-length production screenplay remain open. No learner approval/progress created."
       ]
     },
     {
@@ -1584,7 +1587,7 @@
       "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row29 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20–24 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row29 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
       "evidence": [
         "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row29; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
       ]
@@ -1613,9 +1616,10 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Production applicationefb127f deployed READY/PROMOTED as dpl_CBoJsx9qTGa8FXnjjvLJaCmCaeGR; full41 browser PASS and production audit0 vulnerabilities. Positive real hosted sign-in/storage remains unverified. See docs/PLAN30_EVIDENCE_AUDIT.md for all30 specific gaps. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row30 (in_progress); earlier missing hosted/native/pilot/world notes are superseded.",
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20–24 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Production applicationefb127f deployed READY/PROMOTED as dpl_CBoJsx9qTGa8FXnjjvLJaCmCaeGR; full41 browser PASS and production audit0 vulnerabilities. Positive real hosted sign-in/storage remains unverified. See docs/PLAN30_EVIDENCE_AUDIT.md for all30 specific gaps. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row30 (in_progress); earlier missing hosted/native/pilot/world notes are superseded. New finish v1 supersedes obsolete artifact-missing claims: see public/examples/finish/production-handoff.md and quality-review.md; row30 in authoritative audit. 54s actual edited example/84s actual feature sequence, not full feature or polished episode acceptance.",
       "evidence": [
-        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row30; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row30; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature.",
+        "Finish v1 actual media/source/timelines/boards/stems/native picture-edit proof/technical QA and idempotent per-learner Studio example drafts; professional short polish and feature-length production screenplay remain open. No learner approval/progress created."
       ]
     }
   ],

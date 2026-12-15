@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "file": "episode.mp4",
+      "fullAVDecode": true,
+      "actualDecodedFrames": 1296,
+      "fps": 24,
+      "dimensions": [
+        960,
+        540
+      ],
+      "seconds": 54
+    },
+    {
+      "file": "episode-vertical.mp4",
+      "fullAVDecode": true,
+      "actualDecodedFrames": 1296,
+      "fps": 24,
+      "dimensions": [
+        608,
+        1080
+      ],
+      "seconds": 54
+    },
+    {
+      "file": "feature-workprint.mp4",
+      "fullAVDecode": true,
+      "actualDecodedFrames": 2016,
+      "fps": 24,
+      "dimensions": [
+        960,
+        540
+      ],
+      "seconds": 84
+    },
+    {
+      "repair": "Mira/Pip costume no longer mirrored to change eyeline",
+      "before": "costume-before.png",
+      "after": "costume-after.png",
+      "changedPixels": 29742,
+      "beforeSHA256": "452146ae394420a7aa52cc318af87cf3a00d28a7827a07147e9fee3e29b171a0",
+      "afterSHA256": "fb3290fa3b2a61e2a8eee04c86606a25cc8886f70cf8f8b16d47cb3645400e92",
+      "scope": "Actual changed-pixel evidence; semantic decision remains authored visual review, not automatic anatomy approval."
+    }
+  ],
+  "scope": "Full actual decode/frame/dimension/caption/stem/source checks, NOT independent artistic or human approval."
+}

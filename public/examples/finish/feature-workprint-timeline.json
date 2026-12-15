@@ -1,0 +1,317 @@
+{
+  "id": "feature-workprint",
+  "fps": 24,
+  "drawingFPS": 12,
+  "resolution": [
+    960,
+    540
+  ],
+  "seconds": 84,
+  "timeline": [
+    {
+      "id": "13A",
+      "file": "shots/feature-workprint-01-13A.mp4",
+      "start": 0.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "13",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "13A"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "13B",
+      "file": "shots/feature-workprint-02-13B.mp4",
+      "start": 7.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "13",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "13B"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "13C",
+      "file": "shots/feature-workprint-03-13C.mp4",
+      "start": 14.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "13",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "13C"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "14A",
+      "file": "shots/feature-workprint-04-14A.mp4",
+      "start": 21.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "14",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "14A"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "14B",
+      "file": "shots/feature-workprint-05-14B.mp4",
+      "start": 28.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "14",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "14B"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "15A",
+      "file": "shots/feature-workprint-06-15A.mp4",
+      "start": 35.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "15",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "15A"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "15B",
+      "file": "shots/feature-workprint-07-15B.mp4",
+      "start": 42.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "15",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "15B"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "15C",
+      "file": "shots/feature-workprint-08-15C.mp4",
+      "start": 49.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "15",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "15C"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "16A",
+      "file": "shots/feature-workprint-09-16A.mp4",
+      "start": 56.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "16",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "16B",
+      "file": "shots/feature-workprint-10-16B.mp4",
+      "start": 63.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "16",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "16B"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "16C",
+      "file": "shots/feature-workprint-11-16C.mp4",
+      "start": 70.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "16",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "16D",
+      "file": "shots/feature-workprint-12-16D.mp4",
+      "start": 77.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "16",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.55,
+      "end": 4.231315192743764,
+      "text": "Mira: Higher than the reeds. We can test both banks from here."
+    },
+    {
+      "start": 7.55,
+      "end": 9.582244897959184,
+      "text": "Neri: We can test the beacon from here."
+    },
+    {
+      "start": 14.55,
+      "end": 17.47684807256236,
+      "text": "Mira: Then we test the places, not just the lamp."
+    },
+    {
+      "start": 21.55,
+      "end": 23.0802947845805,
+      "text": "Pip: Which one do I answer?"
+    },
+    {
+      "start": 28.55,
+      "end": 30.591587301587303,
+      "text": "Mira: I made the test easier than the job."
+    },
+    {
+      "start": 35.55,
+      "end": 38.31471655328798,
+      "text": "Neri: If that moves, the water has to move too."
+    },
+    {
+      "start": 42.55,
+      "end": 45.561247165532876,
+      "text": "Mira: I kept asking whether everyone could see my answer."
+    },
+    {
+      "start": 49.55,
+      "end": 51.87848072562358,
+      "text": "Mira: I didn't ask where the questions were."
+    },
+    {
+      "start": 63.55,
+      "end": 66.05875283446711,
+      "text": "Neri: Who keeps this one working when you're away?"
+    }
+  ],
+  "audioStems": [
+    "feature-workprint-dialogue.wav",
+    "feature-workprint-effects.wav",
+    "feature-workprint-music.wav",
+    "feature-workprint-mix.wav"
+  ],
+  "sampleRate": 22050,
+  "peakAmplitude": 0.5629775179180738,
+  "peakDBFS": -4.990178960489079,
+  "approvalScope": "Authored course export/workprint QA; not a human festival jury, independent certification or a completed feature film.",
+  "boards": [
+    {
+      "shot": "13A",
+      "file": "feature-workprint-board-01.png",
+      "start": 0.0,
+      "duration": 7
+    },
+    {
+      "shot": "13B",
+      "file": "feature-workprint-board-02.png",
+      "start": 7.0,
+      "duration": 7
+    },
+    {
+      "shot": "13C",
+      "file": "feature-workprint-board-03.png",
+      "start": 14.0,
+      "duration": 7
+    },
+    {
+      "shot": "14A",
+      "file": "feature-workprint-board-04.png",
+      "start": 21.0,
+      "duration": 7
+    },
+    {
+      "shot": "14B",
+      "file": "feature-workprint-board-05.png",
+      "start": 28.0,
+      "duration": 7
+    },
+    {
+      "shot": "15A",
+      "file": "feature-workprint-board-06.png",
+      "start": 35.0,
+      "duration": 7
+    },
+    {
+      "shot": "15B",
+      "file": "feature-workprint-board-07.png",
+      "start": 42.0,
+      "duration": 7
+    },
+    {
+      "shot": "15C",
+      "file": "feature-workprint-board-08.png",
+      "start": 49.0,
+      "duration": 7
+    },
+    {
+      "shot": "16A",
+      "file": "feature-workprint-board-09.png",
+      "start": 56.0,
+      "duration": 7
+    },
+    {
+      "shot": "16B",
+      "file": "feature-workprint-board-10.png",
+      "start": 63.0,
+      "duration": 7
+    },
+    {
+      "shot": "16C",
+      "file": "feature-workprint-board-11.png",
+      "start": 70.0,
+      "duration": 7
+    },
+    {
+      "shot": "16D",
+      "file": "feature-workprint-board-12.png",
+      "start": 77.0,
+      "duration": 7
+    }
+  ]
+}

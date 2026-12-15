@@ -6,12 +6,12 @@ test("authoritative thirty-task reconciliation preserves historical stories and 
   const tasks = prd.stories.filter((s: any) => s.id.startsWith("PLAN30-"));
   assert.equal(tasks.length, 30);
   assert.ok(prd.stories.length > 30);
-  assert.equal(tasks.filter((s: any) => s.status === "complete").length, 26);
+  assert.equal(tasks.filter((s: any) => s.status === "complete").length, 27);
   assert.deepEqual(
     tasks
       .filter((s: any) => s.status !== "complete")
       .map((s: any) => s.task_number),
-    [23, 27, 28, 30],
+    [23, 27, 30],
   );
   const audit = readFileSync("docs/PLAN30_CURRENT_ACCEPTANCE.md", "utf8");
   for (const t of tasks) {

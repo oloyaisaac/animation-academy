@@ -1,0 +1,44 @@
+[
+  {
+    "timeline": "episode",
+    "application": "4.2.0",
+    "nativeSave": true,
+    "nativeReopen": true,
+    "movieStrips": 8,
+    "nativeSoundStrips": 0,
+    "audaspaceSupported": false,
+    "externalSoundStems": [
+      "episode-dialogue.wav",
+      "episode-effects.wav",
+      "episode-music.wav"
+    ],
+    "frameStart": 1,
+    "frameEnd": 1296,
+    "fps": 24,
+    "relativeSourcesResolved": true,
+    "renderedFrame": 97,
+    "nativeSHA256": "bad23e1a9275220bd319404e283638e65fa456e4937d3536e2eb576314aa473c",
+    "scope": "Actual headless native VSE PICTURE save/reopen/source resolution/frame render. This build lacks Audaspace; three separate external WAVs mixed through actual FFmpeg, not falsely claimed native audio strips. Not desktop GUI/full-feature acceptance."
+  },
+  {
+    "timeline": "feature-workprint",
+    "application": "4.2.0",
+    "nativeSave": true,
+    "nativeReopen": true,
+    "movieStrips": 12,
+    "nativeSoundStrips": 0,
+    "audaspaceSupported": false,
+    "externalSoundStems": [
+      "feature-workprint-dialogue.wav",
+      "feature-workprint-effects.wav",
+      "feature-workprint-music.wav"
+    ],
+    "frameStart": 1,
+    "frameEnd": 2016,
+    "fps": 24,
+    "relativeSourcesResolved": true,
+    "renderedFrame": 25,
+    "nativeSHA256": "cf102e0b81fff98587c18e3d02731f59175127b138078a379e8e57424a376b03",
+    "scope": "Actual headless native VSE PICTURE save/reopen/source resolution/frame render. This build lacks Audaspace; three separate external WAVs mixed through actual FFmpeg, not falsely claimed native audio strips. Not desktop GUI/full-feature acceptance."
+  }
+]
