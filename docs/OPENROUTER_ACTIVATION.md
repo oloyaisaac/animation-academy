@@ -1,3 +1,17 @@
+## Owner-only OpenRouter activation — 2026-12-14
+
+Owner confirmed key added. Vercel metadata confirms OPENROUTER_API_KEY Sensitive/Secret, Production-only, decrypted=false; value not retrieved. Existing sole account-owner profile identified through hosted metadata (not an age-verification claim); production UUID allowlist configured without publishing its value. Explicit primary GPT-4.1-mini/OpenAI and fallback Mistral Small 3.2/DeepInfra configured, AI_ENABLED=true. Inserted one owner settings row: enabled, 10 requests/day, 100/month, 16000 reserved tokens/request, 80000/day, 800000/month. Preflight usage count 0 and learner fingerprint395df3ca17e3391a69fc6d1212e2a458 unchanged. No learner rows modified, migration reapplied, credits purchased or privacy filters relaxed. Provider-side spend cap/auto-recharge remain unverified.
+
+Exact runtime162f2239516cb5828043994024de37270b7f5c07 deployment dpl_nFLenUGteCn99Zz6XKghmHuo3DL9 verified READY/PROMOTED for Production with alias https://animation-academy-phi.vercel.app; runtime environment-name metadata includes the server secret and all configured AI settings. Existing125unit/integration/typecheck/build and2affectedbrowserPASS apply to this unchanged runtime. Live provider requests, actual billing, account/region/ZDR-route eligibility and real fallback remain UNTESTED: no authorized owner browser session is available to this agent. Do not bypass authentication or retrieve the server secret to manufacture a live test. Next: signed-in adult owner uses Optional learning assistant with a generic no-PII question; inspect sanitized model/fallback receipt and accounting. Fresh cloud save/reload/conflict acceptance remains separately open. This checkpoint supersedes historical key-pending/AI-off notes below.
+
+## Bounded owner-operated live check
+
+1. Sign in normally at https://animation-academy-phi.vercel.app and select the adult profile.
+2. Open Optional learning assistant. Select a lesson; ask: "Explain timing and spacing with one tiny bouncing-ball exercise."
+3. Confirm the adult/no-personal-data checkbox and press **Ask optional assistant** once. This can consume existing provider credits; no purchase is needed or authorized by this checklist.
+4. Share only the non-sensitive result: success/error, reported model, fallback yes/no and token counts. Never send keys, cookies, private learner data or account screenshots containing secrets.
+5. An insufficient-credit, privacy-route or account error is a valid blocker. Do not purchase credits or weaken privacy to complete acceptance. A primary success does not prove fallback. Fallback remains covered by mocked transient-failure tests until a separately authorized real observation; do not break production deliberately to force it.
+
 # OpenRouter primary + fallback activation
 
 Prepared 2026-12-14. User approved an adult-operated OpenRouter primary plus a second OpenRouter model as fallback. Gemini remains blocked in this family client. No key was requested in chat, retrieved, committed or provisioned by the agent. No live request, credit purchase, auto-recharge or paid-service activation has been performed.
