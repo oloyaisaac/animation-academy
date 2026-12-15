@@ -54,5 +54,5 @@ with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED) as z:
 with zipfile.ZipFile(path) as z:
  assert z.read('mimetype')==b'application/x-krita';ET.fromstring(z.read('maindoc.xml'));assert z.testzip() is None
  for file,im in zip(['layer1','layer1.f2','layer1.f3'],frames):assert np.array_equal(np.array(decode(z.read(name+'/layers/'+file))),np.array(im))
-(OUT/'krita-acceptance.json').write_text(json.dumps({'nativeContainer':True,'rawTileRoundTrip':True,'layers':2,'keys':[0,6,12],'fps':12,'desktopKritaReopen':False,'blocker':'AppImage release-asset host is not available in this sandbox. Do not claim desktop reopening or save acceptance.'},indent=2)+'\n')
+(OUT/'krita-acceptance.json').write_text(json.dumps({'nativeContainer':True,'rawTileRoundTrip':True,'layers':2,'keys':[0,6,12],'fps':12,'desktopKritaReopen':False,'scope':'Generator-local structural checks only. Separate krita-ci-acceptance.json records actual application native read/save/reopen validation for an exact artifact hash.'},indent=2)+'\n')
 print(path)

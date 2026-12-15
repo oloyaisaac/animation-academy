@@ -75,6 +75,17 @@ test("native project and spoken lip-sync artifacts disclose tested scope and car
   assert.equal(krita.nativeContainer, true);
   assert.equal(krita.rawTileRoundTrip, true);
   assert.equal(krita.desktopKritaReopen, false);
+  const ci = JSON.parse(
+    readFileSync(root + "krita-ci-acceptance.json", "utf8"),
+  );
+  assert.equal(ci.nativeReadSaveReopen, true);
+  assert.equal(
+    ci.inputSHA256,
+    createHash("sha256")
+      .update(readFileSync(root + "first-light-keys.kra"))
+      .digest("hex"),
+  );
+  assert.deepEqual(ci.animationKeys, [0, 6, 12]);
   const dialogue = JSON.parse(
     readFileSync(root + "dialogue-cues.json", "utf8"),
   );

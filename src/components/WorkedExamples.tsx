@@ -156,10 +156,19 @@ export default function WorkedExamples() {
         </a>
         {" — "}native tiled paint layers and timeline keys 0, 6 and 12 at 12
         FPS, with a locked background and original courier artwork. This is not
-        a renamed OpenRaster archive. Native container and raw pixel round-trip
-        checks pass; opening/editing/saving in the Krita desktop application is
-        still unverified because its runtime download is blocked here. Keep a
-        backup, inspect both layers and add in-betweens before relying on it.
+        a renamed OpenRaster archive. Actual Krita CI checks loaded, saved and
+        reopened the native file, preserved both editable layers and all three
+        keys, and pixel-compared the rendered image. Onion skins are disabled
+        for a clean export; enable them deliberately while drawing in-betweens.
+        This is application/format validation under a virtual display, not
+        manual tablet or target-device acceptance.{" "}
+        <a
+          href="https://github.com/oloyaisaac/animation-academy/actions/runs/49502190567"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View native Krita acceptance run
+        </a>
       </p>
       <h3>Editable source and reproducibility</h3>
       <p>

@@ -49,3 +49,11 @@ Blender initially failed on missing graphical libraries. This sandbox ultimately
 ## Remaining acceptance
 
 Krita desktop reopen/edit/save, nuanced acting, full character rigging, target-device/hardware validation and polished final delivery remain open. Blender native data reopen/render and actual spoken lip-sync are now implemented and tested, rather than deferred. These compact examples supplement, not replace, individual practical evidence and household review. None demonstrates a completed professional curriculum or feature.
+
+## Native Krita application acceptance — supersedes the earlier runtime blocker
+
+The sandbox AppImage download restriction was resolved for testing by adding a normal GitHub CI job with the distro Krita runtime under Xvfb, without sending any learner data or credentials to CI. [Run49502190567](https://github.com/oloyaisaac/animation-academy/actions/runs/49502190567) **PASS** at commit69a362b. Real Krita reads the authored KRA and writes a new native KRA; a separate fresh process reopens it and exports PNG. Assertions verify both named paint layers, animation keys0/6/12 and rendered pixels within tolerance3/255. This is native application/format read-write-reopen/render validation, not a claim of manual tablet use. The supplied project is editable native teaching material.
+
+The first fidelity runs correctly failed: enabled onion skins exported green next-key ghosts into the image. Disabling onionskins (while keeping the layer visible in the timeline) fixed the real issue; no pixel assertion was relaxed. Strict native regression now passes. `krita-ci-acceptance.json` binds the successful test to the input KRA SHA256; unit tests reject a changed artifact with stale proof. The generator's separate structural report does not impersonate application acceptance. After regenerating the KRA, rerun CI and update the proof for the new hash. `scripts/examples/verify_krita.sh` can be run with an installed Krita/Xvfb/Pillow environment.
+
+Remaining limits are manual hardware/device interaction, advanced acting/rigging and polished final production, not missing native project files or absent spoken lip-sync.

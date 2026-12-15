@@ -60,8 +60,12 @@
       "sha256": "d24fc52d41dc7cfc3d48eeea0d278560036587207584bda230d0553eb5e6658e"
     },
     "krita-acceptance.json": {
-      "bytes": 284,
-      "sha256": "8541f0edb085cef2f16b27c8ccf60d50b7015cbcd19e4bbdb92bb4dd204ab23c"
+      "bytes": 333,
+      "sha256": "02eca2bd5ab6177ce782f8ca77bb0ac4cc8b0fb7456bd4811df3f8055d7ddafd"
+    },
+    "krita-ci-acceptance.json": {
+      "bytes": 610,
+      "sha256": "74a375e258d7a4a56e5001314d7ceaed7b5a854137692038d24281805d658fca"
     },
     "scene-foley.wav": {
       "bytes": 1728044,
