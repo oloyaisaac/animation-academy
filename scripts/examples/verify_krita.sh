@@ -43,7 +43,7 @@ with zipfile.ZipFile('public/examples/first-light-keys.kra') as original,zipfile
     # Ignore alpha byte representation only when both pixels are fully transparent.
     difference=ImageChops.difference(expected,actual)
     extrema=difference.getextrema();maximum=max(high for low,high in extrema)
-    assert maximum<=3, f'Native rendering differs from authored artwork: {extrema}'
+    assert maximum<=3, f'Native rendering differs: {extrema}; expected RGB at bg/body/head: {[expected.getpixel(p) for p in [(0,0),(220,150),(190,110)]]}; actual: {[actual.getpixel(p) for p in [(0,0),(220,150),(190,110)]]}; saved doc: {saved.read("maindoc.xml").decode()[:1400]}'
 report={'application':(out/'version.txt').read_text().strip(),'nativeReadSaveReopen':True,'renderedPixelTolerance':3,'actualMaximumDifference':maximum,'paintLayers':2,'animationKeys':times,'scope':'Krita application under Xvfb, separate CLI processes; not manual interactive GUI acceptance'}
 (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))
