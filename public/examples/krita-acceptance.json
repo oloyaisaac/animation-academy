@@ -1,0 +1,13 @@
+{
+  "nativeContainer": true,
+  "rawTileRoundTrip": true,
+  "layers": 2,
+  "keys": [
+    0,
+    6,
+    12
+  ],
+  "fps": 12,
+  "desktopKritaReopen": false,
+  "scope": "Generator-local structural checks only. Separate krita-ci-acceptance.json records actual application native read/save/reopen validation for an exact artifact hash."
+}

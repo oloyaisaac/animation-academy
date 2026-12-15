@@ -1,0 +1,59 @@
+# Real hosted acceptance — publication, storage and household reviews
+
+These are **real HTTPS requests**, not mocked browser responses or embedded SQL. Target: `https://animation-academy-phi.vercel.app` and its configured Supabase project `wqzuukeolaayqljaskqb`. The connector recorded service timestamps on2026-12-15; the session's task/checkpoint date is2026-12-14.
+
+## Isolation and method
+
+Two random isolated fixture accounts, owner `9cd395b0-050a-4e16-9d50-ccca17bc149c` and outsider `4db14672-3d2e-4a9d-9b58-509386420221`, were provisioned through trusted SQL in `auth.users`/`auth.identities`, with random passwords and non-deliverable `example.invalid` email addresses. Only these synthetic identities were confirmed. **No email was sent, no real learner account modified, no global signup/confirmation/security setting changed, no admin API key created.** This tests real password sign-in, not self-service registration/email recovery.
+
+A restricted non-exposed `academy_acceptance` schema held transient passwords and HttpOnly cookie values while the test ran; PUBLIC/anon/authenticated privileges were revoked. They were never returned by the query or put in repository files. PostgreSQL's already-installed restricted HTTP extension called the deployed app's normal `/api/auth`, `/api/cloud`, `/api/readiness`, `/api/files` and `/api/curriculum` routes with real Origin/Cookie headers. Each sign-in produced real Supabase sessions and app HttpOnly cookies. The HTTP client timeout was increased from5seconds to45seconds after the first multi-step test transaction timed out; that transaction rolled back its local helper/results. Real HTTP side effects were not falsely described as rolled back.
+
+## Observed results (21/21 passed before final deployment)
+
+| Check | Result |
+|---|---|
+| Owner password sign-in |200; HttpOnly cookies|
+| Outsider password sign-in |200; HttpOnly cookies|
+| Authenticated cloud bootstrap |200; two learner tracks|
+| Authenticated published curriculum |200;30lessons,50studies|
+| Hosted readiness |200; authenticated session, profiles, independent save/read, private upload/read, anonymous/public denial all passed|
+| Real private multipart text upload |200|
+| Same immutable upload retry |200|
+| Different bytes at same upload ID |400 rejected|
+| Owner download |200; exact original bytes|
+| Other signed-in account download |400 denied|
+| Public storage URL |400 denied|
+| Submitted workspace evidence + current lesson-rubric review save |200; cloud revision3|
+| Independent cloud review read-back |200; same record and review|
+| Other account records/reviews |200; empty, no owner data|
+| Rewrite existing review history |400; append-only enforcement|
+| Add review for nonexistent/stale version99 |400; current evidence required|
+| Save stale cloud revision |409 CONFLICT|
+| Anonymous cloud read |401|
+| Anonymous file read |401|
+| Independent second owner session password sign-in |200|
+| Second session evidence/review retrieval |200; exact saved state|
+
+The review intentionally says **Needs improvement**, with all criteria false and observations explicitly labeled synthetic. No learner competency, release approval, examiner role or separate reviewer permission was granted. The app's reviewer workflow is an append-only **household review**, not a professional certification service. Second-session HTTP persistence is not a claim that a physical second device or hosted browser GUI was manually tested. Local production-build Playwright tests cover the actual reviewer UI separately.
+
+## Cleanup and final-deployment verification
+
+**Production deployed:** application commit `bb59663864511ba990941b6ae5ba8729bf0aa4ca`, Vercel `dpl_BxN8WuVWsFSgugQurbZnXwo3jihK`, READY/PROMOTED with `animation-academy-phi.vercel.app` assigned. Build succeeded, production dependency audit0 vulnerabilities; non-fatal npm cache-dir/install-script warnings were observed.
+
+**10/10 post-deployment checks passed:** fresh real password sign-in; exact SHA256 of hosted asset manifest (`919d09f9a2a35b7f55037034a7cc0a74735556fcaacd1b6d01cd0a00a3cc9a91`); successful HEAD for native KRA/BLEND, spoken MP4/WAV; authenticated30lesson/50study curriculum; real cloud evidence/review save; independent second-session read-back; exact bytes of the previously stored private file. These are in addition to the21checks above, not a replacement for them. Local final76unit/integration and43Playwright tests/typecheck/build passed. A browser test caught expanded-media overflow; player widths and grid shrinking were fixed, and the full suite passed on rerun.
+
+**Cleanup verified independently:** both fixture accounts/identities/sessions, public profiles/learners/Studio rows and private objects are gone (all counts0). The restricted credential/helper schema is absent. Temporary fixture-only delete policy absent. Normal household-review trigger enabled (`O`). No secrets or sessions were exported into the repository.
+
+Important cleanup observations: the bucket intentionally has no normal DELETE policy. Its first Storage API DELETE returned200 with an empty deletion list; independent metadata verification caught that objects still existed. A temporary DELETE policy was therefore scoped to only the synthetic owner UUID and its two exact fixture paths (including the readiness probe), never to a real learner or general prefix. Storage API then confirmed two actual removals, and a separate query confirmed zero remaining objects. The policy was removed. A subsequent combined fixture/account-cleanup call and first read-back checks hit management-API502 gateway errors. Project health remained ACTIVE_HEALTHY. No blind mutation replay was made: after the query endpoint recovered, reads confirmed the transaction had not committed; cleanup was split into smaller inspected operations. Only fixture learner rows were removed in a short transaction with review-history trigger restored before commit. Profiles/Auth fixtures and transient schema were then removed. Final independent counts and trigger/policy metadata proved cleanup rather than inferring it from a successful request.
+
+A trusted SQL comparison also verified `(current content - supplements) = revision1 content` for **all30lessons**. Live curriculum migration history: `20261215082213 publish_reviewed_supplement_bundle_v2`.
+
+## Explicit limits
+
+Manual Krita tablet/device interaction, email confirmation/recovery delivery, physical-device/browser hosted interaction, external examiner authorization and human educational review are not asserted by these HTTP results. No authenticated learner data was exported for testing.
+
+## Final corrected-artifact deployment
+
+The initial deployment above is superseded by **cc14d27ff2e1c5eddf3dbfd0ab0257c24bae7790**, Vercel **dpl_DepEDuZ5ec3Y4zJRRGCoxeaC9hEd READY/PROMOTED**, same public alias. Krita native runtime validation is no longer blocked: [actual application CI49502190567](https://github.com/oloyaisaac/animation-academy/actions/runs/49502190567) passes read/save/reopen, two-layer/three-key preservation and strict rendered pixel comparison. The supplied native artifact is corrected to omit onion-skin export ghosts. Final76unit/typecheck/build/FULL43browser tests pass.
+
+After final promotion, real HTTPS checks confirmed hosted asset manifest SHA256 `361a384f8e5a982040412e3430fb03c61c50b7af6bae4a50c07428e848f7525b`, native acceptance proofHTTP200/true, native input hash `9b0c36f8d87a39c06c9340cbbfda52903ad516614ac7e79582d0fe061b3c1540`, and anonymouscloud401. No new fixture accounts were needed: API/cloud/review implementation is byte-unchanged from the31check accepted deployment; only native artifacts, worked-example wording, tests and evidence changed. Earlier fixturecleanup remains verified. All four requested follow-up areas are complete at this explicit scope; physical devices/human educational judgment are not fabricated.

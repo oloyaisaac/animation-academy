@@ -1,0 +1,59 @@
+# Original worked examples
+
+This increment supplies inspectable teaching media, not a polished professional short or proof of learner mastery. Open **Worked original visual, animation, audio and editable-source examples** in a supplemented lesson, or inspect `public/examples/`.
+
+## Inspect and compare
+
+- `first-light-horizontal.mp4`: 36 seconds, 12 FPS, 640×360. Six original procedural shots: waiting lamp, courier noticing, arrival of a seed, choice to place it, returning light, shared light. Pause every six seconds and identify the cause/effect chain. Rewrite one shot to improve clarity without captions.
+- `first-light-vertical.mp4`: 360×640 re-layout rather than destructive centre crop. Compare action visibility and intentionally small picture area; redesign the composition before calling this a finished vertical deliverable.
+- `storyboard.png`: six panels. Match each panel to the timed cut and identify information added by movement/sound.
+- `acting-sheet.png`, `acting-keys.gif`: five contrasting facial keys on stable geometric construction. Held keys and slight motion, **not** advanced emotional transitions. Redraw a stronger body-led emotional change.
+- `courier-walk.gif`: twelve-frame stylized geometric construction study, not a complete anatomical gait demonstration. Annotate contact/passing and propose a better weight shift.
+- `foley-clean.wav`, `foley-clipped-bad.wav`: actual synthesized non-vocal A/B cue. Listen quietly; compare distortion and explain why playback volume cannot undo clipped samples.
+- `scene-foley.wav`: complete 36-second cue track used with the animatic. No spoken voice, music or lip-sync is claimed.
+- `first-light.vtt`: English descriptive study captions, not a dialogue transcript.
+- `courier-layered.ora`: genuine two-layer OpenRaster archive with named background/courier layers and merged preview. Editable interchange, **not native `.kra`**. Krita GUI opening, layer editing and native save/reopen remain unverified. Native projects are supplied separately below.
+- `manifest.json`: output sizes and SHA256 hashes for integrity checks.
+
+## Reproduce
+
+From the repository root, with Python 3 and sufficient disk space:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/examples/requirements.txt
+.venv/bin/python scripts/examples/build_examples.py
+```
+
+The generator uses Pillow, NumPy and the executable distributed with imageio-ffmpeg. No downloaded artwork, music, voice or recognizable franchise character is used. All artwork and non-vocal sound are original procedural educational examples authored for this repository. Dependency/license obligations still apply to redistributed tools; this is not a grant over third-party software. Byte-for-byte outputs can vary with codec/platform versions; inspect generated results as well as hashes.
+
+## Native projects and spoken lip-sync (follow-up)
+
+- `first-light-bounce.blend`: original procedural scene with six keyed location/scale channels, labeled impact/apex timeline markers, materials, lights, camera and an embedded READ ME. Built with **Blender bpy 4.2.0**; the saved file was reopened by Blender, six channels and frame12 impact height asserted, then CPU Cycles rendered `blender-impact-preview.png`. `blender-acceptance.json` records this headless acceptance; this is not a desktop GUI/hardware claim. Edit the spacing of impacts12/31/46 and restore volume during squash. No external asset dependencies.
+- `first-light-keys.kra`: genuine native Krita ZIP container with two tiled BGRA paint layers, named/locked background, original courier pixels, keys0/6/12 and a12FPS timeline. It is **not** the ORA renamed. Metadata/tile format reviewed against KDE/krita `dd38ea7195ac956f0a9f36bddf374fc999625eae`, `KisTileCompressor2` raw storage and native animation test metadata. The generator independently encodes raw tiles; no fixture pixels are copied. ZIP/XML/three-frame pixel round-trip PASS. **Krita application native read/save/reopen now verified in CI** (see acceptance section below). The sandbox AppImage retrieval was initially unavailable; a standard distro runtime in isolated CI resolved that testing blocker. `krita-acceptance.json` records local structural checks only; separate `krita-ci-acceptance.json` binds actual application proof to the file hash. Before production use, open a backup in Krita, inspect layers/timeline, add an in-between, save as a new KRA and reopen.
+- `spoken-lipsync.mp4`:8.56 seconds,24FPS, two original geometric characters, actual spoken audio and changing mouth drawings. `spoken-dialogue.wav` isolates the speech; VTT supplies the exact transcript. `dialogue-cues.json` contains59 synthesizer phoneme events/rest cues and coarse viseme labels. Local **eSpeak NG**, via `espeakng-loader0.2.4`, uses English with two pitch settings: clearly synthetic robot speech, no real voice cloning, not expressive actor-quality performance. Stress markers are stripped for shape lookup. This is a timing example, not a claim automatic phoneme onsets perfectly model visible coarticulation. Pause on Pip/move/blue/Fine; compare MBP/FV closures and adjust timing by1–2frames. Preserve the supplied track as A for an A/B comparison.
+
+### Reproduce follow-up assets
+
+```sh
+.venv/bin/pip install -r scripts/examples/requirements-native.txt
+.venv/bin/python scripts/examples/build_krita.py
+.venv/bin/python scripts/examples/build_dialogue.py
+# With the standard Blender Linux runtime libraries installed:
+.venv/bin/python scripts/examples/build_blender.py
+.venv/bin/python scripts/examples/update_manifest.py
+```
+
+Blender initially failed on missing graphical libraries. This sandbox ultimately ran it with privately extracted standard X11/GL shared libraries from the Porteus repository, pinned commit `dbc43fc92aded9971ea2375cbed76050caa2aa37`, and the xkbcommon library supplied in the `opencv-python4.11.0.86` wheel. No runtime binaries are committed. These are sandbox-specific dependencies, not a recommendation to replace operating-system libraries. Prefer an official supported Blender installation for learner work. Python generators, pinned package requirements and media are committed; native library availability remains environment-specific. eSpeak NG/software licensing applies to redistributed tools; no software license is silently transferred to an actor or cloned voice.
+
+## Remaining acceptance
+
+Manual tablet interaction, nuanced acting, full character rigging, target-device/hardware validation and polished final delivery remain outside these compact examples. Blender native data reopen/render and actual spoken lip-sync are now implemented and tested, rather than deferred. These compact examples supplement, not replace, individual practical evidence and household review. None demonstrates a completed professional curriculum or feature.
+
+## Native Krita application acceptance — supersedes the earlier runtime blocker
+
+The sandbox AppImage download restriction was resolved for testing by adding a normal GitHub CI job with the distro Krita runtime under Xvfb, without sending any learner data or credentials to CI. [Run49502190567](https://github.com/oloyaisaac/animation-academy/actions/runs/49502190567) **PASS** at commit69a362b. Real Krita reads the authored KRA and writes a new native KRA; a separate fresh process reopens it and exports PNG. Assertions verify both named paint layers, animation keys0/6/12 and rendered pixels within tolerance3/255. This is native application/format read-write-reopen/render validation, not a claim of manual tablet use. The supplied project is editable native teaching material.
+
+The first fidelity runs correctly failed: enabled onion skins exported green next-key ghosts into the image. Disabling onionskins (while keeping the layer visible in the timeline) fixed the real issue; no pixel assertion was relaxed. Strict native regression now passes. `krita-ci-acceptance.json` binds the successful test to the input KRA SHA256; unit tests reject a changed artifact with stale proof. The generator's separate structural report does not impersonate application acceptance. After regenerating the KRA, rerun CI and update the proof for the new hash. `scripts/examples/verify_krita.sh` can be run with an installed Krita/Xvfb/Pillow environment.
+
+Remaining limits are manual hardware/device interaction, advanced acting/rigging and polished final production, not missing native project files or absent spoken lip-sync.

@@ -1,0 +1,9 @@
+{
+  "application": "Blender bpy 4.2.0",
+  "nativeSave": true,
+  "nativeReopen": true,
+  "animatedChannels": 6,
+  "impactFrame": 12,
+  "renderedPreview": "blender-impact-preview.png",
+  "scope": "Headless CPU render and data assertions, not desktop GUI acceptance"
+}

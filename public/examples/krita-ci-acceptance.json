@@ -1,0 +1,15 @@
+{
+  "application": "Krita, Ubuntu 24.04 distro package under Xvfb",
+  "nativeReadSaveReopen": true,
+  "paintLayers": 2,
+  "animationKeys": [
+    0,
+    6,
+    12
+  ],
+  "renderedPixelTolerance": 3,
+  "inputSHA256": "9b0c36f8d87a39c06c9340cbbfda52903ad516614ac7e79582d0fe061b3c1540",
+  "ciCommit": "69a362b9ab7273746897e09ead0498a11af1a2bc",
+  "ciRun": "https://github.com/oloyaisaac/animation-academy/actions/runs/49502190567",
+  "scope": "Actual Krita native read/write/reopen in separate processes, preserved layer/key assertions and PNG pixel comparison; not manual interactive tablet/device acceptance."
+}

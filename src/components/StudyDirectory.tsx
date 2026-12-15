@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { Lesson } from "@/lib/curriculum";
-import { designStudies } from "@/lib/design-studies";
-import { storyStudies } from "@/lib/story-lab";
+
 export default function StudyDirectory({
   lessons,
   search,
@@ -13,14 +12,7 @@ export default function StudyDirectory({
   onOpen: (day: number) => void;
 }) {
   const [task, setTask] = useState("All");
-  const studies = [
-    ...storyStudies.map((s) => ({
-      ...s,
-      task: 6,
-      deliverable: s.criteria.join(" "),
-    })),
-    ...designStudies,
-  ];
+  const studies = lessons.flatMap((l) => l.supplements?.studies ?? []);
   const results = studies.filter(
     (s) =>
       lessons.some((l) => l.id === s.lessonId) &&

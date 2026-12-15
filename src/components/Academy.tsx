@@ -1,5 +1,7 @@
 "use client";
 import StoryLab from "./StoryLab";
+import WorkedExamples from "./WorkedExamples";
+import { attachSupplements } from "@/lib/curriculum/supplements";
 import DesignStudies from "./DesignStudies";
 import VariantLedger from "./VariantLedger";
 import MotionExplorer from "./MotionExplorer";
@@ -348,7 +350,7 @@ export default function Academy({
     names: Record<string, string>;
   };
 } = {}) {
-  const lessons = curriculum?.lessons || bundledLessons;
+  const lessons = curriculum?.lessons || bundledLessons.map(attachSupplements);
   const stages = curriculum?.stages || bundledStages;
   const recommendedLessons = curriculum
     ? curriculum.order.map((id) => lessons.find((l) => l.id === id)!)
@@ -1249,8 +1251,17 @@ export default function Academy({
                       )}
                     </div>
                     <StoryLab
+                      studies={
+                        lesson.supplements?.studies.filter(
+                          (s) => s.task === 6,
+                        ) ?? []
+                      }
+                      onTerm={(term) => {
+                        setView("Glossary");
+                        setSearch(term);
+                      }}
                       lessonId={lesson.id}
-                      onDraft={(study, episode) => {
+                      onDraft={(study, episode, response) => {
                         const kind = episode ? "episodes" : "workspace";
                         const existing = state.records.find(
                           (r) =>
@@ -1268,6 +1279,7 @@ export default function Academy({
                             owner: learner,
                             status: "Draft",
                             storyStudy: study.id,
+                            ...(response ? { studyAssessment: response } : {}),
                             lessonId: lesson.id,
                             lesson: `Day ${lesson.day}: ${lesson.title}`,
                             ...(episode
@@ -1293,8 +1305,17 @@ export default function Academy({
                       }}
                     />
                     <DesignStudies
+                      studies={
+                        lesson.supplements?.studies.filter(
+                          (s) => s.task !== 6,
+                        ) ?? []
+                      }
+                      onTerm={(term) => {
+                        setView("Glossary");
+                        setSearch(term);
+                      }}
                       lessonId={lesson.id}
-                      onDraft={(study) => {
+                      onDraft={(study, response) => {
                         const existing = state.records.find(
                           (r) =>
                             r.kind === "workspace" &&
@@ -1309,6 +1330,7 @@ export default function Academy({
                             owner: learner,
                             status: "Draft",
                             designStudy: study.id,
+                            ...(response ? { studyAssessment: response } : {}),
                             lessonId: lesson.id,
                             lesson: `Day ${lesson.day}: ${lesson.title}`,
                             notes: existing?.notes ?? designStudyNotes(study),
@@ -1323,6 +1345,8 @@ export default function Academy({
                     />
                     {lesson.id === "day-11" && (
                       <PromptCentre
+                        course={lesson.supplements?.promptLessons ?? []}
+                        templates={lesson.supplements?.promptTemplates ?? []}
                         onLesson={(id) => {
                           const related = lessons.find((l) => l.id === id);
                           if (related) openLesson(related.day);
@@ -1553,6 +1577,7 @@ export default function Academy({
                           />
                         );
                       })()}
+                    {lesson.supplements && <WorkedExamples />}
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
                     <h2>Let’s look a little closer</h2>

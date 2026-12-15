@@ -1,23 +1,33 @@
 "use client";
-import { storyStudies, type StoryStudy } from "@/lib/story-lab";
+import StudyAssessment from "./StudyAssessment";
+import { type StoryStudy } from "@/lib/story-lab";
 export default function StoryLab({
+  studies,
+  onTerm,
   lessonId,
   onDraft,
 }: {
   lessonId: string;
-  onDraft: (s: StoryStudy, episode: boolean) => void;
+  studies: import("@/lib/curriculum/supplements").PublishedStudy[];
+  onTerm: (term: string) => void;
+  onDraft: (
+    s: StoryStudy,
+    episode: boolean,
+    response?: import("./StudyAssessment").StudyResponse,
+  ) => void;
 }) {
-  const studies = storyStudies.filter((s) => s.lessonId === lessonId);
   if (!studies.length) return null;
   return (
-    <section aria-label="Advanced story laboratory" className="content-card story-lab">
+    <section
+      aria-label="Advanced story laboratory"
+      className="content-card story-lab"
+    >
       <h2>Advanced story laboratory</h2>
       <p>
-        Supplemental practice connected to this lesson, not a replacement
-        published lesson revision. Work over multiple two-hour sessions as
-        needed; reading these studies does not award progress or certify
-        screenwriting skill. Use original characters and offline paper or text
-        tools; no account or purchase required.
+        Supplemental practice delivered with this lesson document. Work over
+        multiple two-hour sessions as needed; reading these studies does not
+        award progress or certify screenwriting skill. Use original characters
+        and offline paper or text tools; no account or purchase required.
       </p>
       {studies.map((s) => (
         <article key={s.id}>
@@ -46,6 +56,11 @@ export default function StoryLab({
             <summary>Self-check: {s.question}</summary>
             <p>{s.answer}</p>
           </details>
+          <StudyAssessment
+            study={s}
+            onTerm={onTerm}
+            onSave={(response) => onDraft(s, false, response)}
+          />
           <button className="btn outline" onClick={() => onDraft(s, false)}>
             Create evidence draft: {s.title}
           </button>

@@ -9,3 +9,7 @@ test-results/
 
 docs/*-check.png
 AGENTS.md
+
+.venv/
+
+.cache/

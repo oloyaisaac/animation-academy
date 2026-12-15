@@ -131,6 +131,52 @@ test("real publication SQL -> authenticated RPC -> delivery response preserves a
       db.query("select * from public.lessons"),
       /permission denied/,
     );
+    await db.exec("reset role");
+    const beforeSupplements = await db.query<{
+      id: string;
+      content: Record<string, unknown>;
+    }>("select id,content from public.lessons order by position");
+    await db.exec(
+      readFileSync(
+        "supabase/migrations/202612140007_published_supplements.sql",
+        "utf8",
+      ),
+    );
+    await db.exec(readFileSync("supabase/seeds/curriculum-v2.sql", "utf8"));
+    const bundle = JSON.parse(
+      readFileSync("content/curriculum-v2.json", "utf8"),
+    );
+    await db.exec("set role authenticated");
+    const supplemented = await (await publishedCurriculumResponse(read)).json();
+    for (const old of beforeSupplements.rows) {
+      const delivered = supplemented.lessons.find(
+        (l: { id: string }) => l.id === old.id,
+      );
+      const { supplements, ...original } = delivered;
+      assert.deepEqual(original, old.content);
+      assert.deepEqual(
+        supplements,
+        bundle.lessons.find((l: { id: string }) => l.id === old.id).supplements,
+      );
+    }
+    await assert.rejects(
+      db.query("select public.publish_curriculum_supplements('{}')"),
+      /permission denied/,
+    );
+    await db.exec("reset role");
+    const replay = await db.query<{ count: number }>(
+      "select public.publish_curriculum_supplements($1::jsonb) count",
+      [JSON.stringify(bundle)],
+    );
+    assert.equal(replay.rows[0].count, 0);
+    assert.deepEqual(
+      (
+        await db.query(
+          "select (select jsonb_agg(t) from learner_fixture t) progress,(select jsonb_agg(t) from studio_fixture t) studio",
+        )
+      ).rows,
+      before.rows,
+    );
   } finally {
     await db.close();
   }

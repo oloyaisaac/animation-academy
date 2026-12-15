@@ -4650,3 +4650,13 @@ code {
 .story-lab .btn { white-space: normal; max-width: 100%; height: auto; text-align: left; }
 .story-lab article { margin: 1.5rem 0; }
 .verified-resources .btn { white-space: normal; max-width: 100%; height: auto; text-align: left; }
+
+/* Expanded worked media must not impose intrinsic player widths on phone grids. */
+.story-lab audio,
+.story-lab video {
+  width: 100%;
+  max-width: 100%;
+}
+.lesson-page-grid > * {
+  min-width: 0;
+}

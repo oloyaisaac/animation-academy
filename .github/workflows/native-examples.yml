@@ -1,0 +1,27 @@
+name: Native Krita example acceptance
+on:
+  push:
+    branches: ['arena/3ac9111c-animation-academy']
+    paths:
+      - '.github/workflows/native-examples.yml'
+      - 'scripts/examples/verify_krita.sh'
+      - 'public/examples/first-light-keys.kra'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-krita:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install distro Krita and a virtual display
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends krita xvfb xauth python3-pil
+      - name: Native application load, save, reopen and pixel comparison
+        run: bash scripts/examples/verify_krita.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: krita-native-acceptance
+          path: /tmp/academy-krita-acceptance/
+          retention-days: 7
