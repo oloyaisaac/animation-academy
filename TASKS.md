@@ -1,3 +1,13 @@
+## Active daily-system enhancement — 2026-12-14
+- [x] DAILY-01: five grounded knowledge questions, gated guidance, persistent append-only attempt revisions, actual-history links; local tests only.
+- [ ] DAILY-02: five evidence exercises, adult-only independent scenario, seven reflections, five levels, persisted checklist/resume and timing.
+- [ ] DAILY-03: separate shared/weekly work, planned weakness revision, mistake library and longitudinal competency.
+- [ ] BRAIN-01: grounded adaptive seven-mode Test My Brain.
+- [ ] AI-01: secure disabled-by-default Gemini/OpenRouter adapters, quotas, fallback, terms/setup and mock/live separation.
+- [ ] DAILY-04: fresh hosted config audit, migration010+future schema application, publication/deployment and all integrated acceptance workflows.
+
+Prior course completion below is historical and does not close these stories. Next: DAILY-02 evidence exercise authoring/schema.
+
 ## Final deployment checkpoint —2026-12-14
 
 Finalruntimea5250372a862c27b73b679d3f5b486ec56060486,deploymentdpl_CVw17mw2fpR1qB7cZ8NxReFmFLaKREADY/PROMOTED,https://animation-academy-phi.vercel.app. Bothfinalassetpack/characterlabmanifestsexactSHAverifiedoverrealHTTP200; no pendingpublication/deploymentfortheimplementedv3package. Database15v3lessons/8cases/50studies/all30v1preserved.88unit/integration,typecheck/buildPASS;full45browserPASSbeforelinkonlydelta;threeaffectedbrowserPASSafterfinalrebuild.11additionalfreshsessionHTTPacceptancechecksandfixturecleanuprecordedinHOSTED_ACCEPTANCE. OfficialResolveStudio21.2.1hardwaresectionnowreadinfull/versionbounded;exact21.2.2unknown,Kdenlivefreefallbacksupported.

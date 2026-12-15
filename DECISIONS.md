@@ -1,3 +1,10 @@
+## 2026-12-14 — Daily system incremental preservation
+- Keep earlier authored-course acceptance separate from the new directive. Add stories rather than rewrite historical work.
+- First slice derives five mixed open-response prompts from loaded stable lessons; saves immutable prompt/model/criteria snapshots and learner answers. Feedback is transparent model comparison, not an invented automated correctness score.
+- Reuse private progress documents for this small knowledge-only slice; migration010 guards direct writes. Full normalized exercise/scenario/evidence schema is still required, not falsely delivered by JSON storage.
+- Preserve legacy lesson completion unchanged pending explicit daily-gate migration. Knowledge attempts never mark practical competency or modify Studio records. Public guidance gating is a learning UX, not exam-security secrecy.
+- No provider keys/pricing assumptions or paid activation. AI setup is deliberately blocked until server security, budgets and official dated verification exist.
+
 ## Final deployment checkpoint —2026-12-14
 
 Finalruntimea5250372a862c27b73b679d3f5b486ec56060486,deploymentdpl_CVw17mw2fpR1qB7cZ8NxReFmFLaKREADY/PROMOTED,https://animation-academy-phi.vercel.app. Bothfinalassetpack/characterlabmanifestsexactSHAverifiedoverrealHTTP200; no pendingpublication/deploymentfortheimplementedv3package. Database15v3lessons/8cases/50studies/all30v1preserved.88unit/integration,typecheck/buildPASS;full45browserPASSbeforelinkonlydelta;threeaffectedbrowserPASSafterfinalrebuild.11additionalfreshsessionHTTPacceptancechecksandfixturecleanuprecordedinHOSTED_ACCEPTANCE. OfficialResolveStudio21.2.1hardwaresectionnowreadinfull/versionbounded;exact21.2.2unknown,Kdenlivefreefallbacksupported.

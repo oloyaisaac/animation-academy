@@ -14,7 +14,9 @@ test("dashboard navigation and truthful empty progress", async ({ page }) => {
     page.getByRole("heading", { name: "Your creative learning roadmap" }),
   ).toBeVisible();
   await expect(
-    page.getByText("30 authored lessons are available (24 introductions and 6 foundation workshops)."),
+    page.getByText(
+      "30 authored lessons are available (24 introductions and 6 foundation workshops).",
+    ),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Daily lessons", exact: false })
@@ -54,7 +56,7 @@ test("complete lesson, persist progress and isolate younger profile", async ({
   for (const checkbox of await page.getByRole("checkbox").all())
     await checkbox.check();
   await page
-    .locator("textarea")
+    .getByPlaceholder("Write at least one specific sentence (20 characters)…")
     .fill("I made the spacing clearer after feedback from my partner.");
   await page.getByRole("button", { name: "Complete this lesson" }).click();
   await expect(

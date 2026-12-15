@@ -1,3 +1,9 @@
+## 2026-12-14 — DAILY-01 knowledge-practice slice (local, not deployed)
+- Added five loaded-lesson-grounded open-response questions on all 30 stable lessons, gated model/rubric comparison, saved revisions and truthful previous-history links.
+- Reused local/cloud learner profiles without granting completion or mastery. Added import/API validation and migration010 direct-write history guard, tested with real embedded Postgres.
+- Fresh 96 unit/integration, typecheck/build and 9 targeted browser workflows pass. Updated one legacy browser selector to identify its reflection field after adding question textareas; assertions unchanged. Browser base URL now configurable for an independent preview.
+- Added enhancement audit/schema/AI-boundary documentation and six incremental PRD stories. No hosted migration, publication, live AI or deployment claim.
+
 ## Final deployment checkpoint —2026-12-14
 
 Finalruntimea5250372a862c27b73b679d3f5b486ec56060486,deploymentdpl_CVw17mw2fpR1qB7cZ8NxReFmFLaKREADY/PROMOTED,https://animation-academy-phi.vercel.app. Bothfinalassetpack/characterlabmanifestsexactSHAverifiedoverrealHTTP200; no pendingpublication/deploymentfortheimplementedv3package. Database15v3lessons/8cases/50studies/all30v1preserved.88unit/integration,typecheck/buildPASS;full45browserPASSbeforelinkonlydelta;threeaffectedbrowserPASSafterfinalrebuild.11additionalfreshsessionHTTPacceptancechecksandfixturecleanuprecordedinHOSTED_ACCEPTANCE. OfficialResolveStudio21.2.1hardwaresectionnowreadinfull/versionbounded;exact21.2.2unknown,Kdenlivefreefallbacksupported.

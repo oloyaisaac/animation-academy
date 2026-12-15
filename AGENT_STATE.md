@@ -1,3 +1,9 @@
+## Active enhancement — DAILY-01 local implementation, 2026-12-14
+
+New user directive supersedes any implication below that no work remains: prior 30/30 acceptance is only the earlier authored course scope. DAILY-01 adds five source-grounded questions per existing lesson, attempt-gated model comparison, append-only revisions, prior actual practice links and separate learner persistence. No competency or completion awarded. Additive migration010 tested locally, NOT hosted/applied. No new AI, Brain, exercise/scenario/weekly/mistake system delivered. No new live config inspection, publication or deployment. PR8 remains open on the fixed branch.
+
+Fresh verification: 96 unit/integration PASS; typecheck/build PASS; 9 targeted browser PASS (new mobile daily flow + existing Academy/Studio regressions). Full suite not rerun. Docs/DAILY_SYSTEM_AUDIT.md is current enhancement audit; schema and AI boundaries separate. Exact next: DAILY-02 five progressive evidence exercises with versioned submissions/rubric review, preserving legacy flow. Continue other pending enhancement stories afterward; no all-complete claim.
+
 ## Current final handoff
 
 PR8 OPEN: https://github.com/oloyaisaac/animation-academy/pull/8. Implementation5c2bc59; final acceptance7ee2f2d; both pushed on arena/3ac9111c-animation-academy. Working tree clean before this handoff note. All30course deliverables accepted with explicit authored/development/runtime/learner boundaries below. No pending application tests, catalog publication or runtime deployment for these artifacts. No merge or branch switch performed.

@@ -127,7 +127,10 @@ import {
 
 import type { Catalog } from "@/lib/curriculum/catalog";
 import type { Lesson } from "@/lib/curriculum";
+import DailyKnowledge from "./DailyKnowledge";
+import type { DailyLearning } from "@/lib/daily-learning";
 type Progress = {
+  dailyLearning?: DailyLearning;
   resourceBookmarks?: string[];
   glossaryBookmarks?: string[];
   preparation?: PreparationState;
@@ -1808,6 +1811,32 @@ export default function Academy({
                       <FolderOpen size={16} /> Open your workspace
                     </button>
                   </section>
+                  <DailyKnowledge
+                    key={`daily-${learner}-${lesson.id}`}
+                    lesson={lesson}
+                    lessons={lessons}
+                    saved={progress.dailyLearning}
+                    onLesson={openLesson}
+                    onAttempt={(attempt) =>
+                      setState((current) => ({
+                        ...current,
+                        profiles: {
+                          ...current.profiles,
+                          [learner]: {
+                            ...current.profiles[learner],
+                            dailyLearning: {
+                              version: 1,
+                              attempts: [
+                                ...(current.profiles[learner].dailyLearning
+                                  ?.attempts ?? []),
+                                attempt,
+                              ],
+                            },
+                          },
+                        },
+                      }))
+                    }
+                  />
                   <LessonAssessment
                     key={`${learner}-${lesson.id}`}
                     lesson={lesson}

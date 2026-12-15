@@ -1624,9 +1624,108 @@
         "Finish v1 actual media/source/timelines/boards/stems/native picture-edit proof/technical QA and idempotent per-learner Studio example drafts; professional short polish and feature-length production screenplay remain open. No learner approval/progress created.",
         "Final acceptance docs/PLAN30_CURRENT_ACCEPTANCE.md; public/examples/finish-v2/{final-quality-review.md,development-review.md,technical-acceptance.json,restore-acceptance.json,manifest.json};93unit/typecheck/build,FULL46browserPASS; hostedv4 immutable/private fingerprints unchanged; Verceldpl_BNbB7MKHuqEFN6ruootkTAer3949READY/PROMOTED."
       ]
+    },
+    {
+      "id": "DAILY-01",
+      "description": "Add source-grounded daily knowledge attempts without replacing existing lessons",
+      "priority": "P0",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Exactly five mixed open-response questions for all 30 stable lessons",
+        "Hide guidance until a nonempty saved attempt; preserve revisions separately per learner",
+        "No practice attempt grants completion, score, competency or mastery",
+        "Validate imports and append-only API transitions; additive direct-write database guard tested locally"
+      ],
+      "testing_requirements": [
+        "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "DAILY-02",
+      "description": "Complete daily exercise, scenario, reflection, checklist and difficulty contract",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-01"
+      ],
+      "acceptance_criteria": [
+        "Exactly five progressive exercises with outputs, timing, rubric and evidence",
+        "Exactly one independent primary-only scenario per day; saved evaluations and revisions",
+        "Seven reflection prompts; five differentiated levels; explicit persisted resume and configurable 120-minute plan"
+      ],
+      "testing_requirements": [
+        "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "DAILY-03",
+      "description": "Integrate shared work, weekly projects, planned revision and mistake library",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-01"
+      ],
+      "acceptance_criteria": [
+        "Separate learner contributions and evidence for shared daily and weekly work",
+        "Searchable dated mistakes with correction examples and actual-history revision recommendations",
+        "Preserve existing records and approved Studio assets"
+      ],
+      "testing_requirements": [
+        "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "BRAIN-01",
+      "description": "Implement standalone actual-history-grounded Test My Brain",
+      "priority": "P1",
+      "dependencies": [
+        "DAILY-01"
+      ],
+      "acceptance_criteria": [
+        "Ten mixed questions across seven selectable modes",
+        "Empty histories never invent learning; save attempts, sessions, weakness and spaced-repeat recommendations"
+      ],
+      "testing_requirements": [
+        "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AI-01",
+      "description": "Implement disabled-by-default secure optional Gemini and OpenRouter assistance",
+      "priority": "P1",
+      "dependencies": [
+        "DAILY-01"
+      ],
+      "acceptance_criteria": [
+        "Separate server-only adapters with configurable models and transient-only bounded fallback",
+        "Private owner quotas and usage accounting; age-safe guardian operation; no secret leakage or paid activation",
+        "Date-stamped official capability/pricing verification; distinguish mocked from live verification"
+      ],
+      "testing_requirements": [
+        "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "DAILY-04",
+      "description": "Verify hosted migrations, publication and integrated workflow acceptance",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-01"
+      ],
+      "acceptance_criteria": [
+        "Exercise all requested workflows including owner isolation, disabled AI, limits and responsive Studio provenance",
+        "Deploy only after local validation; distinguish hosted acceptance from authored scope"
+      ],
+      "testing_requirements": [
+        "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
+      ],
+      "status": "pending"
     }
   ],
-  "delivery_status": "hosted_v3_published_26_of_30_major_tasks_accepted_four_open",
+  "delivery_status": "prior_30_authored_deliverables_accepted_daily_system_enhancement_in_progress",
   "execution_plan": {
     "major_task_ids": [
       "PLAN30-01",
