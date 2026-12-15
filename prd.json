@@ -1677,7 +1677,7 @@
     }
   },
   "worked_case_checkpoint": {
-    "status": "published_v3_asset_update_deploying",
+    "status": "published_v3_deployed_asset_pack_verified",
     "catalog": "content/curriculum-v3.json",
     "sha256": "062073e8b5dd36c2018e81cd403987e073f674c5d350ca20eabba335682bb49d",
     "unit_integration_passed": 88,
@@ -1692,6 +1692,9 @@
       "PLAN30-30"
     ],
     "full_browser_passed_before_final_link_delta": 45,
-    "affected_browser_passed_after_final_link_delta": 3
+    "affected_browser_passed_after_final_link_delta": 3,
+    "production_runtime": "a5250372a862c27b73b679d3f5b486ec56060486",
+    "deployment": "dpl_CVw17mw2fpR1qB7cZ8NxReFmFLaK",
+    "additional_final_manifest_http_sha_checks_passed": 2
   }
 }
