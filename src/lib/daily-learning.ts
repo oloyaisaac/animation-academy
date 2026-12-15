@@ -9,6 +9,7 @@ export type DailyQuestion = {
   criteria: string[];
 };
 export type DailyAttempt = {
+  studyId?: string;
   id: string;
   lessonId: string;
   questionId: string;
@@ -80,12 +81,14 @@ export function createDailyAttempt(
   question: DailyQuestion,
   lessonId: string,
   response: string,
+  studyId?: string,
 ): DailyAttempt {
   if (!response.trim() || response.length > 5000)
     throw new Error(
       "Write an attempt of 1–5000 characters before opening feedback.",
     );
   return {
+    ...(studyId ? { studyId } : {}),
     id: crypto.randomUUID(),
     lessonId,
     questionId: question.id,
@@ -114,6 +117,10 @@ export function validateDailyLearning(
   for (const a of d.attempts) {
     if (
       !a ||
+      (a.studyId !== undefined &&
+        (typeof a.studyId !== "string" ||
+          !a.studyId.trim() ||
+          a.studyId.length > 200)) ||
       a.contentVersion !== 1 ||
       a.basis !== "ungraded-practice" ||
       ![

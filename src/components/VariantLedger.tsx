@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import {
   emptyVariants,
@@ -14,8 +15,14 @@ export default function VariantLedger({
   master?: string;
   onSave: (master: string, rows: VariantReview[]) => void;
 }) {
-  const [rows, setRows] = useState(initial ?? emptyVariants());
-  const [reference, setReference] = useState(master ?? "");
+  const [rows, setRows] = useDraftState(
+    "variants:rows",
+    initial ?? emptyVariants(),
+  );
+  const [reference, setReference] = useDraftState(
+    "variants:reference",
+    master ?? "",
+  );
   const [message, setMessage] = useState("");
   function update(id: string, patch: Partial<VariantReview>) {
     setRows((previous) =>

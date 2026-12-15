@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import type { Lesson } from "@/lib/curriculum";
 export default function OptionalAssistant({
@@ -8,8 +9,11 @@ export default function OptionalAssistant({
   lessons: Lesson[];
   learner: string;
 }) {
-  const [lessonId, setLessonId] = useState(lessons[0].id);
-  const [question, setQuestion] = useState("");
+  const [lessonId, setLessonId] = useDraftState(
+    "assistant:lesson",
+    lessons[0].id,
+  );
+  const [question, setQuestion] = useDraftState("assistant:question", "");
   const [guardian, setGuardian] = useState(false);
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);

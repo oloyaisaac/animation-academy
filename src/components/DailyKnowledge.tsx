@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import type { Lesson } from "@/lib/curriculum";
 import {
@@ -10,23 +11,29 @@ import {
 
 export default function DailyKnowledge({
   lesson,
+  studyId,
   lessons,
   saved,
   onAttempt,
   onLesson,
 }: {
   lesson: Lesson;
+  studyId?: string;
   lessons: Lesson[];
   saved?: DailyLearning;
   onAttempt: (attempt: DailyAttempt) => void;
   onLesson: (day: number) => void;
 }) {
-  const [responses, setResponses] = useState<Record<string, string>>({});
+  const [responses, setResponses] = useDraftState<Record<string, string>>(
+    `knowledge:${studyId ?? lesson.id}:responses`,
+    {},
+  );
   const [message, setMessage] = useState("");
-  const attempts = saved?.attempts ?? [];
-  const previous = [...attempts]
+  const allAttempts = saved?.attempts ?? [];
+  const attempts = allAttempts.filter((a) => a.studyId === studyId);
+  const previous = [...allAttempts]
     .reverse()
-    .find((a) => a.lessonId !== lesson.id);
+    .find((a) => a.lessonId !== lesson.id || a.studyId !== studyId);
   const previousLesson = lessons.find((l) => l.id === previous?.lessonId);
   return (
     <section className="content-card" aria-label="Daily knowledge practice">
@@ -89,7 +96,9 @@ export default function DailyKnowledge({
               disabled={!responses[q.id]?.trim()}
               onClick={() => {
                 try {
-                  onAttempt(createDailyAttempt(q, lesson.id, responses[q.id]));
+                  onAttempt(
+                    createDailyAttempt(q, lesson.id, responses[q.id], studyId),
+                  );
                   setResponses((r) => ({ ...r, [q.id]: "" }));
                   setMessage(
                     `Question ${i + 1} attempt saved. Compare the guidance below.`,

@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import type { RecordData } from "@/lib/studio";
 import {
@@ -18,7 +19,10 @@ export default function CapstoneReview({
   learner: string;
   onSave: (rows: CapstoneGateReview[]) => void;
 }) {
-  const [rows, setRows] = useState(initial ?? emptyCapstoneReview());
+  const [rows, setRows] = useDraftState(
+    "capstone:rows",
+    initial ?? emptyCapstoneReview(),
+  );
   const [message, setMessage] = useState("");
   const evidence = records.filter(
     (r) => (r.owner === learner || r.owner === "shared") && !r.capstoneReview,

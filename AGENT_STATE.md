@@ -1,3 +1,13 @@
+## Advanced-day / unfinished-draft increment — 2026-12-14 (local, NOT production accepted)
+
+- Added Academy navigation for all 50 existing published advanced studies, retaining original parent lesson FKs. Each uses study teaching, five mixed questions, five exercises, primary-only scenario, shared work, seven reflections and scoped persistent plans/work targets. Scoped practical counts/revision queues avoid mixing sibling studies.
+- Added eight original incorrect→diagnosis→repair→improved teaching cases. These are authored examples, not learner evidence; not one bespoke case per study.
+- Added bounded per-learner JSON form drafts and converted substantive learning/Studio inputs; no passwords, file bytes or guardian consent restored. Existing local/cloud transport carries drafts. A saved draft is not a submission or mastery.
+- Added migration 014 for draft bounds and parent-study association checks; tested locally in PGlite, NOT applied to hosted database.
+- Typecheck, build and 118 unit/integration tests PASS. Dedicated browser unfinished-response reload/profile-separation check PASS. Full existing 51-test browser regression PASS (8.5min); initial foreground timeout did not terminate it. A mistakenly concurrent duplicate run was stopped after two timeouts/failures; both affected Studio tests then PASS in an isolated focused rerun. Dedicated new unfinished-draft browser test also PASS.
+- Remaining acceptance: browser study switching/draft lifecycle/full form audit, stronger corrupt-draft shape handling, advanced-study Brain source identities (not implemented; deliberately avoided parent-ID item collisions), authenticated production UI/cloud CAS, hosted migration and exact-SHA deployment. Do not infer authenticated acceptance from connector access or anonymous probes. No AI activation or Studio/learner reset.
+- Exact next task: complete study/draft browser coverage and source-specific Brain grounding before migration/deployment; then sign in through a real authorized production browser session and prove cloud save/reload/conflict handling. No production session has been established in this increment.
+
 ## BRAIN-02 COMPLETE / deployed and verified — 2026-12-14
 
 Runtime7a2536795a898f572646ce77470c607a0f0dfe94 is productionREADY/PROMOTEDdpl_E5UnXw6kjTf4sW6HunTPRs3XP8F6athttps://animation-academy-phi.vercel.app. ExactGitSHA/aliasesverified; realpostdeployHTTPSdisabledAI200/crossorigin400/anonymouscloud401PASS. Hosted013ledger20261215133047/guardenabled, existingprogressfingerprintunchanged and rollback-onlyownerreceipt/date/deletion/bounds/isolationchecksPASS.114unit/integration,typecheck/build,FULL51browserPASS. NoAIactivation/keys/credits or learner/Studioreset.

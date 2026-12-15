@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import type { Lesson } from "@/lib/curriculum";
 import type { RecordData } from "@/lib/studio";
@@ -23,13 +24,19 @@ export default function EvidenceReviews({
   reviews: EvidenceReview[];
   onSave: (review: EvidenceReview) => void;
 }) {
-  const [target, setTarget] = useState("");
-  const [recordId, setRecord] = useState("");
-  const [reviewer, setReviewer] = useState("");
-  const [observations, setObservations] = useState<string[]>([]);
-  const [passed, setPassed] = useState<boolean[]>([]);
-  const [feedback, setFeedback] = useState("");
-  const [nextAction, setNext] = useState("");
+  const [target, setTarget] = useDraftState("evidence-review:target", "");
+  const [recordId, setRecord] = useDraftState("evidence-review:record", "");
+  const [reviewer, setReviewer] = useDraftState("evidence-review:reviewer", "");
+  const [observations, setObservations] = useDraftState<string[]>(
+    "evidence-review:observations",
+    [],
+  );
+  const [passed, setPassed] = useDraftState<boolean[]>(
+    "evidence-review:passed",
+    [],
+  );
+  const [feedback, setFeedback] = useDraftState("evidence-review:feedback", "");
+  const [nextAction, setNext] = useDraftState("evidence-review:next", "");
   const [message, setMessage] = useState("");
   const targets = [
     ...lessons.map((l) => ({

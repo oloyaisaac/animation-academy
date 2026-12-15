@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import type { PublishedStudy } from "@/lib/curriculum/supplements";
 export type StudyResponse = {
@@ -16,9 +17,18 @@ export default function StudyAssessment({
   onTerm: (term: string) => void;
   onSave: (response: StudyResponse) => void;
 }) {
-  const [artifact, setArtifact] = useState("");
-  const [explanation, setExplanation] = useState("");
-  const [ratings, setRatings] = useState([0, 0, 0]);
+  const [artifact, setArtifact] = useDraftState(
+    `study:${study.id}:artifact`,
+    "",
+  );
+  const [explanation, setExplanation] = useDraftState(
+    `study:${study.id}:explanation`,
+    "",
+  );
+  const [ratings, setRatings] = useDraftState(
+    `study:${study.id}:ratings`,
+    [0, 0, 0],
+  );
   const [message, setMessage] = useState("");
   return (
     <details>

@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import {
   brainAgeBands,
@@ -42,7 +43,10 @@ export function TestMyBrain({
 }) {
   const [mode, setMode] = useState<BrainMode>("Quick");
   const [message, setMessage] = useState("");
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [drafts, setDrafts] = useDraftState<Record<string, string>>(
+    "brain:unfinished-responses",
+    {},
+  );
   const b = progress.brain ?? { version: 1 as const, sessions: [] };
   const preferences = b.preferences ?? defaultBrainPreferences(learner);
   const schedule = Object.values(brainSchedule(b)).sort(
@@ -335,8 +339,11 @@ export function MistakeLibrary({
   onLesson: (day: number) => void;
 }) {
   const [search, setSearch] = useState("");
-  const [lessonId, setLessonId] = useState(lessons[0].id);
-  const [fields, setFields] = useState({
+  const [lessonId, setLessonId] = useDraftState(
+    "mistakes:lesson",
+    lessons[0].id,
+  );
+  const [fields, setFields] = useDraftState("mistakes:fields", {
     problem: "",
     cause: "",
     detection: "",
