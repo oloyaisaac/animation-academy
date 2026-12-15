@@ -1,6 +1,11 @@
 /** Server adapters: imported only by the authenticated API route and mock tests. */
 export type Provider = "gemini" | "openrouter";
-export type AdapterConfig = { provider: Provider; model: string; key: string };
+export type AdapterConfig = {
+  provider: Provider;
+  model: string;
+  key: string;
+  upstream?: string;
+};
 export type AssistantResult = {
   text: string;
   inputTokens: number | null;
@@ -17,7 +22,30 @@ export class ProviderError extends Error {
     super(`Assistant provider ${category} failure`);
   }
 }
-const validModel = (s: string) => /^[a-zA-Z0-9_.:/-]{1,160}$/.test(s);
+export const validModel = (s: string) => /^[a-zA-Z0-9_.:/-]{1,160}$/.test(s);
+/** Reject incomplete setup before reserving quota or attempting either provider. */
+export function validateAssistantConfig(
+  primary: AdapterConfig,
+  fallback?: AdapterConfig,
+) {
+  for (const c of [primary, fallback].filter((c): c is AdapterConfig => !!c)) {
+    if (
+      !c.key.trim() ||
+      /[\r\n]/.test(c.key) ||
+      !validModel(c.model) ||
+      (c.upstream !== undefined &&
+        (c.provider !== "openrouter" || !/^[a-z0-9-]{1,80}$/.test(c.upstream)))
+    )
+      throw new ProviderError("configuration");
+  }
+  if (
+    fallback &&
+    primary.provider === fallback.provider &&
+    primary.model === fallback.model &&
+    primary.upstream === fallback.upstream
+  )
+    throw new ProviderError("configuration");
+}
 async function responseJSON(response: Response) {
   if (!response.ok)
     throw new ProviderError(
@@ -85,7 +113,12 @@ export async function openRouterAdapter(
       messages: [{ role: "user", content: prompt }],
       max_tokens: 512,
       temperature: 0.4,
-      provider: { allow_fallbacks: false, data_collection: "deny" },
+      provider: {
+        allow_fallbacks: false,
+        data_collection: "deny",
+        zdr: true,
+        ...(c.upstream ? { only: [c.upstream] } : {}),
+      },
     }),
   });
   const d = await responseJSON(r);
@@ -106,9 +139,7 @@ export async function runAssistant(
   prompt: string,
   transport: typeof fetch = fetch,
 ): Promise<AssistantResult> {
-  for (const c of [primary, fallback].filter((c): c is AdapterConfig => !!c))
-    if (!c.key || !validModel(c.model))
-      throw new ProviderError("configuration");
+  validateAssistantConfig(primary, fallback);
   if (!prompt.trim() || prompt.length > 12000)
     throw new ProviderError("invalid");
   async function call(c: AdapterConfig) {

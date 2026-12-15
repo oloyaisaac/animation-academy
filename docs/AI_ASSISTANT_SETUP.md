@@ -1,3 +1,11 @@
+## OpenRouter primary/fallback preparation — 2026-12-14
+
+User approved two OpenRouter models instead of Gemini for this family client. Prepared explicit candidate preset primaryopenai/gpt-4.1-mini viaopenai, fallbackmistralai/mistral-small-3.2-24b-instruct viadeepinfra. Verified public model/upstream listing, routing controls and dated terms/privacy sources; documented prices/limits without free-use/billing/availability guarantees in docs/OPENROUTER_ACTIVATION.md. Gemini stays blocked; no younger independent AI use.
+
+Implemented server-only environment parsing with mandatory OpenRouter upstream pinning, fail-fast missing/malformed/duplicate config validation BEFORE quota reservation, explicit upstream allowlists and ZDR/no-data-collection/no-internal-fallback routing constraints. Existing8second/512token/temporary-errors-only two-attempt limits preserved.125unit/integration,typecheck/build and2affectedmobile/disabledAIbrowserPASS. Mock fallback is not a live provider result.
+
+NEXT REQUIRED OWNER ACTION: add existing OPENROUTER_API_KEY as Sensitive/Production in Vercel's project environment settings, set an acceptable provider-side spend cap and keep auto-recharge off; report only 'key added', never the key. Do not addGemini or turnAI_ENABLEDon yet. Agent then verifies owner metadata, applies non-secret model/upstream/allowlist and conservative DB quotas, enables only that owner, redeploys and arranges a bounded real request. Production remains99c3bdd with AIoff at this checkpoint; no key read/set, paid activation, purchase, live request, DBsettings change or deployment was performed in this preparation increment. Fresh authenticated browser acceptance remains separately open.
+
 # Optional learning assistant — secure owner setup
 
 Verified/reviewed 2026-12-14. **AI is disabled by default. No keys, credits, subscriptions or paid activation were added. Mock tests are not live provider proof.**
