@@ -1,8 +1,8 @@
 ## Current follow-up deployment and acceptance
 
-Runtime d774bd5044866ef1c98ab6abc1cb7f259531151f is deployed READY/PROMOTED as dpl_51cBxvW3aN7dUUcvvUXz3FH9Qstx at https://animation-academy-phi.vercel.app. Fresh105unit/integration, typecheck/build, FULL50browserPASS. Hosted010/011/012 applied. Hosted SQL synthetic-owner evidence/review/isolation/history/disabled-quota checks passed with verified rollback. Real production HTTPS assistant-disabled200, foreign-origin400, anonymous-cloud401 passed. No provider activation/keys/credits. Remaining full-directive acceptance refinements are explicitly listed at the end; no all-complete claim.
+Runtime7a2536795a898f572646ce77470c607a0f0dfe94 is deployedREADY/PROMOTEDasdpl_E5UnXw6kjTf4sW6HunTPRs3XP8F6athttps://animation-academy-phi.vercel.app. Fresh114unit/integration,typecheck/build,FULL51browserPASS. Hosted010–013applied; rollback-only owner behavior/isolation checks and unchanged existing progress fingerprint verified. RealproductionHTTPSdisabledAI200/foreignorigin400/anonymouscloud401PASS. No provider activation. BRAIN-02persisteditem-levelsupport-age/difficulty/retryschedulingisCOMPLETE; see BRAIN_ITEM_SCHEDULING.md.
 
-**Exact next task:** implement item-level age/difficulty-aware Brain scheduling and persisted due dates (currently lesson-level weakness/recency priority and self-recall ratings), then full hosted authenticated cloud-save/UI acceptance for the new workflows. Full advanced-study daily-contract conversion and bespoke teaching-case authoring remain separately open. Gemini live use remains blocked by provider terms, not a missing key to work around.
+**Exact next broader task:** full hosted authenticated cloud-save/UI acceptance for the new daily workflows. Advanced-study daily-contract conversion, bespoke teaching-case authoring and all-form draft refinements remain separately open. These are not unfinished item scheduling. Gemini live use remains blocked by provider terms; do not work around that with a guardian checkbox.
 
 # Daily learning enhancement audit — 2026-12-14
 

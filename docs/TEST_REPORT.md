@@ -1,3 +1,6 @@
+## BRAIN-02 production closure
+Runtime7a2536795a898f572646ce77470c607a0f0dfe94 deployed exactSHAas dpl_E5UnXw6kjTf4sW6HunTPRs3XP8F6READY/PROMOTEDathttps://animation-academy-phi.vercel.app. FreshpostdeployrealHTTPSdisabledAI200,foreignorigin400,anonymouscloud401PASS. Hosted013ledger20261215133047/behavior/isolation/unchangedprivateprogress and114unit/typecheck/build/FULL51browserPASS recorded below and in BRAIN_ITEM_SCHEDULING.md. No new authenticated productionbrowser/CASsession or provideractivation is claimed. This specific item-scheduling task iscomplete; broaderworkflowacceptance remainsdistinct. Follow-upPR9open after externalPR8merge.
+
 ## Daily-system follow-up — runtime d774bd5, local + hosted evidence
 
 - `npm test`:105/105PASS, including separate mocked provider contracts and real embeddedPostgres constraints/RLS/quota tests.

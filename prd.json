@@ -1689,7 +1689,7 @@
       "testing_requirements": [
         "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
       ],
-      "status": "in_progress"
+      "status": "completed"
     },
     {
       "id": "AI-01",
