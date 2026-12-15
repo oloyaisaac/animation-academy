@@ -7,8 +7,8 @@
 - Preserved original12 stages/30 full lesson identities, progress and Studio records. New studies are supplemental authored content inside existing published lesson views, **not newly versioned database curriculum documents**.
 - Fifty searchable advanced studies: four story studies and46 production/design studies (two per task07–10 and12–30). Task11 separately provides three teaching units and seven explained prompt templates. Existing six foundation workshops, preparation units, glossary108 entries and verified resources retained.
 - Adult/younger/shared practical work, original examples, explained self-checks, evidence criteria and versioned draft actions accompany every new study. Draft presence is not completed work or proof of mastery. New self-checks are explained formative questions, not an independently validated examination bank.
-- **73 unit/integration PASS; typecheck PASS; production build PASS; full41/41 browser PASS (4.6min)** on current source build. Browser tests include local persistence, media playback, mocked cloud reader/auth contracts, dark/mobile/navigation and new workbenches. Embedded PostgreSQL tests execute actual migration005/seed and published response. These do not establish a real hosted signed-in Supabase session.
-- Existing production remains944518b at the time of this audit; current additions are on the working branch/local preview. No new deployment or database publication is claimed.
+- **73 unit/integration PASS; typecheck PASS; production build PASS; full41/41 browser PASS (4.6min); production dependency audit0 vulnerabilities** on current source build. Browser tests include local persistence, media playback, mocked cloud reader/auth contracts, dark/mobile/navigation and new workbenches. Embedded PostgreSQL tests execute actual migration005/seed and published response. These do not establish a real hosted signed-in Supabase session.
+- Production now runs application commit `efb127f1838edbdd13ea5b7d8e5d578ded981eee`: Vercel `dpl_CBoJsx9qTGa8FXnjjvLJaCmCaeGR` is **READY / PROMOTED**, alias https://animation-academy-phi.vercel.app. No new database curriculum publication is claimed. The old production944518b assumption was superseded by live project lookup (intermediate main merge82c9471 existed).
 
 ## Thirty-row implementation and acceptance matrix
 
@@ -45,7 +45,7 @@ All rows have status **in_progress**. “Open” distinguishes remaining product
 |27|Feature development|day21; concept/treatment/arcs/screenplay, package/budget/risk/sequence-feasibility work|design content regression; pathway gate unit/browser|Full feature treatment/screenplay/bibles/boards/budget are assignments, not fabricated finished package.|
 |28|Feature production|day21/20; bounded shot batches, measured work, workprint/long-form QA|design content regression; Studio/capstone/browser|Actual feature production milestone/workprint/full-film evidence; no short-deadline feature promise.|
 |29|Business/IP/distribution|day23/24; brand/rights/collab/strategy/platform/festival/analytics teaching and verification caveats|design content regression; publishing Studio browser|Jurisdiction-specific legal advice, actual rights-chain review and current applicable platform/festival terms; TikTok terms fetch failedHTTP400.|
-|30|Capstone/audit|day24/21; original short and separate feature teaching,11 saved version-linked gates,50-study Resources directory, this audit|capstone unit/browser, directory/browser, full41 browser|Actual completed short/two-format package; remaining content/product gaps above; new deployment and real hosted signed-in/storage acceptance.|
+|30|Capstone/audit|day24/21; original short and separate feature teaching,11 saved version-linked gates,50-study Resources directory, this audit|capstone unit/browser, directory/browser, full41 browser|Actual completed short/two-format package; remaining content/product gaps above; real hosted signed-in/storage acceptance; production deployment is now verified.|
 
 ## Source-verification notes for this increment
 
@@ -62,6 +62,6 @@ All rows have status **in_progress**. “Open” distinguishes remaining product
 2. Move supplemental teaching into trusted versioned database authoring/publication without rewriting historic IDs/progress; extend full-document tests accordingly.
 3. Connect per-study assessment/review/term resources more deeply and add topic-specific verified references without fabricating live service eligibility.
 4. Obtain real hosted positive auth/storage/reviewer acceptance through an authorized session; never request passwords/tokens in chat.
-5. Deploy the tested branch to the existing project and verify deployment status separately from signed-in acceptance.
+5. Deployment of tested applicationefb127f is verified READY/PROMOTED. Continue real hosted signed-in/storage acceptance separately; public /app redirected to /login as expected.
 
 A learner failing to have completed homework is not itself a software defect. Conversely, a draft assignment button is not evidence that a requested worked example, renderer, artifact validator or professional curriculum is implemented. This audit keeps those distinctions explicit.
