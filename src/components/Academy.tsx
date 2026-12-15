@@ -1,5 +1,6 @@
 "use client";
 import StoryLab from "./StoryLab";
+import WorkedCaseStudies from "./WorkedCaseStudies";
 import WorkedExamples from "./WorkedExamples";
 import { attachSupplements } from "@/lib/curriculum/supplements";
 import DesignStudies from "./DesignStudies";
@@ -1577,6 +1578,33 @@ export default function Academy({
                           />
                         );
                       })()}
+                    <WorkedCaseStudies
+                      cases={lesson.supplements?.workedCases ?? []}
+                      onDraft={(c, response) => {
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === "workspace" &&
+                            r.owner === learner &&
+                            r.workedCase === c.id &&
+                            r.status === "Draft",
+                        );
+                        putRecord(
+                          saveRecord(existing, {
+                            kind: "workspace",
+                            title: `Case analysis: ${c.title}`,
+                            owner: learner,
+                            status: "Draft",
+                            lessonId: lesson.id,
+                            lesson: `Day ${lesson.day}: ${lesson.title}`,
+                            workedCase: c.id,
+                            notes: response,
+                          }),
+                        );
+                        notify(
+                          "Case analysis saved in My workspace; not submitted or approved.",
+                        );
+                      }}
+                    />
                     {lesson.supplements && <WorkedExamples />}
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>

@@ -968,7 +968,7 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: audited existing day-5/day-6 introductions and Studio episodes schema. Added four substantial supplemental studies within existing lesson navigation: concepts/arcs, scene turns/dialogue/comedy/suspense, episode/season/feature structure, complete original pilot assignment/formatting/revision. Differentiated practice, self-checks and evidence criteria; versioned workspace and Studio episode drafts preserve learner work. 64 tests/typecheck/build PASS; four focused browser PASS after fixing mobile button overflow and test navigation selectors. No completed learner pilot or hosted positive acceptance claimed. Supplemental content is not a new published DB lesson revision; human review workflow still uses existing Studio/evidence tools."
+      "implementation_notes": "2026-12-14: audited existing day-5/day-6 introductions and Studio episodes schema. Added four substantial supplemental studies within existing lesson navigation: concepts/arcs, scene turns/dialogue/comedy/suspense, episode/season/feature structure, complete original pilot assignment/formatting/revision. Differentiated practice, self-checks and evidence criteria; versioned workspace and Studio episode drafts preserve learner work. 64 tests/typecheck/build PASS; four focused browser PASS after fixing mobile button overflow and test navigation selectors. No completed learner pilot or hosted positive acceptance claimed. Supplemental content is not a new published DB lesson revision; human review workflow still uses existing Studio/evidence tools. 2026-12-14 continuation: complete original12scene pilot/three concepts/revision and original world bible/three layered960x540locations/route map/parallax/perspective studies implemented in validated localv3 supplements; versioned learner analysis workflow.79unit/integration,typecheck/build,two focused browserPASS. Local trusted publication tested, hostedv3 publication/deployment pending. Keep in_progress until cumulative delivery/reconciliation; no filmed pilot, human approval or polished environment claim."
     },
     {
       "id": "PLAN30-07",
@@ -1015,7 +1015,7 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open."
+      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open. 2026-12-14 continuation: complete original12scene pilot/three concepts/revision and original world bible/three layered960x540locations/route map/parallax/perspective studies implemented in validated localv3 supplements; versioned learner analysis workflow.79unit/integration,typecheck/build,two focused browserPASS. Local trusted publication tested, hostedv3 publication/deployment pending. Keep in_progress until cumulative delivery/reconciliation; no filmed pilot, human approval or polished environment claim."
     },
     {
       "id": "PLAN30-09",
@@ -1038,7 +1038,7 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open."
+      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open. 2026-12-14 continuation: complete original12scene pilot/three concepts/revision and original world bible/three layered960x540locations/route map/parallax/perspective studies implemented in validated localv3 supplements; versioned learner analysis workflow.79unit/integration,typecheck/build,two focused browserPASS. Local trusted publication tested, hostedv3 publication/deployment pending. Keep in_progress until cumulative delivery/reconciliation; no filmed pilot, human approval or polished environment claim."
     },
     {
       "id": "PLAN30-10",
@@ -1588,5 +1588,13 @@
       "state": "READY/PROMOTED",
       "url": "https://animation-academy-phi.vercel.app"
     }
+  },
+  "worked_case_checkpoint": {
+    "status": "local_tested_not_published",
+    "catalog": "content/curriculum-v3.json",
+    "sha256": "d29dcb84987411852638303e80e2532c47e1ff3917033f9bc6b7fa08897603cf",
+    "unit_integration_passed": 79,
+    "focused_browser_passed": 2,
+    "remaining": "Hosted publication/deployment, complete remaining character/motion/feature examples and thirty-task acceptance reconciliation"
   }
 }

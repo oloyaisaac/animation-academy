@@ -1,0 +1,93 @@
+{
+  "origin": "Original procedural course environment plates; no copied franchise art.",
+  "width": 960,
+  "height": 540,
+  "layerOrder": [
+    "background",
+    "midground",
+    "foreground"
+  ],
+  "cameraLimit": "Finite 2D plates; camera changes beyond the drawn perspective require redraw/3D, not arbitrary stretching.",
+  "files": {
+    "beacon-background.png": {
+      "bytes": 5207,
+      "sha256": "c01522fb8a32e02d17238b2becbbb009b98769b83ac30ffe33ad76f19f79cab8"
+    },
+    "beacon-foreground.png": {
+      "bytes": 3798,
+      "sha256": "220e85f1480ca58243d6088bfce6b7d9aeb22840f6eb71c180037569174010d6"
+    },
+    "beacon-layers.ora": {
+      "bytes": 23082,
+      "sha256": "68ddfb32ec9f877f62d605f590edb109db86aeb3fb3e4c4ee8066702fbfe8830"
+    },
+    "beacon-midground.png": {
+      "bytes": 4944,
+      "sha256": "e2349c96b3d1967f5cfabab291837a4697ded28c464395594c1406689b9c5c43"
+    },
+    "beacon-preview.png": {
+      "bytes": 7496,
+      "sha256": "5c3e251eb21b7fdec4e6bf97547ef7dfd46e348b6fb8f64007261d5f5879be7a"
+    },
+    "dock-background.png": {
+      "bytes": 5553,
+      "sha256": "cc859590207e81d6253d5a978bcabc9f45b176227356da3a91d8dfdb5cf5fa5e"
+    },
+    "dock-foreground.png": {
+      "bytes": 3581,
+      "sha256": "0947c35318f996c97d33929f74f0632d0f79da2a39f56d0f98aba2c2d870858c"
+    },
+    "dock-layers.ora": {
+      "bytes": 29254,
+      "sha256": "b728f0be0c54bd9244794ad56b63d0df25272af16db3dd60ace6b0528e9ccda2"
+    },
+    "dock-midground.png": {
+      "bytes": 5304,
+      "sha256": "7f21f88bdb828d8741ad45e23f157e5dea29664635ca53dd796ff9e271a43147"
+    },
+    "dock-parallax.gif": {
+      "bytes": 251543,
+      "sha256": "7c716cf580ac3fd52bc9055e9861d898b2ae7c0c1c2eacee606f3d3c8ccc1e51"
+    },
+    "dock-preview.png": {
+      "bytes": 9741,
+      "sha256": "8dbefc86b954831b87e80ba5dd0f878a5d542400eae1736d935eab377e46e35c"
+    },
+    "perspective-one-point.svg": {
+      "bytes": 2481,
+      "sha256": "46392fe6ec080ed62c724595ffd0d1a29bd16456c6376140d522f32fa15c15db"
+    },
+    "perspective-three-point.svg": {
+      "bytes": 4523,
+      "sha256": "26af9eec175d9030e578755481616db195e11a0c3685f0bd67d5cd4d75ba9787"
+    },
+    "perspective-two-point.svg": {
+      "bytes": 3497,
+      "sha256": "3911bccc7f8685fb4965a8e115532785d0f1b36a4cadb42734842a53dd16741b"
+    },
+    "route-map.svg": {
+      "bytes": 1060,
+      "sha256": "4943d6ea2b26064d75e71a4fce4f1e6beb02d329b45d5259bcddd7dac44ffcc0"
+    },
+    "workshop-background.png": {
+      "bytes": 5720,
+      "sha256": "ca096e5b7d3a6bf18ac5849cc4fd627250978c73ecf81845f9d93f54c2068e5b"
+    },
+    "workshop-foreground.png": {
+      "bytes": 2429,
+      "sha256": "d78ffce8e440ea1e01095ce66cb0f908bb80cea05a3128fc0c3df65191346a5d"
+    },
+    "workshop-layers.ora": {
+      "bytes": 16324,
+      "sha256": "32f27371718b50b09f1f8508e5e3d3aff064af51785b01edd15bb3a17392f6c1"
+    },
+    "workshop-midground.png": {
+      "bytes": 3660,
+      "sha256": "3514ce947c3173a855235ca7a5d1d617c3b8196323d63406ab9bf65170f89ec0"
+    },
+    "workshop-preview.png": {
+      "bytes": 5874,
+      "sha256": "3f6a5917cc0f5cd71a9864398bdd22ae63802823e98d6e178c96559ee75cf79c"
+    }
+  }
+}

@@ -1,3 +1,8 @@
+import {
+  casesForLesson,
+  validateWorkedCases,
+  type WorkedCase,
+} from "../worked-cases";
 import type { Lesson } from "../curriculum";
 import { designStudies, type DesignStudy } from "../design-studies";
 import { storyStudies } from "../story-lab";
@@ -10,6 +15,7 @@ export type PublishedStudy = DesignStudy & {
 };
 export type Supplements = {
   format: 1;
+  workedCases?: WorkedCase[];
   studies: PublishedStudy[];
   promptLessons: typeof promptLessons;
   promptTemplates: typeof promptTemplates;
@@ -52,6 +58,7 @@ export function supplementsFor(id: string): Supplements | undefined {
   if (!studies.length && id !== "day-11") return;
   return {
     format: 1,
+    ...(casesForLesson(id).length ? { workedCases: casesForLesson(id) } : {}),
     studies: studies.map((s) => ({
       ...s,
       glossaryTerms: (terms[s.task] ?? ["Review log"]).filter(
@@ -77,6 +84,8 @@ export function attachSupplements(lesson: Lesson): Lesson {
   return supplements ? { ...lesson, supplements } : lesson;
 }
 export function validateSupplements(value: Supplements, id: string) {
+  if (value?.workedCases !== undefined)
+    validateWorkedCases(value.workedCases, id);
   if (
     !value ||
     value.format !== 1 ||

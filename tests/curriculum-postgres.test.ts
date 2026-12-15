@@ -169,6 +169,42 @@ test("real publication SQL -> authenticated RPC -> delivery response preserves a
       [JSON.stringify(bundle)],
     );
     assert.equal(replay.rows[0].count, 0);
+    await db.exec(
+      readFileSync("supabase/migrations/202612140008_worked_cases.sql", "utf8"),
+    );
+    await db.exec(readFileSync("supabase/seeds/curriculum-v3.sql", "utf8"));
+    await db.exec("set role authenticated");
+    const withCases = await (await publishedCurriculumResponse(read)).json();
+    const v3 = JSON.parse(readFileSync("content/curriculum-v3.json", "utf8"));
+    assert.deepEqual(withCases.order, supplemented.order);
+    for (const lesson of withCases.lessons.filter(
+      (l: any) => l.supplements?.workedCases,
+    ))
+      assert.deepEqual(
+        lesson.supplements.workedCases,
+        v3.lessons.find((l: any) => l.id === lesson.id).supplements.workedCases,
+      );
+    for (const lesson of withCases.lessons) {
+      const { workedCases, ...oldSupplements } = lesson.supplements ?? {};
+      const old = supplemented.lessons.find(
+        (l: { id: string }) => l.id === lesson.id,
+      );
+      assert.deepEqual(oldSupplements, old.supplements ?? {});
+    }
+    await assert.rejects(
+      db.query("select public.publish_worked_cases('{}')"),
+      /permission denied/,
+    );
+    await db.exec("reset role");
+    assert.equal(
+      (
+        await db.query<{ count: number }>(
+          "select public.publish_worked_cases($1::jsonb) count",
+          [JSON.stringify(v3)],
+        )
+      ).rows[0].count,
+      0,
+    );
     assert.deepEqual(
       (
         await db.query(
