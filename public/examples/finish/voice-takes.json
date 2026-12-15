@@ -1,0 +1,101 @@
+[
+  {
+    "id": "13A",
+    "speaker": "Mira",
+    "words": "Higher than the reeds. We can test both banks from here.",
+    "duration": 3.681315192743764,
+    "settings": [
+      48,
+      152
+    ],
+    "file": "take-13A.wav"
+  },
+  {
+    "id": "13B",
+    "speaker": "Neri",
+    "words": "We can test the beacon from here.",
+    "duration": 2.032244897959184,
+    "settings": [
+      62,
+      148
+    ],
+    "file": "take-13B.wav"
+  },
+  {
+    "id": "13C",
+    "speaker": "Mira",
+    "words": "Then we test the places, not just the lamp.",
+    "duration": 2.9268480725623585,
+    "settings": [
+      48,
+      152
+    ],
+    "file": "take-13C.wav"
+  },
+  {
+    "id": "14A",
+    "speaker": "Pip",
+    "words": "Which one do I answer?",
+    "duration": 1.5302947845804988,
+    "settings": [
+      32,
+      138
+    ],
+    "file": "take-14A.wav"
+  },
+  {
+    "id": "14B",
+    "speaker": "Mira",
+    "words": "I made the test easier than the job.",
+    "duration": 2.0415873015873016,
+    "settings": [
+      48,
+      152
+    ],
+    "file": "take-14B.wav"
+  },
+  {
+    "id": "15A",
+    "speaker": "Neri",
+    "words": "If that moves, the water has to move too.",
+    "duration": 2.764716553287982,
+    "settings": [
+      62,
+      148
+    ],
+    "file": "take-15A.wav"
+  },
+  {
+    "id": "15B",
+    "speaker": "Mira",
+    "words": "I kept asking whether everyone could see my answer.",
+    "duration": 3.01124716553288,
+    "settings": [
+      48,
+      152
+    ],
+    "file": "take-15B.wav"
+  },
+  {
+    "id": "15C",
+    "speaker": "Mira",
+    "words": "I didn't ask where the questions were.",
+    "duration": 2.328480725623583,
+    "settings": [
+      48,
+      152
+    ],
+    "file": "take-15C.wav"
+  },
+  {
+    "id": "16B",
+    "speaker": "Neri",
+    "words": "Who keeps this one working when you're away?",
+    "duration": 2.50875283446712,
+    "settings": [
+      62,
+      148
+    ],
+    "file": "take-16B.wav"
+  }
+]

@@ -2,6 +2,8 @@
 import StoryLab from "./StoryLab";
 import WorkedCaseStudies from "./WorkedCaseStudies";
 import WorkedExamples from "./WorkedExamples";
+import FinishProject from "./FinishProject";
+import { finishLessons, finishProjectDrafts } from "@/lib/finish-project";
 import { attachSupplements } from "@/lib/curriculum/supplements";
 import DesignStudies from "./DesignStudies";
 import VariantLedger from "./VariantLedger";
@@ -1605,6 +1607,22 @@ export default function Academy({
                         );
                       }}
                     />
+                    {finishLessons.includes(lesson.id) && (
+                      <FinishProject
+                        onImport={() => {
+                          setState((current) => ({
+                            ...current,
+                            records: [
+                              ...current.records,
+                              ...finishProjectDrafts(learner, current.records),
+                            ],
+                          }));
+                          notify(
+                            "Worked finish example drafts added if not already imported; no learner approval awarded.",
+                          );
+                        }}
+                      />
+                    )}
                     {lesson.supplements && <WorkedExamples />}
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>

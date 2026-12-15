@@ -1,0 +1,225 @@
+{
+  "id": "episode",
+  "fps": 24,
+  "drawingFPS": 12,
+  "resolution": [
+    960,
+    540
+  ],
+  "seconds": 54,
+  "timeline": [
+    {
+      "id": "TITLE",
+      "file": "shots/episode-01-TITLE.mp4",
+      "start": 0.0,
+      "duration": 3,
+      "frames": 72,
+      "scene": "TI",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "13A",
+      "file": "shots/episode-02-13A.mp4",
+      "start": 3.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "13",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "13A"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "14A",
+      "file": "shots/episode-03-14A.mp4",
+      "start": 10.0,
+      "duration": 8,
+      "frames": 192,
+      "scene": "14",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "14A",
+        "14B"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "15A",
+      "file": "shots/episode-04-15A.mp4",
+      "start": 18.0,
+      "duration": 7,
+      "frames": 168,
+      "scene": "15",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "15A"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "15B",
+      "file": "shots/episode-05-15B.mp4",
+      "start": 25.0,
+      "duration": 10,
+      "frames": 240,
+      "scene": "15",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "15B",
+        "15C"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "16A",
+      "file": "shots/episode-06-16A.mp4",
+      "start": 35.0,
+      "duration": 6,
+      "frames": 144,
+      "scene": "16",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "16B",
+      "file": "shots/episode-07-16B.mp4",
+      "start": 41.0,
+      "duration": 8,
+      "frames": 192,
+      "scene": "16",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [
+        "16B"
+      ],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    },
+    {
+      "id": "CREDITS",
+      "file": "shots/episode-08-CREDITS.mp4",
+      "start": 49.0,
+      "duration": 5,
+      "frames": 120,
+      "scene": "CR",
+      "sourceScreenplay": "the-shared-signal.fountain",
+      "sourceRevision": "narrative-draft-1",
+      "cut": "hard cut; bounded camera push on episode only",
+      "lineKeys": [],
+      "propState": "Single test lamp in13-15; three separately-labelled existing community lamps in16, not seed duplication."
+    }
+  ],
+  "captions": [
+    {
+      "start": 3.55,
+      "end": 7.231315192743764,
+      "text": "Mira: Higher than the reeds. We can test both banks from here."
+    },
+    {
+      "start": 10.55,
+      "end": 12.080294784580499,
+      "text": "Pip: Which one do I answer?"
+    },
+    {
+      "start": 12.330294784580499,
+      "end": 14.371882086167801,
+      "text": "Mira: I made the test easier than the job."
+    },
+    {
+      "start": 18.55,
+      "end": 21.314716553287983,
+      "text": "Neri: If that moves, the water has to move too."
+    },
+    {
+      "start": 25.55,
+      "end": 28.56124716553288,
+      "text": "Mira: I kept asking whether everyone could see my answer."
+    },
+    {
+      "start": 28.81124716553288,
+      "end": 31.13972789115646,
+      "text": "Mira: I didn't ask where the questions were."
+    },
+    {
+      "start": 41.55,
+      "end": 44.058752834467114,
+      "text": "Neri: Who keeps this one working when you're away?"
+    }
+  ],
+  "audioStems": [
+    "episode-dialogue.wav",
+    "episode-effects.wav",
+    "episode-music.wav",
+    "episode-mix.wav"
+  ],
+  "sampleRate": 22050,
+  "peakAmplitude": 0.562977517918073,
+  "peakDBFS": -4.990178960489092,
+  "approvalScope": "Authored course export/workprint QA; not a human festival jury, independent certification or a completed feature film.",
+  "boards": [
+    {
+      "shot": "TITLE",
+      "file": "episode-board-01.png",
+      "start": 0.0,
+      "duration": 3
+    },
+    {
+      "shot": "13A",
+      "file": "episode-board-02.png",
+      "start": 3.0,
+      "duration": 7
+    },
+    {
+      "shot": "14A",
+      "file": "episode-board-03.png",
+      "start": 10.0,
+      "duration": 8
+    },
+    {
+      "shot": "15A",
+      "file": "episode-board-04.png",
+      "start": 18.0,
+      "duration": 7
+    },
+    {
+      "shot": "15B",
+      "file": "episode-board-05.png",
+      "start": 25.0,
+      "duration": 10
+    },
+    {
+      "shot": "16A",
+      "file": "episode-board-06.png",
+      "start": 35.0,
+      "duration": 6
+    },
+    {
+      "shot": "16B",
+      "file": "episode-board-07.png",
+      "start": 41.0,
+      "duration": 8
+    },
+    {
+      "shot": "CREDITS",
+      "file": "episode-board-08.png",
+      "start": 49.0,
+      "duration": 5
+    }
+  ]
+}
