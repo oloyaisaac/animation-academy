@@ -54,6 +54,17 @@ test("character sheets, motion, synthetic voices, native rig and feature gaps re
       .locator("summary")
       .filter({ hasText: /^Mira identity variant \d+$/ }),
   ).toHaveCount(20);
+  await article
+    .locator("summary")
+    .filter({
+      hasText: "Actual ten-role original asset pack and authored visual QA",
+    })
+    .click();
+  await expect(
+    article.getByRole("link", {
+      name: "Download original ten-role character/environment pack",
+    }),
+  ).toHaveAttribute("href", "/examples/asset-pack/original-ten-role-pack.zip");
   await open("15");
   article = region()
     .locator("article")
@@ -101,7 +112,9 @@ test("character sheets, motion, synthetic voices, native rig and feature gaps re
     .locator("summary")
     .filter({ hasText: "neri original synthetic voice sample" })
     .click();
-  const audio = article.locator("audio");
+  const audio = article.locator(
+    'audio[aria-label="neri original synthetic voice sample"]',
+  );
   await audio.evaluate(async (e: HTMLAudioElement) => {
     e.muted = true;
     await e.play();

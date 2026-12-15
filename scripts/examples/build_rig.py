@@ -5,7 +5,7 @@ from pathlib import Path
 import bpy,math,json,hashlib
 from mathutils import Vector
 OUT=Path(__file__).resolve().parents[2]/'public/examples/rig-lab';OUT.mkdir(parents=True,exist_ok=True)
-bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=8;s.render.resolution_x=480;s.render.resolution_y=320;s.render.resolution_percentage=100;s.render.fps=12;s.frame_start=1;s.frame_end=24
+bpy.ops.wm.read_factory_settings(use_empty=True);bpy.context.preferences.filepaths.save_version=0;s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=8;s.render.resolution_x=480;s.render.resolution_y=320;s.render.resolution_percentage=100;s.render.fps=12;s.frame_start=1;s.frame_end=24
 s.world=bpy.data.worlds.new('Night');s.world.use_nodes=True;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.1,.15,.2,1);s.world.node_tree.nodes['Background'].inputs[1].default_value=.5
 mat=bpy.data.materials.new('Original teal');mat.diffuse_color=(.04,.55,.45,1);mat.use_nodes=True;mat.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.04,.55,.45,1)
 gold=bpy.data.materials.new('Original ochre');gold.diffuse_color=(.8,.4,.05,1);gold.use_nodes=True;gold.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.8,.4,.05,1)

@@ -96,6 +96,40 @@ export default function WorkedCaseStudies({
               </a>
             </details>
           )}
+          {c.id === "mira-identity-repair-pack" && (
+            <details>
+              <summary>
+                Actual ten-role original asset pack and authored visual QA
+              </summary>
+              <p>
+                Portrait, full body, three expressions, three sampled poses,
+                original hat prop and workshop background. This is the age-safe
+                manual/procedural route, not a live AI-tool claim. All twenty
+                identity variants were visually checked against the written
+                construction brief by AI-assisted authored QA; this is not a
+                human art-director or learner competency approval.
+              </p>
+              <p>
+                <a
+                  href="/examples/asset-pack/original-ten-role-pack.zip"
+                  download
+                >
+                  Download original ten-role character/environment pack
+                </a>
+              </p>
+              <p>
+                <a href="/examples/asset-pack/manifest.json" download>
+                  Download actual asset roles, source files, dimensions and
+                  hashes
+                </a>
+              </p>
+              <p>
+                <a href="/examples/character-lab/identity-review.json" download>
+                  Download twenty hash-bound authored visual observations
+                </a>
+              </p>
+            </details>
+          )}
           {c.media?.length ? (
             <details>
               <summary>

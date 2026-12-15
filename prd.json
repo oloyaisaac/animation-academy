@@ -753,13 +753,14 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [
         "CURR-EXP-02"
       ],
       "scope_source": "docs/PLAN30.md",
       "evidence": [
-        "Real migration005+seed -> authenticated embedded PostgreSQL RPC -> production delivery response parity/security test;59 unit/integration and7 targeted browser PASS"
+        "Real migration005+seed -> authenticated embedded PostgreSQL RPC -> production delivery response parity/security test;59 unit/integration and7 targeted browser PASS",
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row01; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
       ],
       "implementation_steps": [
         {
@@ -779,10 +780,11 @@
         },
         {
           "id": "01D",
-          "description": "Live SQL parity/security verified previously; embedded migration/RPC/delivery integration verified; hosted signed-in acceptance unavailable",
-          "status": "in_progress"
+          "description": "Implementation and real signed-in hosted acceptance verified; see docs/HOSTED_ACCEPTANCE.md and current v3 fresh-session persistence results.",
+          "status": "complete"
         }
-      ]
+      ],
+      "implementation_notes": " Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row01 (complete); earlier missing hosted/native/pilot/world notes are superseded."
     },
     {
       "id": "PLAN30-02",
@@ -803,7 +805,7 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
       "implementation_steps": [
@@ -820,7 +822,7 @@
         {
           "id": "02C",
           "description": "Cloud/role/refresh/shared isolation and full regression acceptance for complete major task",
-          "status": "in_progress"
+          "status": "complete"
         }
       ],
       "evidence": [
@@ -828,8 +830,10 @@
         "49 unit tests,28 browser tests,typecheck,production build PASS",
         "No independent reviewer authority; direct-RPC hardening, hosted signed-in acceptance and richer stage rubrics pending",
         "Live migration20261214172436 enforces review history and evidence/rubric checks for direct DB writes; rollback suite passed",
-        "50 unit/integration tests passed including embedded Postgres trigger checks; stage checkpoint uses actual stage brief"
-      ]
+        "50 unit/integration tests passed including embedded Postgres trigger checks; stage checkpoint uses actual stage brief",
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row02; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ],
+      "implementation_notes": " Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row02 (complete); earlier missing hosted/native/pilot/world notes are superseded."
     },
     {
       "id": "PLAN30-03",
@@ -850,7 +854,7 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
       "implementation_steps": [
@@ -866,15 +870,17 @@
         },
         {
           "id": "03C",
-          "description": "Deploy and verify hosted signed-in preparation persistence with existing account boundaries",
-          "status": "pending"
+          "description": "Implementation and real signed-in hosted acceptance verified; see docs/HOSTED_ACCEPTANCE.md and current v3 fresh-session persistence results.",
+          "status": "complete"
         }
       ],
       "evidence": [
         "docs/PREPARATION_CENTRE.md",
         "53 unit/integration and29 browser tests PASS; typecheck/build PASS",
-        "Four official Krita/Blender pages checked2026-12-14; regional/device unknowns labelled"
-      ]
+        "Four official Krita/Blender pages checked2026-12-14; regional/device unknowns labelled",
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row03; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ],
+      "implementation_notes": " Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row03 (complete); earlier missing hosted/native/pilot/world notes are superseded."
     },
     {
       "id": "PLAN30-04",
@@ -895,7 +901,7 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
       "implementation_steps": [
@@ -911,8 +917,8 @@
         },
         {
           "id": "04C",
-          "description": "Exact18 requested category taxonomy reconciled and tested; hosted signed-in bookmarks acceptance remains unavailable",
-          "status": "in_progress"
+          "description": "Implementation and real signed-in hosted acceptance verified; see docs/HOSTED_ACCEPTANCE.md and current v3 fresh-session persistence results.",
+          "status": "complete"
         }
       ],
       "evidence": [
@@ -921,8 +927,10 @@
         "56 unit/integration,30 browser,typecheck,build PASS",
         "Completed90 remaining legacy term-specific detail/examples; all108 current entries have bespoke teaching",
         "Final56 unit/integration and30 browser tests PASS after exact-name precedence correction",
-        "Exact requested18 category names reconciled without changing stable term IDs;60 unit/integration and4 focused browser tests PASS"
-      ]
+        "Exact requested18 category names reconciled without changing stable term IDs;60 unit/integration and4 focused browser tests PASS",
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row04; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ],
+      "implementation_notes": " Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row04 (complete); earlier missing hosted/native/pilot/world notes are superseded."
     },
     {
       "id": "PLAN30-05",
@@ -942,10 +950,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: seven dated official documentation/book/professional-example studies integrated into existing Resources, without duplicating existing verified AlanBecker video. Filter/search/lesson links, per-learner saved resources and versioned workspace research drafts; differentiated practice and self-checks. 63 unit/integration + typecheck/build PASS; full31 browser PASS before final two reference additions, final4 targeted browser PASS. Hosted signed-in sync acceptance remains unverified; public retrieval does not prove regional playback or linked asset rights."
+      "implementation_notes": "2026-12-14: seven dated official documentation/book/professional-example studies integrated into existing Resources, without duplicating existing verified AlanBecker video. Filter/search/lesson links, per-learner saved resources and versioned workspace research drafts; differentiated practice and self-checks. 63 unit/integration + typecheck/build PASS; full31 browser PASS before final two reference additions, final4 targeted browser PASS. Hosted signed-in sync acceptance remains unverified; public retrieval does not prove regional playback or linked asset rights. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row05 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row05; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-06",
@@ -965,10 +976,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: audited existing day-5/day-6 introductions and Studio episodes schema. Added four substantial supplemental studies within existing lesson navigation: concepts/arcs, scene turns/dialogue/comedy/suspense, episode/season/feature structure, complete original pilot assignment/formatting/revision. Differentiated practice, self-checks and evidence criteria; versioned workspace and Studio episode drafts preserve learner work. 64 tests/typecheck/build PASS; four focused browser PASS after fixing mobile button overflow and test navigation selectors. No completed learner pilot or hosted positive acceptance claimed. Supplemental content is not a new published DB lesson revision; human review workflow still uses existing Studio/evidence tools. 2026-12-14 continuation: complete original12scene pilot/three concepts/revision and original world bible/three layered960x540locations/route map/parallax/perspective studies implemented in validated localv3 supplements; versioned learner analysis workflow.79unit/integration,typecheck/build,two focused browserPASS. Local trusted publication tested, hostedv3 publication/deployment pending. Keep in_progress until cumulative delivery/reconciliation; no filmed pilot, human approval or polished environment claim."
+      "implementation_notes": "2026-12-14: audited existing day-5/day-6 introductions and Studio episodes schema. Added four substantial supplemental studies within existing lesson navigation: concepts/arcs, scene turns/dialogue/comedy/suspense, episode/season/feature structure, complete original pilot assignment/formatting/revision. Differentiated practice, self-checks and evidence criteria; versioned workspace and Studio episode drafts preserve learner work. 64 tests/typecheck/build PASS; four focused browser PASS after fixing mobile button overflow and test navigation selectors. No completed learner pilot or hosted positive acceptance claimed. Supplemental content is not a new published DB lesson revision; human review workflow still uses existing Studio/evidence tools. 2026-12-14 continuation: complete original12scene pilot/three concepts/revision and original world bible/three layered960x540locations/route map/parallax/perspective studies implemented in validated localv3 supplements; versioned learner analysis workflow.79unit/integration,typecheck/build,two focused browserPASS. Local trusted publication tested, hostedv3 publication/deployment pending. Keep in_progress until cumulative delivery/reconciliation; no filmed pilot, human approval or polished environment claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row06 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row06; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-07",
@@ -988,10 +1002,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open."
+      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row07 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row07; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-08",
@@ -1012,10 +1029,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open. 2026-12-14 continuation: complete original12scene pilot/three concepts/revision and original world bible/three layered960x540locations/route map/parallax/perspective studies implemented in validated localv3 supplements; versioned learner analysis workflow.79unit/integration,typecheck/build,two focused browserPASS. Local trusted publication tested, hostedv3 publication/deployment pending. Keep in_progress until cumulative delivery/reconciliation; no filmed pilot, human approval or polished environment claim."
+      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open. 2026-12-14 continuation: complete original12scene pilot/three concepts/revision and original world bible/three layered960x540locations/route map/parallax/perspective studies implemented in validated localv3 supplements; versioned learner analysis workflow.79unit/integration,typecheck/build,two focused browserPASS. Local trusted publication tested, hostedv3 publication/deployment pending. Keep in_progress until cumulative delivery/reconciliation; no filmed pilot, human approval or polished environment claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row08 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row08; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-09",
@@ -1035,10 +1055,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open. 2026-12-14 continuation: complete original12scene pilot/three concepts/revision and original world bible/three layered960x540locations/route map/parallax/perspective studies implemented in validated localv3 supplements; versioned learner analysis workflow.79unit/integration,typecheck/build,two focused browserPASS. Local trusted publication tested, hostedv3 publication/deployment pending. Keep in_progress until cumulative delivery/reconciliation; no filmed pilot, human approval or polished environment claim."
+      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open. 2026-12-14 continuation: complete original12scene pilot/three concepts/revision and original world bible/three layered960x540locations/route map/parallax/perspective studies implemented in validated localv3 supplements; versioned learner analysis workflow.79unit/integration,typecheck/build,two focused browserPASS. Local trusted publication tested, hostedv3 publication/deployment pending. Keep in_progress until cumulative delivery/reconciliation; no filmed pilot, human approval or polished environment claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row09 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row09; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-10",
@@ -1058,10 +1081,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open."
+      "implementation_notes": "2026-12-14: two substantial supplemental studies per task integrated into existing published lesson views with differentiated practice, original examples, self-checks, detailed deliverable criteria and versioned per-learner workspace evidence. Task10 includes validated frame/FPS timing workbench. 66 unit/integration, typecheck/build, two focused mobile story/design browsers PASS. No learner completed outputs, human approvals, hosted sync or new DB publication claimed; final acceptance remains open. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row10 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row10; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-11",
@@ -1082,10 +1108,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: day11 prompt centre adds three substantive differentiated teaching units and seven searchable/category-filtered explained templates across image/character/environment/video/camera/voice/sound. Reuses Studio prompt records as versioned untested Drafts; preserves user edits. 67 unit/integration/typecheck/build PASS; focused prompt browser PASS. Full34 browser run:33 PASS, mobile resource save-button overflow found and fixed; failed390px audit rerun PASS. No live generation success, current service eligibility, learner mastery or hosted sync claimed. Supplemental content not DB-published revision."
+      "implementation_notes": "2026-12-14: day11 prompt centre adds three substantive differentiated teaching units and seven searchable/category-filtered explained templates across image/character/environment/video/camera/voice/sound. Reuses Studio prompt records as versioned untested Drafts; preserves user edits. 67 unit/integration/typecheck/build PASS; focused prompt browser PASS. Full34 browser run:33 PASS, mobile resource save-button overflow found and fixed; failed390px audit rerun PASS. No live generation success, current service eligibility, learner mastery or hosted sync claimed. Supplemental content not DB-published revision. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row11 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row11; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-12",
@@ -1105,10 +1134,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantive image production/identity/troubleshooting supplements connected to existing lessons and versioned workspace evidence. Task13 adds persisted20-slot identity review ledger requiring master/version, output pointer, four checks and reason before household approval; validates import/cloud model. 69 tests/typecheck/build and2 targeted browser PASS. No actual20 generated/approved assets or verified live generation claimed; output pointers are human declarations, not verified attachments. Hosted reviewer/sync acceptance remains open."
+      "implementation_notes": "2026-12-14: six substantive image production/identity/troubleshooting supplements connected to existing lessons and versioned workspace evidence. Task13 adds persisted20-slot identity review ledger requiring master/version, output pointer, four checks and reason before household approval; validates import/cloud model. 69 tests/typecheck/build and2 targeted browser PASS. No actual20 generated/approved assets or verified live generation claimed; output pointers are human declarations, not verified attachments. Hosted reviewer/sync acceptance remains open. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row12 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row12; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-13",
@@ -1128,10 +1160,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantive image production/identity/troubleshooting supplements connected to existing lessons and versioned workspace evidence. Task13 adds persisted20-slot identity review ledger requiring master/version, output pointer, four checks and reason before household approval; validates import/cloud model. 69 tests/typecheck/build and2 targeted browser PASS. No actual20 generated/approved assets or verified live generation claimed; output pointers are human declarations, not verified attachments. Hosted reviewer/sync acceptance remains open."
+      "implementation_notes": "2026-12-14: six substantive image production/identity/troubleshooting supplements connected to existing lessons and versioned workspace evidence. Task13 adds persisted20-slot identity review ledger requiring master/version, output pointer, four checks and reason before household approval; validates import/cloud model. 69 tests/typecheck/build and2 targeted browser PASS. No actual20 generated/approved assets or verified live generation claimed; output pointers are human declarations, not verified attachments. Hosted reviewer/sync acceptance remains open. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row13 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row13; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-14",
@@ -1151,10 +1186,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantive image production/identity/troubleshooting supplements connected to existing lessons and versioned workspace evidence. Task13 adds persisted20-slot identity review ledger requiring master/version, output pointer, four checks and reason before household approval; validates import/cloud model. 69 tests/typecheck/build and2 targeted browser PASS. No actual20 generated/approved assets or verified live generation claimed; output pointers are human declarations, not verified attachments. Hosted reviewer/sync acceptance remains open."
+      "implementation_notes": "2026-12-14: six substantive image production/identity/troubleshooting supplements connected to existing lessons and versioned workspace evidence. Task13 adds persisted20-slot identity review ledger requiring master/version, output pointer, four checks and reason before household approval; validates import/cloud model. 69 tests/typecheck/build and2 targeted browser PASS. No actual20 generated/approved assets or verified live generation claimed; output pointers are human declarations, not verified attachments. Hosted reviewer/sync acceptance remains open. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row14 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row14; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-15",
@@ -1174,10 +1212,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: four substantial action/cycle/fictional choreography supplements with original examples, differentiated exercises and evidence criteria; day15 interactive8-frame schematic Walk/Run/Jump explorer. 70 unit/integration,typecheck/build,2 targeted mobile browsers PASS. Schematic marker is explicitly not anatomical gait demonstration; full character motion demonstrations and actual learner rendered cycles/short remain outstanding. No contact or real fighting technique taught."
+      "implementation_notes": "2026-12-14: four substantial action/cycle/fictional choreography supplements with original examples, differentiated exercises and evidence criteria; day15 interactive8-frame schematic Walk/Run/Jump explorer. 70 unit/integration,typecheck/build,2 targeted mobile browsers PASS. Schematic marker is explicitly not anatomical gait demonstration; full character motion demonstrations and actual learner rendered cycles/short remain outstanding. No contact or real fighting technique taught. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row15 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row15; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-16",
@@ -1198,10 +1239,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: four substantial action/cycle/fictional choreography supplements with original examples, differentiated exercises and evidence criteria; day15 interactive8-frame schematic Walk/Run/Jump explorer. 70 unit/integration,typecheck/build,2 targeted mobile browsers PASS. Schematic marker is explicitly not anatomical gait demonstration; full character motion demonstrations and actual learner rendered cycles/short remain outstanding. No contact or real fighting technique taught."
+      "implementation_notes": "2026-12-14: four substantial action/cycle/fictional choreography supplements with original examples, differentiated exercises and evidence criteria; day15 interactive8-frame schematic Walk/Run/Jump explorer. 70 unit/integration,typecheck/build,2 targeted mobile browsers PASS. Schematic marker is explicitly not anatomical gait demonstration; full character motion demonstrations and actual learner rendered cycles/short remain outstanding. No contact or real fighting technique taught. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row16 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row16; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-17",
@@ -1221,10 +1265,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: four substantial emotion/acting/motion-direction/multishot supplements integrated into existing day8/15/16 with original examples, differentiated practice, self-checks and versioned workspace evidence. Reuses Task11 Studio motion template. 70 unit/integration,typecheck/build and full37 browser PASS. Actual five-emotion animation, consistent generated/drawn multishot outputs, reviewed mastery and hosted sync not claimed. Supplemental authored teaching is not a new DB publication."
+      "implementation_notes": "2026-12-14: four substantial emotion/acting/motion-direction/multishot supplements integrated into existing day8/15/16 with original examples, differentiated practice, self-checks and versioned workspace evidence. Reuses Task11 Studio motion template. 70 unit/integration,typecheck/build and full37 browser PASS. Actual five-emotion animation, consistent generated/drawn multishot outputs, reviewed mastery and hosted sync not claimed. Supplemental authored teaching is not a new DB publication. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row17 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row17; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-18",
@@ -1245,10 +1292,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: four substantial emotion/acting/motion-direction/multishot supplements integrated into existing day8/15/16 with original examples, differentiated practice, self-checks and versioned workspace evidence. Reuses Task11 Studio motion template. 70 unit/integration,typecheck/build and full37 browser PASS. Actual five-emotion animation, consistent generated/drawn multishot outputs, reviewed mastery and hosted sync not claimed. Supplemental authored teaching is not a new DB publication."
+      "implementation_notes": "2026-12-14: four substantial emotion/acting/motion-direction/multishot supplements integrated into existing day8/15/16 with original examples, differentiated practice, self-checks and versioned workspace evidence. Reuses Task11 Studio motion template. 70 unit/integration,typecheck/build and full37 browser PASS. Actual five-emotion animation, consistent generated/drawn multishot outputs, reviewed mastery and hosted sync not claimed. Supplemental authored teaching is not a new DB publication. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row18 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row18; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-19",
@@ -1268,10 +1318,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantial voice/lip-sync/sound studies integrated with day18 and versioned workspace evidence. Dialogue workbench has six schematic mouth shapes, validated listening-led frame cue parsing/saving and three editable unapproved Studio voice-profile draft actions. Two official Audacity recording guides retrieved/read with scope caveats.71 unit/integration,typecheck/build,2 focused browser PASS. Actual recorded profiles, rendered synchronized exchange, complete mixed scene and hosted sync/review remain outstanding; no audio generation or automatic sync claimed."
+      "implementation_notes": "2026-12-14: six substantial voice/lip-sync/sound studies integrated with day18 and versioned workspace evidence. Dialogue workbench has six schematic mouth shapes, validated listening-led frame cue parsing/saving and three editable unapproved Studio voice-profile draft actions. Two official Audacity recording guides retrieved/read with scope caveats.71 unit/integration,typecheck/build,2 focused browser PASS. Actual recorded profiles, rendered synchronized exchange, complete mixed scene and hosted sync/review remain outstanding; no audio generation or automatic sync claimed. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row19 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row19; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-20",
@@ -1291,10 +1344,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantial voice/lip-sync/sound studies integrated with day18 and versioned workspace evidence. Dialogue workbench has six schematic mouth shapes, validated listening-led frame cue parsing/saving and three editable unapproved Studio voice-profile draft actions. Two official Audacity recording guides retrieved/read with scope caveats.71 unit/integration,typecheck/build,2 focused browser PASS. Actual recorded profiles, rendered synchronized exchange, complete mixed scene and hosted sync/review remain outstanding; no audio generation or automatic sync claimed."
+      "implementation_notes": "2026-12-14: six substantial voice/lip-sync/sound studies integrated with day18 and versioned workspace evidence. Dialogue workbench has six schematic mouth shapes, validated listening-led frame cue parsing/saving and three editable unapproved Studio voice-profile draft actions. Two official Audacity recording guides retrieved/read with scope caveats.71 unit/integration,typecheck/build,2 focused browser PASS. Actual recorded profiles, rendered synchronized exchange, complete mixed scene and hosted sync/review remain outstanding; no audio generation or automatic sync claimed. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row20 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row20; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-21",
@@ -1314,10 +1370,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantial voice/lip-sync/sound studies integrated with day18 and versioned workspace evidence. Dialogue workbench has six schematic mouth shapes, validated listening-led frame cue parsing/saving and three editable unapproved Studio voice-profile draft actions. Two official Audacity recording guides retrieved/read with scope caveats.71 unit/integration,typecheck/build,2 focused browser PASS. Actual recorded profiles, rendered synchronized exchange, complete mixed scene and hosted sync/review remain outstanding; no audio generation or automatic sync claimed."
+      "implementation_notes": "2026-12-14: six substantial voice/lip-sync/sound studies integrated with day18 and versioned workspace evidence. Dialogue workbench has six schematic mouth shapes, validated listening-led frame cue parsing/saving and three editable unapproved Studio voice-profile draft actions. Two official Audacity recording guides retrieved/read with scope caveats.71 unit/integration,typecheck/build,2 focused browser PASS. Actual recorded profiles, rendered synchronized exchange, complete mixed scene and hosted sync/review remain outstanding; no audio generation or automatic sync claimed. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row21 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row21; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-22",
@@ -1337,10 +1396,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding."
+      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row22 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row22; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-23",
@@ -1364,7 +1426,10 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding."
+      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row23 (in_progress); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row23; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-24",
@@ -1384,10 +1449,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding."
+      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row24 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row24; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-25",
@@ -1407,10 +1475,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim."
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row25 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row25; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-26",
@@ -1430,10 +1501,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim."
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row26 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row26; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-27",
@@ -1456,7 +1530,10 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim."
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row27 (in_progress); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row27; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-28",
@@ -1479,7 +1556,10 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim."
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row28 (in_progress); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row28; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-29",
@@ -1500,10 +1580,13 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim."
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row29 (complete); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row29; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     },
     {
       "id": "PLAN30-30",
@@ -1529,10 +1612,13 @@
       "status": "in_progress",
       "reconciles": [],
       "scope_source": "docs/PLAN30.md",
-      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Production applicationefb127f deployed READY/PROMOTED as dpl_CBoJsx9qTGa8FXnjjvLJaCmCaeGR; full41 browser PASS and production audit0 vulnerabilities. Positive real hosted sign-in/storage remains unverified. See docs/PLAN30_EVIDENCE_AUDIT.md for all30 specific gaps."
+      "implementation_notes": "2026-12-14: twelve substantial differentiated software/pipeline/feature/business/capstone supplements integrated with existing day20\u201324 and versioned workspace evidence. Short/feature gate workbench links actual accessible record versions, blocks empty/stale household reviews and persists separate indexes without approval/certification. Resources directory searches50 advanced studies against published lessons.73 unit/integration,typecheck/build,FULL41 browser PASS. Actual software/native demos, completed feature/short artifacts, full intermediate curriculum validation and hosted acceptance remain open; no completion claim. Production applicationefb127f deployed READY/PROMOTED as dpl_CBoJsx9qTGa8FXnjjvLJaCmCaeGR; full41 browser PASS and production audit0 vulnerabilities. Positive real hosted sign-in/storage remains unverified. See docs/PLAN30_EVIDENCE_AUDIT.md for all30 specific gaps. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row30 (in_progress); earlier missing hosted/native/pilot/world notes are superseded.",
+      "evidence": [
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row30; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+      ]
     }
   ],
-  "delivery_status": "working_browser_local_release_not_complete",
+  "delivery_status": "hosted_v3_published_26_of_30_major_tasks_accepted_four_open",
   "execution_plan": {
     "major_task_ids": [
       "PLAN30-01",
@@ -1590,11 +1676,19 @@
     }
   },
   "worked_case_checkpoint": {
-    "status": "local_tested_not_published",
+    "status": "published_v3_final_asset_update_pending",
     "catalog": "content/curriculum-v3.json",
-    "sha256": "d29dcb84987411852638303e80e2532c47e1ff3917033f9bc6b7fa08897603cf",
-    "unit_integration_passed": 79,
-    "focused_browser_passed": 2,
-    "remaining": "Hosted publication/deployment, complete remaining character/motion/feature examples and thirty-task acceptance reconciliation"
+    "sha256": "062073e8b5dd36c2018e81cd403987e073f674c5d350ca20eabba335682bb49d",
+    "unit_integration_passed": 87,
+    "hosted_additional_checks_passed": 11,
+    "unique_cases": 8,
+    "lessons_at_revision3": 15,
+    "major_tasks_accepted": 26,
+    "remaining_major_tasks": [
+      "PLAN30-23",
+      "PLAN30-27",
+      "PLAN30-28",
+      "PLAN30-30"
+    ]
   }
 }

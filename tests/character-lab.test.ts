@@ -140,3 +140,34 @@ test("all original lab media match their published file digests", () => {
     );
   }
 });
+test("actual ten-role pack and authored visual review bind original inspected files without inventing human approval", () => {
+  const pack = JSON.parse(
+    readFileSync("public/examples/asset-pack/manifest.json", "utf8"),
+  );
+  assert.equal(pack.length, 10);
+  assert.equal(new Set(pack.map((a: any) => a.role)).size, 10);
+  for (const a of pack) {
+    assert.ok(existsSync("public" + a.source));
+    assert.equal(
+      createHash("sha256")
+        .update(readFileSync("public" + a.source))
+        .digest("hex"),
+      a.sha256,
+    );
+  }
+  const review = JSON.parse(
+    readFileSync(root + "identity-review.json", "utf8"),
+  ).authoredVisualReview;
+  assert.equal(review.variants.length, 20);
+  assert.match(review.reviewer, /not a human/);
+  for (const v of review.variants) {
+    assert.equal(v.decision, "approved-for-course-identity-example");
+    assert.equal(
+      createHash("sha256")
+        .update(readFileSync(root + v.file))
+        .digest("hex"),
+      v.sha256,
+    );
+    assert.ok(v.observed.length > 80);
+  }
+});
