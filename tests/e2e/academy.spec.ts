@@ -39,7 +39,12 @@ test("dashboard navigation and truthful empty progress", async ({ page }) => {
   await page
     .getByRole("textbox", { name: "At 12 FPS, how long do 24 frames last?" })
     .fill("2 seconds");
-  expect(await page.getByRole("checkbox").count()).toBe(3);
+  expect(
+    await page
+      .getByRole("region", { name: "Legacy lesson completion" })
+      .getByRole("checkbox")
+      .count(),
+  ).toBe(3);
   assertNoErrors();
   function assertNoErrors() {
     expect(errors).toEqual([]);
@@ -53,7 +58,10 @@ test("complete lesson, persist progress and isolate younger profile", async ({
   await page
     .getByRole("textbox", { name: "At 12 FPS, how long do 24 frames last?" })
     .fill("2 seconds");
-  for (const checkbox of await page.getByRole("checkbox").all())
+  for (const checkbox of await page
+    .getByRole("region", { name: "Legacy lesson completion" })
+    .getByRole("checkbox")
+    .all())
     await checkbox.check();
   await page
     .getByPlaceholder("Write at least one specific sentence (20 characters)…")

@@ -1,3 +1,15 @@
+## Daily-system follow-up runtime delivered — final acceptance still open
+- [x] Five progressive source-grounded exercises per30lessonpages, versioned workspace evidence, scored observed rubric review; no checkbox mastery.
+- [x] One independent adult scenario; younger has no scenario/provider controls; gated model/revisions.
+- [x] Shared contributions, five-lesson-group weekly brief/submissions, reviewed-weakness revision cards;7reflections,5levels,configurabletiming/checklist/resume.
+- [x] Dated searchable personal mistake records and clearly labelled reference pitfalls.
+- [x] Standalone10prompt/7modeBrain with actual-history eligibility, weakness/recency priority, saved answers/recall ratings/retries/recommendations.
+- [x] Optional disabled server adapters, origin/auth/owner gates, bounded transient fallback, private DBquota reservations/usage;105unit and50browserPASS.
+- [x] Hosted migrations010/011/012 applied; progress fingerprint unchanged;0AIownersenabled.
+- [ ] Exact-source production deployment and fresh hosted workflow acceptance.
+- [ ] Full acceptance refinements in DAILY_SYSTEM_AUDIT: advanced-study daily contract, bespoke case authoring, all-form drafts, calibrated age/item scheduling and legacy-completion integration.
+- [!] Gemini live use blocked by current provider under18-client terms; do not bypass with guardian checkbox. OpenRouter live verification awaits eligible explicit owner setup, no keys/credits assumed.
+
 ## Active daily-system enhancement — 2026-12-14
 - [x] DAILY-01: five grounded knowledge questions, gated guidance, persistent append-only attempt revisions, actual-history links; local tests only.
 - [ ] DAILY-02: five evidence exercises, adult-only independent scenario, seven reflections, five levels, persisted checklist/resume and timing.

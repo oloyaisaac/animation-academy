@@ -1,3 +1,10 @@
+## 2026-12-14 — functioning workflows with explicit evidence/AI boundaries
+- Reuse loaded lesson material to generate five progressive evidence tasks and a distinct production scenario, rather than duplicate the teaching. Do not equate generated brief coverage with150bespoke human-reviewed exercises.
+- Save immutable submission/rubric/evidence snapshots and project them into FK-linked private SQLtables transactionally. Revision needs changed saved evidence, not the same version with a checked box. Household competency can only derive from reviewed evidence; mastery requires3dates/3versions plus transfer, never legacy completion.
+- Brain uses actual known lesson IDs and saved mistakes/reviews. Open responses use transparent self-recall checks, not fabricated NLP correctness. Recency/weakness priority is not calibrated adaptive learning evidence.
+- Keep all AI off unless eligible owner configures provider secrets/server allowlist and DBcaps. Official Gemini terms checked now prohibit APIclients likely accessed byunder18s: block live Gemini routes in this family app, including fallback. Maintain separate adapter mock coverage without pretending guardian operation waives the terms.
+- Provider errors are sanitized; failed quota reservations are never refunded; ledger is operational not a billing guarantee. No secrets/prompts/private histories in DBusage/logs, no automatic Studio mutation.
+
 ## 2026-12-14 — Daily system incremental preservation
 - Keep earlier authored-course acceptance separate from the new directive. Add stories rather than rewrite historical work.
 - First slice derives five mixed open-response prompts from loaded stable lessons; saves immutable prompt/model/criteria snapshots and learner answers. Feedback is transparent model comparison, not an invented automated correctness score.

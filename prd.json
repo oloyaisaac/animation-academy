@@ -1656,7 +1656,7 @@
       "testing_requirements": [
         "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "DAILY-03",
@@ -1673,7 +1673,7 @@
       "testing_requirements": [
         "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "BRAIN-01",
@@ -1689,7 +1689,7 @@
       "testing_requirements": [
         "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "AI-01",
@@ -1706,7 +1706,7 @@
       "testing_requirements": [
         "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "id": "DAILY-04",
@@ -1722,7 +1722,7 @@
       "testing_requirements": [
         "Unit/integration, typecheck, production build and targeted browser workflows; hosted acceptance separately recorded"
       ],
-      "status": "pending"
+      "status": "in_progress"
     }
   ],
   "delivery_status": "prior_30_authored_deliverables_accepted_daily_system_enhancement_in_progress",

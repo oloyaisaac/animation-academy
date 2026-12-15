@@ -1,3 +1,9 @@
+## 2026-12-14 — daily workflows, Brain, mistakes and optional assistant runtime
+- Added all30lesson five-exercise flows, adult-only scenario, independent shared/weekly contributions, actual-review revision cards, evidence versions and scored household rubric history. Added7reflections,5levels,timeboxes/checklist/resume and evidence-over-time household competency derivation.
+- Added standalone7mode/10thinking-promptBrain and searchable dated personal mistake records/reference pitfalls. Preserved legacy completion and approved Studio assets.
+- Added separate Gemini/OpenRouter adapters and disabled-by-default authenticated/origin-guarded owner-allowlisted assistant, bounded transient-only fallback and private atomic DBquotas/receipts. Current official Gemini terms require blocking live Gemini use in this family app; no paid activation/keys added.
+- Fresh105unit/integration,typecheck/build,FULL50browserPASS. Hosted010/011/012 applied; privateprogressfingerprint unchanged and no AIowners enabled. Deployment/fresh hosted workflow and explicit authoring/adaptation refinements remain separately tracked.
+
 ## 2026-12-14 — DAILY-01 knowledge-practice slice (local, not deployed)
 - Added five loaded-lesson-grounded open-response questions on all 30 stable lessons, gated model/rubric comparison, saved revisions and truthful previous-history links.
 - Reused local/cloud learner profiles without granting completion or mastery. Added import/API validation and migration010 direct-write history guard, tested with real embedded Postgres.
