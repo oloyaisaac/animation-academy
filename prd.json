@@ -1428,7 +1428,8 @@
       "scope_source": "docs/PLAN30.md",
       "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding. Current authoritative acceptance is docs/PLAN30_CURRENT_ACCEPTANCE.md row23 (in_progress); earlier missing hosted/native/pilot/world notes are superseded.",
       "evidence": [
-        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row23; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature."
+        "2026-12-14 criterion-level reconciliation: docs/PLAN30_CURRENT_ACCEPTANCE.md row23; publishedv3 preserves original30lessons/50studies, actual worked-case/native/media tests and fresh hosted persistence checks. Status is course/example scope only, not learner competence or a produced feature.",
+        "OfficialBlackmagicStudio21.2.1entirehardwaresectionretrieved2026-12-14; version-bounddetailsandKdenlivemacOScontradictionin docs/EDITOR_HARDWARE_VERIFICATION.md. Exactcurrent21.2.2hardwareandpolishedepisodeacceptanceremainopen."
       ]
     },
     {
@@ -1676,10 +1677,10 @@
     }
   },
   "worked_case_checkpoint": {
-    "status": "published_v3_final_asset_update_pending",
+    "status": "published_v3_asset_update_deploying",
     "catalog": "content/curriculum-v3.json",
     "sha256": "062073e8b5dd36c2018e81cd403987e073f674c5d350ca20eabba335682bb49d",
-    "unit_integration_passed": 87,
+    "unit_integration_passed": 88,
     "hosted_additional_checks_passed": 11,
     "unique_cases": 8,
     "lessons_at_revision3": 15,
@@ -1689,6 +1690,8 @@
       "PLAN30-27",
       "PLAN30-28",
       "PLAN30-30"
-    ]
+    ],
+    "full_browser_passed_before_final_link_delta": 45,
+    "affected_browser_passed_after_final_link_delta": 3
   }
 }
