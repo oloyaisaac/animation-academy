@@ -96,3 +96,89 @@ test("MOCK timeouts retry only fallback, malformed successful responses never re
   );
   assert.equal(calls, 0);
 });
+
+test("MOCK OpenRouter primary and independent fallback model share only the server key and pin reviewed upstreams", async () => {
+  const { assistantConfig, openRouterPreset } =
+    await import("../src/lib/assistant/openrouter-setup");
+  const { primary, fallback } = assistantConfig({
+    AI_PRIMARY_PROVIDER: "openrouter",
+    AI_PRIMARY_MODEL: openRouterPreset.primary.model,
+    AI_PRIMARY_UPSTREAM: openRouterPreset.primary.upstream,
+    AI_FALLBACK_PROVIDER: "openrouter",
+    AI_FALLBACK_MODEL: openRouterPreset.fallback.model,
+    AI_FALLBACK_UPSTREAM: openRouterPreset.fallback.upstream,
+    OPENROUTER_API_KEY: "mock-server-only-key",
+  });
+  const requests: any[] = [];
+  const result = await runAssistant(
+    primary!,
+    fallback,
+    "Explain animation spacing",
+    async (url, init) => {
+      assert.equal(url, "https://openrouter.ai/api/v1/chat/completions");
+      const body = JSON.parse(String(init?.body));
+      requests.push(body);
+      assert.equal(body.provider.allow_fallbacks, false);
+      assert.equal(body.provider.zdr, true);
+      assert.equal(body.provider.data_collection, "deny");
+      assert.equal(body.max_tokens, 512);
+      if (requests.length === 1) return new Response("", { status: 503 });
+      return Response.json({
+        choices: [
+          { message: { content: "Compare two original spacing charts." } },
+        ],
+        usage: { prompt_tokens: 20, completion_tokens: 10 },
+      });
+    },
+  );
+  assert.deepEqual(
+    requests.map((r) => [r.model, r.provider.only]),
+    [
+      [openRouterPreset.primary.model, ["openai"]],
+      [openRouterPreset.fallback.model, ["deepinfra"]],
+    ],
+  );
+  assert.equal(result.fallback, true);
+  assert.equal(result.model, openRouterPreset.fallback.model);
+  assert.ok(!JSON.stringify(result).includes("mock-server-only-key"));
+});
+
+test("setup rejects missing keys, identical model/upstream, and malformed upstream before any network call", async () => {
+  const { validateAssistantConfig } =
+    await import("../src/lib/assistant/providers");
+  const { assistantConfig } =
+    await import("../src/lib/assistant/openrouter-setup");
+  const c: AdapterConfig = {
+    provider: "openrouter",
+    model: "openai/gpt-4.1-mini",
+    key: "mock-key",
+    upstream: "openai",
+  };
+  assert.throws(() => validateAssistantConfig({ ...c, key: "" }));
+  assert.throws(() => validateAssistantConfig(c, { ...c }));
+  assert.throws(() =>
+    validateAssistantConfig({ ...c, upstream: "https://example.invalid" }),
+  );
+  assert.throws(() => validateAssistantConfig({ ...c, key: "key\nmalformed" }));
+  assert.throws(() => assistantConfig({ AI_PRIMARY_PROVIDER: "unexpected" }));
+  let calls = 0;
+  await assert.rejects(
+    runAssistant(c, { ...c, key: "" }, "Explain spacing", async () => {
+      calls++;
+      return Response.json({});
+    }),
+  );
+  assert.equal(calls, 0);
+});
+
+test("live OpenRouter environment requires explicit upstream pinning", async () => {
+  const { assistantConfig } =
+    await import("../src/lib/assistant/openrouter-setup");
+  assert.throws(() =>
+    assistantConfig({
+      AI_PRIMARY_PROVIDER: "openrouter",
+      AI_PRIMARY_MODEL: "openai/gpt-4.1-mini",
+      OPENROUTER_API_KEY: "mock-key",
+    }),
+  );
+});

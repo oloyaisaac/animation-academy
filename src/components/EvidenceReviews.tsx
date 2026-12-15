@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import type { Lesson } from "@/lib/curriculum";
 import type { RecordData } from "@/lib/studio";
@@ -23,13 +24,31 @@ export default function EvidenceReviews({
   reviews: EvidenceReview[];
   onSave: (review: EvidenceReview) => void;
 }) {
-  const [target, setTarget] = useState("");
-  const [recordId, setRecord] = useState("");
-  const [reviewer, setReviewer] = useState("");
-  const [observations, setObservations] = useState<string[]>([]);
-  const [passed, setPassed] = useState<boolean[]>([]);
-  const [feedback, setFeedback] = useState("");
-  const [nextAction, setNext] = useState("");
+  const [target, setTarget] = useDraftState("evidence-review:target", "");
+  const [recordId, setRecord] = useDraftState(
+    `evidence-review:${target}:record`,
+    "",
+  );
+  const [reviewer, setReviewer] = useDraftState(
+    `evidence-review:${target}:${recordId}:reviewer`,
+    "",
+  );
+  const [observations, setObservations] = useDraftState<string[]>(
+    `evidence-review:${target}:${recordId}:observations`,
+    ["", "", ""],
+  );
+  const [passed, setPassed] = useDraftState<boolean[]>(
+    `evidence-review:${target}:${recordId}:passed`,
+    [false, false, false],
+  );
+  const [feedback, setFeedback] = useDraftState(
+    `evidence-review:${target}:${recordId}:feedback`,
+    "",
+  );
+  const [nextAction, setNext] = useDraftState(
+    `evidence-review:${target}:${recordId}:next`,
+    "",
+  );
   const [message, setMessage] = useState("");
   const targets = [
     ...lessons.map((l) => ({
@@ -61,11 +80,6 @@ export default function EvidenceReviews({
   const record = eligible.find((r) => r.id === recordId);
   function reset(value: string) {
     setTarget(value);
-    setRecord("");
-    setObservations([]);
-    setPassed([]);
-    setFeedback("");
-    setNext("");
     setMessage("");
   }
   return (

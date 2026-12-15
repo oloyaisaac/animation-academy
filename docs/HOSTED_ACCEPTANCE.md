@@ -1,3 +1,25 @@
+## RELEASE LIVE — implementation complete; authenticated browser acceptance OPEN
+
+Productionruntime99c3bdda4e44988f747c13d0a4560c75191262a1 verified exact-SHA READY/PROMOTED dpl_EoCAPiJKGTdAUY9C8Br8Zb8torUr with alias https://animation-academy-phi.vercel.app. FINAL122unit/integration/typecheck/build/FULL57browserPASS. Hosted014ledger20261215150903/guards enabled;2learners and fingerprint395df3ca17e3391a69fc6d1212e2a458 unchanged. Real postdeploy server-side HTTPS login200/anonymouscloud401/curriculum401PASS, not authenticated UI proof. All implementation/deployment blockers for requested draft hardening, coverage/lifecycle controls, study/revision-specific Brain identities and hosted migration are closed.
+
+Only remaining requested acceptance: fresh authorized production browser save/reload/two-tab CAS conflict check. This sandbox cannot connect to production HTTPS directly; GitHub Actions secrets access denied403. No credentials or fixtures were created, no RLS weakened, no real user password requested. Exact next action: owner signs in normally and follows docs/PRODUCTION_DRAFT_ACCEPTANCE.md; report pass/fail steps without posting passwords/cookies/private backups. APIkeys are NOT needed. Optional AI remains disabled pending separate provider eligibility review and secure server setup.
+
+Commits a8e958f (draft safety/source IDs),95a9141(revision provenance),99c3bdd(draft lifecycle manager); PR10OPENhttps://github.com/oloyaisaac/animation-academy/pull/10. Do not reapply014. This final checkpoint supersedes deployment-pending notes below.
+
+## Draft lifecycle controls complete / hosted browser action remains — 2026-12-14
+
+FULL56browser suite PASS on runtime95a9141. Final small addition: Settings exposes per-learner raw draft export/key count/individually confirmed discard to free bounded storage without deleting attempts, reviews, plans, records or approved assets. Account sign-out still completes when sessionStorage is blocked. Typecheck/buildPASS and final7affectedbrowserPASS (all5draft tests plus desktop/mobile every-view dark audits).122unit/integrationPASS unchanged by this small UI delta.
+
+Runtime95a9141 verified productionREADY/PROMOTEDdpl_94zL1wijxzDKtYf6VWfVSswTyghX; final draft-manager runtime deploynext. Migration014 already applied/verified and must NOT be reapplied. Real server-side HTTPS smoke: production login200, anonymouscloud401/curriculum401; these are NOT authenticated browser acceptance. PR10OPENhttps://github.com/oloyaisaac/animation-academy/pull/10 (PR9 externally merged).
+
+Only outstanding requested acceptance: fresh authenticated production browser cloud-save/reload/conflict proof. Exact safe owner checklist: docs/PRODUCTION_DRAFT_ACCEPTANCE.md. Sandbox direct production network unavailable; GitHub integration cannot access Actions secrets (403). No real password/session requested, no APIkeys needed, no fixtureaccounts created and AI remains disabled. Do not claim all requested acceptance complete without that signed-in observation.
+
+## Hosted014 applied / final revision provenance — 2026-12-14
+
+Hosted migration ledger20261215150903 advanced_day_drafts_and_brain_sources applied from immutablea8e958f28adf4014c0dc3f86c118a495b074b80c with SHA25688caa0cf6ccfbd0b0e750347c4439f2e7e1eafee3c83a9b724e5c8891a034e8d verification. Both learner guards enabledO; valid tree accepted/forbidden constructor key rejected. Existing2learner fingerprint395df3ca17e3391a69fc6d1212e2a458 unchanged. No new credentials/fixtureusers/AIactivation.
+
+Final small runtime correction follows original revision target IDs back to their advanced study without rewriting history, so advanced correction work cannot leak into the parent's Brain eligibility/weakness/counters.122unit/integration,typecheck/buildPASS. FULL54browserPASS before final bounds/revision-provenance delta; FINAL11affectedbrowserPASS (includes all7draft/database tests plus scheduler/daily workflows). Production final-runtime deployment next; authenticated hosted browser acceptance still requires authorized network/session, not APIkeys.
+
 # Real hosted acceptance — publication, storage and household reviews
 
 These are **real HTTPS requests**, not mocked browser responses or embedded SQL. Target: `https://animation-academy-phi.vercel.app` and its configured Supabase project `wqzuukeolaayqljaskqb`. The connector recorded service timestamps on2026-12-15; the session's task/checkpoint date is2026-12-14.

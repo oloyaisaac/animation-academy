@@ -16,11 +16,13 @@ export default async function Account() {
       </main>
     );
   let email = "";
+  let accountId = "";
   try {
     const { user } = await authenticated();
     email = user.email || "";
+    accountId = user.id;
   } catch {
     redirect("/login");
   }
-  return <AccountPanel email={email} />;
+  return <AccountPanel email={email} accountId={accountId} />;
 }

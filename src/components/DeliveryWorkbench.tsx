@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import {
   emptyDeliveryReview,
@@ -13,7 +14,10 @@ export default function DeliveryWorkbench({
   initial?: DeliveryReview;
   onSave: (review: DeliveryReview) => void;
 }) {
-  const [review, setReview] = useState(initial ?? emptyDeliveryReview());
+  const [review, setReview] = useDraftState(
+    "delivery:review",
+    initial ?? emptyDeliveryReview(),
+  );
   const [message, setMessage] = useState("");
   const update = (index: number, patch: Partial<DeliveryFile>) => {
     setReview((r) => ({

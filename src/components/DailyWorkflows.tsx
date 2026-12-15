@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import type { Lesson } from "@/lib/curriculum";
 import type { RecordData } from "@/lib/studio";
@@ -18,6 +19,7 @@ import {
   reviewWork,
   workStatus,
   revisionTargets,
+  workStudyId,
   revisionBrief,
   type WorkBrief,
   type LearningSystem,
@@ -32,9 +34,18 @@ function ReviewForm({
   submission: LearningSubmission;
   onSave: (r: WorkReview) => void;
 }) {
-  const [ratings, setRatings] = useState([0, 0, 0]);
-  const [observations, setObservations] = useState(["", "", ""]);
-  const [reviewer, setReviewer] = useState("");
+  const [ratings, setRatings] = useDraftState(
+    `review:${submission.id}:ratings`,
+    [0, 0, 0],
+  );
+  const [observations, setObservations] = useDraftState(
+    `review:${submission.id}:observations`,
+    ["", "", ""],
+  );
+  const [reviewer, setReviewer] = useDraftState(
+    `review:${submission.id}:reviewer`,
+    "",
+  );
   const [error, setError] = useState("");
   return (
     <details>
@@ -119,8 +130,14 @@ export function WorkCard({
   data: LearningSystem;
   onChange: (d: LearningSystem) => void;
 }) {
-  const [response, setResponse] = useState("");
-  const [evidence, setEvidence] = useState("");
+  const [response, setResponse] = useDraftState(
+    `work:${lessonId}:${brief.kind}:${brief.target}:response`,
+    "",
+  );
+  const [evidence, setEvidence] = useDraftState(
+    `work:${lessonId}:${brief.kind}:${brief.target}:evidence`,
+    "",
+  );
   const [error, setError] = useState("");
   const history = data.submissions.filter(
     (s) =>
@@ -253,6 +270,7 @@ export function WorkCard({
 }
 export default function DailyWorkflows({
   lesson,
+  unitId,
   order,
   learner,
   records,
@@ -260,6 +278,7 @@ export default function DailyWorkflows({
   onChange,
 }: {
   lesson: Lesson;
+  unitId?: string;
   order: Lesson[];
   learner: string;
   records: RecordData[];
@@ -267,7 +286,10 @@ export default function DailyWorkflows({
   onChange: (d: LearningSystem) => void;
 }) {
   const d = saved ?? emptyLearningSystem();
-  const plan = d.plans[lesson.id] ?? {
+  const planKey = unitId ?? lesson.id;
+  const scope = (b: WorkBrief): WorkBrief =>
+    unitId ? { ...b, target: `${unitId}:${b.target}` } : b;
+  const plan = d.plans[planKey] ?? {
     level: learner === "young" ? 0 : 2,
     timing: [...dailyTiming],
     checklist: [],
@@ -275,7 +297,7 @@ export default function DailyWorkflows({
     draft: "",
   };
   const updatePlan = (p: typeof plan) =>
-    onChange({ ...d, plans: { ...d.plans, [lesson.id]: p } });
+    onChange({ ...d, plans: { ...d.plans, [planKey]: p } });
   const props = {
     lessonId: lesson.id,
     learner,
@@ -284,10 +306,13 @@ export default function DailyWorkflows({
     data: d,
     onChange,
   };
-  const exercises = exerciseBriefs(lesson);
+  const exercises = exerciseBriefs(lesson).map(scope);
+  const inUnit = (s: LearningSubmission) =>
+    s.lessonId === lesson.id &&
+    (unitId ? `study:${workStudyId(s, d)}` === unitId : !workStudyId(s, d));
+  const revisions = revisionTargets(d).filter(inUnit);
   const counts = (kind: string) =>
-    d.submissions.filter((s) => s.lessonId === lesson.id && s.kind === kind)
-      .length;
+    d.submissions.filter((s) => inUnit(s) && s.kind === kind).length;
   return (
     <section className="content-card" aria-label="Daily practical classroom">
       <h2>Your daily practical classroom</h2>
@@ -382,25 +407,25 @@ export default function DailyWorkflows({
       {learner === "adult" && (
         <>
           <h3>One independent adult scenario</h3>
-          <WorkCard brief={scenarioBrief(lesson)} {...props} />
+          <WorkCard brief={scope(scenarioBrief(lesson))} {...props} />
         </>
       )}
       <h3>Shared creative task</h3>
-      <WorkCard brief={sharedBrief(lesson)} {...props} />
+      <WorkCard brief={scope(sharedBrief(lesson))} {...props} />
       <h3>Weekly project · planned multi-session work</h3>
-      <WorkCard brief={weeklyBrief(lesson, order)} {...props} />
+      <WorkCard brief={scope(weeklyBrief(lesson, order))} {...props} />
       <h3>Planned revision day</h3>
       <p>
         Use a later session to correct actual reviewed weaknesses. No major new
         topic is introduced.
       </p>
-      {revisionTargets(d).length === 0 ? (
+      {revisions.length === 0 ? (
         <p>
           No unresolved low-rated submissions are saved. Submit evidence and
           obtain an honest rubric review first; no weakness is invented.
         </p>
       ) : (
-        revisionTargets(d).map((s) => (
+        revisions.map((s) => (
           <div key={s.id}>
             {d.reviews
               .filter((r) => r.submissionId === s.id)

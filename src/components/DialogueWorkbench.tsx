@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import { mouthShapes, parseDialogueCues } from "@/lib/dialogue-cues";
 export default function DialogueWorkbench({
@@ -10,12 +11,19 @@ export default function DialogueWorkbench({
   onSave: (text: string, fps: number) => void;
   onProfile: (name: string) => void;
 }) {
-  const [text, setText] = useState(
+  const [text, setText] = useDraftState(
+    "dialogue:text",
     initial?.text ??
       "0 | Tavi | Rest | Listening before speaking\n6 | Tavi | Closed M/B/P | Hypothesized M closure; verify against recorded line\n9 | Tavi | Open vowel | Stressed vowel; adjust after listening\n24 | Oto | Rest | Listener reaction",
   );
-  const [fps, setFps] = useState(String(initial?.fps ?? 12));
-  const [shape, setShape] = useState<(typeof mouthShapes)[number]>("Rest");
+  const [fps, setFps] = useDraftState(
+    "dialogue:fps",
+    String(initial?.fps ?? 12),
+  );
+  const [shape, setShape] = useDraftState<(typeof mouthShapes)[number]>(
+    "dialogue:shape",
+    "Rest",
+  );
   const [message, setMessage] = useState("");
   let cues: ReturnType<typeof parseDialogueCues> = [];
   let error = "";

@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import type { WorkedCase } from "@/lib/worked-cases";
 import { downloadText } from "@/lib/storage";
@@ -9,7 +10,10 @@ export default function WorkedCaseStudies({
   cases: WorkedCase[];
   onDraft: (c: WorkedCase, response: string) => void;
 }) {
-  const [responses, setResponses] = useState<Record<string, string>>({});
+  const [responses, setResponses] = useDraftState<Record<string, string>>(
+    "worked-cases:responses",
+    {},
+  );
   const [message, setMessage] = useState("");
   if (!cases.length) return null;
   return (

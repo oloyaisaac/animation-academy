@@ -1,4 +1,5 @@
 "use client";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import StudyAssessment from "./StudyAssessment";
 import { timingSummary, type DesignStudy } from "@/lib/design-studies";
@@ -16,8 +17,9 @@ export default function DesignStudies({
     response?: import("./StudyAssessment").StudyResponse,
   ) => void;
 }) {
-  const [fps, setFps] = useState("12");
-  const [rows, setRows] = useState(
+  const [fps, setFps] = useDraftState(`timing:${lessonId}:fps`, "12");
+  const [rows, setRows] = useDraftState(
+    `timing:${lessonId}:rows`,
     "S01,48\nS02,72\nS03,96\nS04,60\nS05,108\nS06,96",
   );
   let timing = "";

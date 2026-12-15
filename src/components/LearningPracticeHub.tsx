@@ -1,4 +1,6 @@
 "use client";
+import { advancedDays } from "@/lib/advanced-days";
+import { useDraftState } from "./FormDrafts";
 import { useState } from "react";
 import {
   brainAgeBands,
@@ -28,6 +30,7 @@ export function TestMyBrain({
   progress,
   onChange,
   onLesson,
+  onStudy,
 }: {
   lessons: Lesson[];
   learner?: string;
@@ -39,10 +42,14 @@ export function TestMyBrain({
   };
   onChange: (b: BrainState) => void;
   onLesson: (day: number) => void;
+  onStudy?: (id: string) => void;
 }) {
   const [mode, setMode] = useState<BrainMode>("Quick");
   const [message, setMessage] = useState("");
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [drafts, setDrafts] = useDraftState<Record<string, string>>(
+    "brain:unfinished-responses",
+    {},
+  );
   const b = progress.brain ?? { version: 1 as const, sessions: [] };
   const preferences = b.preferences ?? defaultBrainPreferences(learner);
   const schedule = Object.values(brainSchedule(b)).sort(
@@ -222,6 +229,14 @@ export function TestMyBrain({
               <h3>
                 {i + 1}. {q.kind}
               </h3>
+              <p>
+                Source:{" "}
+                {q.studyId
+                  ? (advancedDays(lessons).find((d) => d.study.id === q.studyId)
+                      ?.study.title ?? q.studyId)
+                  : lessons.find((l) => l.id === q.lessonId)?.title}{" "}
+                · {q.studyId ? `study ${q.studyId}` : q.lessonId}
+              </p>
               <p>{q.prompt}</p>
               {q.ageBand && q.difficulty && (
                 <p>
@@ -280,11 +295,17 @@ export function TestMyBrain({
               <button
                 className="text-link"
                 onClick={() => {
+                  if (q.studyId && onStudy) {
+                    onStudy(q.studyId);
+                    return;
+                  }
                   const l = lessons.find((l) => l.id === q.lessonId);
                   if (l) onLesson(l.day);
                 }}
               >
-                Revisit source lesson
+                {q.studyId
+                  ? "Revisit source advanced study"
+                  : "Revisit source lesson"}
               </button>
             </div>
           ))}
@@ -335,8 +356,11 @@ export function MistakeLibrary({
   onLesson: (day: number) => void;
 }) {
   const [search, setSearch] = useState("");
-  const [lessonId, setLessonId] = useState(lessons[0].id);
-  const [fields, setFields] = useState({
+  const [lessonId, setLessonId] = useDraftState(
+    "mistakes:lesson",
+    lessons[0].id,
+  );
+  const [fields, setFields] = useDraftState("mistakes:fields", {
     problem: "",
     cause: "",
     detection: "",

@@ -1,3 +1,4 @@
+import { validateFormDrafts, type FormDrafts } from "../form-drafts";
 import {
   validateLearningSystem,
   type LearningSystem,
@@ -19,6 +20,7 @@ import { validatePreparation, type PreparationState } from "../preparation";
 import { validateReviewHistory, type EvidenceReview } from "../learning-review";
 import type { RecordData } from "../studio";
 export type LearnerProgress = {
+  formDrafts?: FormDrafts;
   learningSystem?: LearningSystem;
   brain?: BrainState;
   dailyLearning?: DailyLearning;
@@ -86,6 +88,7 @@ export function validateState(value: unknown): asserts value is AcademyState {
   for (const learner of ["adult", "young"]) {
     validateLearningSystem(s.profiles[learner].learningSystem, learner);
     validateBrain(s.profiles[learner].brain);
+    validateFormDrafts(s.profiles[learner].formDrafts);
   }
   for (const p of [s.profiles.adult, s.profiles.young])
     if (
