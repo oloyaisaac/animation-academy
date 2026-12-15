@@ -1824,7 +1824,7 @@
   },
   "advanced_days_drafts_increment": {
     "date": "2026-12-14",
-    "status": "hardening-and-source-identity-implemented-local-validation-passed-hosted-acceptance-pending",
+    "status": "implementation-and-hosted-migration-complete-final-manager-rollout-pending-authenticated-browser-blocked",
     "published_advanced_days": 50,
     "original_diagnostic_cases": 8,
     "unit_integration_passed": 122,
@@ -1832,11 +1832,11 @@
     "new_draft_browser_passed": 1,
     "migration": "014 applied as 20261215150903; fingerprint unchanged",
     "remaining": [
-      "exact-SHA final runtime deployment",
+      "final draft-manager exact-SHA deployment",
       "fresh authenticated production browser cloud-save/conflict acceptance (network/session blocker; no API keys needed)"
     ],
-    "browser_full_passed": 54,
-    "final_affected_browser_passed": 11,
+    "browser_full_passed": 56,
+    "final_affected_browser_passed": 7,
     "coverage_inventory": "docs/FORM_DRAFT_COVERAGE.md"
   }
 }

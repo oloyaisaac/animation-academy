@@ -60,7 +60,11 @@ export default function AccountPanel({
       if (action === "profile" || action === "learner")
         setDraft((v) => ({ ...v, [track || "profile"]: "" }));
       if (action === "logout") {
-        sessionStorage.removeItem(key);
+        try {
+          sessionStorage.removeItem(key);
+        } catch {
+          /* Still complete sign-out if browser storage is blocked. */
+        }
         window.location.assign("/login");
       }
     } catch (e) {

@@ -3303,6 +3303,72 @@ export default function Academy({
                   title="Your academy, your way."
                   description="Manage your local learning profile and creative space."
                 />
+                <section
+                  className="content-card"
+                  aria-label="Unfinished form draft manager"
+                >
+                  <h2>Manage unfinished form drafts</h2>
+                  <p>
+                    {Object.keys(progress.formDrafts ?? {}).length} of 600 draft
+                    fields stored for this learner. These are working copies,
+                    not submitted evidence. Export before discarding. Removing
+                    drafts never deletes saved attempts, reviews, daily plans,
+                    records or approved Studio assets. In cloud mode wait for
+                    server confirmation.
+                  </p>
+                  <button
+                    className="btn outline"
+                    onClick={() =>
+                      downloadText(
+                        "unfinished-form-drafts.json",
+                        JSON.stringify(progress.formDrafts ?? {}, null, 2),
+                        "application/json",
+                      )
+                    }
+                  >
+                    Export this learner’s form drafts
+                  </button>
+                  <details>
+                    <summary>
+                      Inspect and discard individual draft fields
+                    </summary>
+                    {Object.keys(progress.formDrafts ?? {}).map((key) => (
+                      <p key={key} style={{ overflowWrap: "anywhere" }}>
+                        <code>{key}</code>{" "}
+                        <button
+                          className="text-link"
+                          aria-label={`Discard draft ${key}`}
+                          onClick={() => {
+                            if (
+                              !window.confirm(
+                                "Discard this unfinished field? Export it first if you need it. Saved submissions and Studio records will not be deleted.",
+                              )
+                            )
+                              return;
+                            setState((s) => {
+                              const drafts = {
+                                ...s.profiles[learner].formDrafts,
+                              };
+                              delete drafts[key];
+                              return {
+                                ...s,
+                                profiles: {
+                                  ...s.profiles,
+                                  [learner]: {
+                                    ...s.profiles[learner],
+                                    formDrafts: drafts,
+                                  },
+                                },
+                              };
+                            });
+                          }}
+                        >
+                          Discard field
+                        </button>
+                      </p>
+                    ))}
+                  </details>
+                </section>
                 <div className="settings-grid">
                   <section className="content-card">
                     <h2>Choose a learner</h2>

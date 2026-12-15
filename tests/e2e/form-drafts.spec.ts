@@ -131,3 +131,46 @@ test("Studio editor resumes cancelled input, preserves failed save, and clears d
   await page.getByRole("button", { name: "Save project", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });
+
+test("draft manager exports/removes only an explicitly selected learner draft without deleting work", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start your first lesson" }).click();
+  await page
+    .getByRole("textbox", { name: "Your response to question 1", exact: true })
+    .fill("An unfinished thought to discard explicitly.");
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  const manager = page.getByRole("region", {
+    name: "Unfinished form draft manager",
+  });
+  await manager
+    .getByText("Inspect and discard individual draft fields")
+    .click();
+  const before = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("animation-academy-v1")!),
+  );
+  const key = Object.keys(before.profiles.adult.formDrafts).find((k) =>
+    k.includes("knowledge:"),
+  )!;
+  const downloadPromise = page.waitForEvent("download");
+  await manager
+    .getByRole("button", { name: "Export this learner’s form drafts" })
+    .click();
+  expect((await downloadPromise).suggestedFilename()).toBe(
+    "unfinished-form-drafts.json",
+  );
+  page.once("dialog", (dialog) => dialog.accept());
+  await manager
+    .getByRole("button", { name: `Discard draft ${key}`, exact: true })
+    .click();
+  const after = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("animation-academy-v1")!),
+  );
+  expect(after.profiles.adult.formDrafts[key]).toBeUndefined();
+  expect(after.records).toEqual(before.records);
+  expect(after.profiles.adult.completed).toEqual(
+    before.profiles.adult.completed,
+  );
+  expect(after.profiles.young).toEqual(before.profiles.young);
+});

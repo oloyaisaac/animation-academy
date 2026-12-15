@@ -1,3 +1,11 @@
+## Draft lifecycle controls complete / hosted browser action remains — 2026-12-14
+
+FULL56browser suite PASS on runtime95a9141. Final small addition: Settings exposes per-learner raw draft export/key count/individually confirmed discard to free bounded storage without deleting attempts, reviews, plans, records or approved assets. Account sign-out still completes when sessionStorage is blocked. Typecheck/buildPASS and final7affectedbrowserPASS (all5draft tests plus desktop/mobile every-view dark audits).122unit/integrationPASS unchanged by this small UI delta.
+
+Runtime95a9141 verified productionREADY/PROMOTEDdpl_94zL1wijxzDKtYf6VWfVSswTyghX; final draft-manager runtime deploynext. Migration014 already applied/verified and must NOT be reapplied. Real server-side HTTPS smoke: production login200, anonymouscloud401/curriculum401; these are NOT authenticated browser acceptance. PR10OPENhttps://github.com/oloyaisaac/animation-academy/pull/10 (PR9 externally merged).
+
+Only outstanding requested acceptance: fresh authenticated production browser cloud-save/reload/conflict proof. Exact safe owner checklist: docs/PRODUCTION_DRAFT_ACCEPTANCE.md. Sandbox direct production network unavailable; GitHub integration cannot access Actions secrets (403). No real password/session requested, no APIkeys needed, no fixtureaccounts created and AI remains disabled. Do not claim all requested acceptance complete without that signed-in observation.
+
 ## Hosted014 applied / final revision provenance — 2026-12-14
 
 Hosted migration ledger20261215150903 advanced_day_drafts_and_brain_sources applied from immutablea8e958f28adf4014c0dc3f86c118a495b074b80c with SHA25688caa0cf6ccfbd0b0e750347c4439f2e7e1eafee3c83a9b724e5c8891a034e8d verification. Both learner guards enabledO; valid tree accepted/forbidden constructor key rejected. Existing2learner fingerprint395df3ca17e3391a69fc6d1212e2a458 unchanged. No new credentials/fixtureusers/AIactivation.

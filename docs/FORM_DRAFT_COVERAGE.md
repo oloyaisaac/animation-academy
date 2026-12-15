@@ -32,3 +32,7 @@
 ## Verification boundary
 
 Automated local browser coverage includes unfinished-answer reload/isolation, malformed field recovery, advanced-study sibling draft separation and Brain source navigation, Studio close/save/discard, plus a mock transport failure/retry/conflict/export exercise. Mock browser coverage is **not** fresh authenticated production acceptance. The latter requires an authorized signed-in browser with network access to production; no API key substitutes for that session.
+
+## Capacity/lifecycle controls
+
+Settings → Manage unfinished form drafts shows the learner's stored draft-key count (600 maximum), exports the raw learner-scoped draft collection and allows individually confirmed removal. This also permits inspection/export/removal of incompatible historical drafts and frees space without resetting submitted attempts, reviews, plans or Studio records. Practice working copies intentionally remain available until edited or explicitly discarded. Exported JSON is private: never post it in public issues/chat.
