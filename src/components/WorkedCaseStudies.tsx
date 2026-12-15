@@ -96,6 +96,53 @@ export default function WorkedCaseStudies({
               </a>
             </details>
           )}
+          {c.media?.length ? (
+            <details>
+              <summary>
+                Actual worked files and frame demonstrations: {c.title}
+              </summary>
+              <p>
+                Open a specific artifact. Motion examples are stylised teaching
+                studies, not anatomical reference or independent artistic
+                approval. Videos load only when requested.
+              </p>
+              {c.media.map((m) => (
+                <details key={m.src}>
+                  <summary>{m.title}</summary>
+                  <p>{m.caption}</p>
+                  {m.kind === "image" ? (
+                    <img
+                      loading="lazy"
+                      src={m.src}
+                      alt={m.title}
+                      style={{ width: "100%", height: "auto" }}
+                    />
+                  ) : m.kind === "video" ? (
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      aria-label={m.title}
+                      style={{ width: "100%" }}
+                      src={m.src}
+                    />
+                  ) : m.kind === "audio" ? (
+                    <audio
+                      controls
+                      preload="none"
+                      aria-label={m.title}
+                      src={m.src}
+                    />
+                  ) : null}
+                  <p>
+                    <a href={m.src} download>
+                      Download {m.title}
+                    </a>
+                  </p>
+                </details>
+              ))}
+            </details>
+          ) : null}
           <p>
             <strong>Adult:</strong> {c.adult}
           </p>

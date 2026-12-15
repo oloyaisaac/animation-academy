@@ -1,0 +1,53 @@
+[
+  {
+    "id": "mira",
+    "text": "One seed. One route. Before the bell. Will you take the other side?",
+    "direction": "Fast opening clauses; settle and soften the final request. Quick does not mean shouting.",
+    "method": "Original text, non-cloned local eSpeak NG synthetic English robot voice",
+    "settings": {
+      "voice": "en",
+      "pitch": 48,
+      "wordsPerMinute": 160
+    },
+    "file": "mira-sample.wav",
+    "sampleRate": 22050,
+    "duration": 4.5731972789115645,
+    "sha256": "255693e71c577dd9a907eb3a993c4a3aa59a531b557a5c4ca685fe630e901dc4",
+    "limitations": "Robot prosody does not realise every direction naturally. Compare with a consented human take; no actor-quality or real-person impersonation claim.",
+    "consent": "No real performer or biometric recording used; any replacement human performance needs explicit adult-managed permission."
+  },
+  {
+    "id": "pip",
+    "text": "Room for two and a small light. We can leave when you are ready.",
+    "direction": "Measured pace, practical offer; leave room for a reply rather than lecturing.",
+    "method": "Original text, non-cloned local eSpeak NG synthetic English robot voice",
+    "settings": {
+      "voice": "en",
+      "pitch": 32,
+      "wordsPerMinute": 130
+    },
+    "file": "pip-sample.wav",
+    "sampleRate": 22050,
+    "duration": 4.5253061224489795,
+    "sha256": "3eb47339d1cea126c87fade47735c293de90f3111ae6e7ab33d726b0e5c01ff2",
+    "limitations": "Robot prosody does not realise every direction naturally. Compare with a consented human take; no actor-quality or real-person impersonation claim.",
+    "consent": "No real performer or biometric recording used; any replacement human performance needs explicit adult-managed permission."
+  },
+  {
+    "id": "neri",
+    "text": "We can test the beacon from here. Who keeps this lamp working when you are away?",
+    "direction": "Precise questioning, curious not scolding; stress working and away to expose the practical cost.",
+    "method": "Original text, non-cloned local eSpeak NG synthetic English robot voice",
+    "settings": {
+      "voice": "en",
+      "pitch": 62,
+      "wordsPerMinute": 145
+    },
+    "file": "neri-sample.wav",
+    "sampleRate": 22050,
+    "duration": 5.1718820861678,
+    "sha256": "64c5636d9f3de34568499cb0f2c8819d5183b0c950142939444394ddfb13d443",
+    "limitations": "Robot prosody does not realise every direction naturally. Compare with a consented human take; no actor-quality or real-person impersonation claim.",
+    "consent": "No real performer or biometric recording used; any replacement human performance needs explicit adult-managed permission."
+  }
+]

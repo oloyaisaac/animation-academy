@@ -43,7 +43,7 @@ test("worked-case v3 publication preserves v2 teaching, identity, order, prerequ
       changed++;
     } else assert.deepEqual(lesson, old);
   }
-  assert.equal(changed, 3);
+  assert.equal(changed, 15);
 });
 test("three original reusable environments include separate depth layers, editable sources and valid file digests", () => {
   const root = "public/examples/series/";

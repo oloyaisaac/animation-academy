@@ -1,3 +1,6 @@
+import { voiceRigCases } from "./voice-rig-cases";
+import { featureCase } from "./feature-case";
+import { characterCases } from "./character-cases";
 /** Original teaching case. No franchise characters, performer likenesses or third-party artwork. */
 export type WorkedCase = {
   id: string;
@@ -5,6 +8,12 @@ export type WorkedCase = {
   lessonIds: string[];
   overview: string;
   artifacts: { title: string; body: string }[];
+  media?: {
+    src: string;
+    kind: "image" | "video" | "audio" | "download";
+    title: string;
+    caption: string;
+  }[];
   adult: string;
   young: string;
   shared: string;
@@ -268,6 +277,9 @@ Handoff packet: location ID, layout/map, horizon and intended camera, palette/li
     transfer:
       "Close the boat channel rather than the bridge. Which world rule, scene, map annotation and asset state must change to preserve a fair, safe story? Supply a revised route and two affected boards.",
   },
+  ...characterCases,
+  featureCase,
+  ...voiceRigCases,
 ];
 export function casesForLesson(id: string) {
   return workedCases.filter((c) => c.lessonIds.includes(id));
@@ -303,6 +315,21 @@ export function validateWorkedCases(
       c.criteria.some((t) => !text(t, 30))
     )
       throw new Error("Invalid worked case");
+    if (
+      c.media !== undefined &&
+      (!Array.isArray(c.media) ||
+        c.media.length > 150 ||
+        c.media.some(
+          (m) =>
+            !m ||
+            !["image", "video", "audio", "download"].includes(m.kind) ||
+            !text(m.title) ||
+            !text(m.caption) ||
+            !/^\/examples\/[a-z0-9/-]+\.[a-z0-9]+$/.test(m.src) ||
+            m.src.includes(".."),
+        ))
+    )
+      throw new Error("Invalid worked case media");
     ids.add(c.id);
   }
 }

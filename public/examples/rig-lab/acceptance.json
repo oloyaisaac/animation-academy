@@ -1,0 +1,25 @@
+{
+  "application": "4.2.0",
+  "nativeSave": true,
+  "nativeReopen": true,
+  "bones": 2,
+  "poseChannels": 3,
+  "vertexDisplacement": 1.000000029802322,
+  "rest": [
+    -0.1599999964237213,
+    0.0,
+    2.0
+  ],
+  "pose": [
+    -0.1599999964237213,
+    0.866025447845459,
+    1.5
+  ],
+  "frames": [
+    1,
+    12,
+    24
+  ],
+  "blendSHA256": "ccb6595014762592fb4e333f9bd5e2ce282d9a529978b7c81b00b5447bfac05c",
+  "scope": "Actual headless Blender CPU deformation/render; not learner desktop/GPU or full character rig acceptance."
+}
