@@ -1,3 +1,4 @@
+import { performanceStudies } from "./performance-studies";
 import { movementStudies } from "./movement-studies";
 import { imageStudies } from "./image-studies";
 export type DesignStudy = {
@@ -18,6 +19,7 @@ export type DesignStudy = {
 export const designStudies: DesignStudy[] = [
   ...imageStudies,
   ...movementStudies,
+  ...performanceStudies,
   {
     id: "character-construction",
     task: 7,

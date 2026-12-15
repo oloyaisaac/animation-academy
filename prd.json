@@ -1221,9 +1221,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: four substantial emotion/acting/motion-direction/multishot supplements integrated into existing day8/15/16 with original examples, differentiated practice, self-checks and versioned workspace evidence. Reuses Task11 Studio motion template. 70 unit/integration,typecheck/build and full37 browser PASS. Actual five-emotion animation, consistent generated/drawn multishot outputs, reviewed mastery and hosted sync not claimed. Supplemental authored teaching is not a new DB publication."
     },
     {
       "id": "PLAN30-18",
@@ -1244,9 +1245,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: four substantial emotion/acting/motion-direction/multishot supplements integrated into existing day8/15/16 with original examples, differentiated practice, self-checks and versioned workspace evidence. Reuses Task11 Studio motion template. 70 unit/integration,typecheck/build and full37 browser PASS. Actual five-emotion animation, consistent generated/drawn multishot outputs, reviewed mastery and hosted sync not claimed. Supplemental authored teaching is not a new DB publication."
     },
     {
       "id": "PLAN30-19",
