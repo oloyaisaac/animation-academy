@@ -112,6 +112,7 @@ test("password reset page validates new password and renders server failure (UI 
 
 test("readiness endpoint requires same-origin authenticated session", async ({
   request,
+  baseURL,
 }) => {
   const foreign = await request.post("/api/readiness", {
     headers: { Origin: "https://untrusted.invalid" },
@@ -119,7 +120,7 @@ test("readiness endpoint requires same-origin authenticated session", async ({
   });
   expect(foreign.status()).toBe(400);
   const anonymous = await request.post("/api/readiness", {
-    headers: { Origin: "http://127.0.0.1:3000" },
+    headers: { Origin: new URL(baseURL!).origin },
     data: {},
   });
   expect(anonymous.status()).toBe(401);

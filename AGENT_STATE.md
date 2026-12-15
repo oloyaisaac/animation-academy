@@ -2,7 +2,7 @@
 
 New user directive supersedes any implication below that no work remains: prior 30/30 acceptance is only the earlier authored course scope. DAILY-01 adds five source-grounded questions per existing lesson, attempt-gated model comparison, append-only revisions, prior actual practice links and separate learner persistence. No competency or completion awarded. Additive migration010 tested locally, NOT hosted/applied. No new AI, Brain, exercise/scenario/weekly/mistake system delivered. No new live config inspection, publication or deployment. PR8 remains open on the fixed branch.
 
-Fresh verification: 96 unit/integration PASS; typecheck/build PASS; 9 targeted browser PASS (new mobile daily flow + existing Academy/Studio regressions). Full suite not rerun. Docs/DAILY_SYSTEM_AUDIT.md is current enhancement audit; schema and AI boundaries separate. Exact next: DAILY-02 five progressive evidence exercises with versioned submissions/rubric review, preserving legacy flow. Continue other pending enhancement stories afterward; no all-complete claim.
+Fresh verification: 96 unit/integration PASS; typecheck/build PASS; 9 targeted browser PASS (new mobile daily flow + existing Academy/Studio regressions). Follow-up full47/47browserPASS(5.3min) after fixing three hard-coded test URLs/origin to use configured baseURL; initial45/47failure recorded in audit. Docs/DAILY_SYSTEM_AUDIT.md is current enhancement audit; schema and AI boundaries separate. Implementation commit f16513b. Exact next: DAILY-02 five progressive evidence exercises with versioned submissions/rubric review, preserving legacy flow. Continue other pending enhancement stories afterward; no all-complete claim.
 
 ## Current final handoff
 

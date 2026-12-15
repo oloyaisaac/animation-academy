@@ -2,6 +2,7 @@
 - Added five loaded-lesson-grounded open-response questions on all 30 stable lessons, gated model/rubric comparison, saved revisions and truthful previous-history links.
 - Reused local/cloud learner profiles without granting completion or mastery. Added import/API validation and migration010 direct-write history guard, tested with real embedded Postgres.
 - Fresh 96 unit/integration, typecheck/build and 9 targeted browser workflows pass. Updated one legacy browser selector to identify its reflection field after adding question textareas; assertions unchanged. Browser base URL now configurable for an independent preview.
+- Follow-up full47/47 browser suite PASS (5.3min). First full run45/47 exposed three test-harness port3000 hard-codes; use configured baseURL for same-origin auth and fresh-context dark/storage tests, retaining assertions.
 - Added enhancement audit/schema/AI-boundary documentation and six incremental PRD stories. No hosted migration, publication, live AI or deployment claim.
 
 ## Final deployment checkpoint —2026-12-14

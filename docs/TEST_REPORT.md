@@ -1,3 +1,9 @@
+## Daily enhancement DAILY-01 — 2026-12-14 (local)
+
+Implementation f16513b; follow-up test-harness fixes use configured Playwright baseURL rather than hard-coded port3000. Fresh npm test **96/96**, typecheck **PASS**, production build **PASS**, targeted browser **9/9** and follow-up FULL browser **47/47 PASS (5.3min)**. First full run45/47failed: auth same-origin test supplied the wrong port and fresh-context theme tests opened old-server URLs; corrected URL selection without weakening assertions, reran entire suite. No runtime changes after tested build.
+
+New coverage: exactly five mixed grounded questions across 30 bundled+30 hosted-v4 lesson inputs, malformed/empty/duplicate responses, append-only transitions and local Postgres trigger, unchanged legacy progress, model gating, saved revisions, mobile layout and separated profile storage. Existing Studio/approval/evidence/auth/dark/responsive regressions pass. No hosted migration010 application, live auth/RLS/provider verification, AI feature or full daily-system acceptance is implied.
+
 # Test report — 2026-12-14
 
 ## Passed
