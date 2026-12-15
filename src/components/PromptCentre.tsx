@@ -1,21 +1,27 @@
 "use client";
 import { useState } from "react";
-import {
-  promptLessons,
-  promptTemplates,
-  searchPromptTemplates,
-  type PromptTemplate,
-} from "@/lib/prompt-centre";
+import { type PromptTemplate } from "@/lib/prompt-centre";
 export default function PromptCentre({
+  course,
+  templates,
   onDraft,
   onLesson,
 }: {
+  course: typeof import("@/lib/prompt-centre").promptLessons;
+  templates: PromptTemplate[];
   onDraft: (t: PromptTemplate) => void;
   onLesson: (id: string) => void;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
-  const results = searchPromptTemplates(query, category);
+  const results = templates.filter(
+    (t) =>
+      (category === "All" || t.category === category) &&
+      [t.title, t.purpose, t.template, t.checks]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.toLowerCase()),
+  );
   return (
     <section
       className="content-card story-lab"
@@ -28,7 +34,7 @@ export default function PromptCentre({
         for paper/acting alternatives; younger learners must not operate
         age-ineligible services.
       </p>
-      {promptLessons.map((l) => (
+      {course.map((l) => (
         <article key={l.title}>
           <h3>{l.title}</h3>
           <p>{l.text}</p>
@@ -51,7 +57,7 @@ export default function PromptCentre({
         Template category
         <select value={category} onChange={(e) => setCategory(e.target.value)}>
           <option>All</option>
-          {[...new Set(promptTemplates.map((t) => t.category))].map((c) => (
+          {[...new Set(templates.map((t) => t.category))].map((c) => (
             <option key={c}>{c}</option>
           ))}
         </select>

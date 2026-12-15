@@ -1567,5 +1567,17 @@
       "PLAN30-30"
     ],
     "rule": "Execute numbered tasks in order using tested small stories; independent work may continue only around precise recorded blockers. Historical stories remain, not counted as extra major tasks."
+  },
+  "supplement_checkpoint": {
+    "date": "2026-12-14",
+    "status": "implemented_locally_hosted_publication_and_acceptance_pending",
+    "evidence": [
+      "docs/WORKED_EXAMPLES.md",
+      "content/curriculum-v2.json",
+      "supabase/migrations/202612140006_published_supplements.sql",
+      "tests/supplements.test.ts",
+      "tests/e2e/study-assessment.spec.ts"
+    ],
+    "notes": "50 catalog-driven studies with transfer assessments, glossary/source links and persisted Studio responses; original 36-second animatic and media examples.75 unit tests, typecheck/build and existing41 browser tests pass; focused assessment browser passes after correcting test viewport. Hosted publication not executed. Native KRA/BLEND and spoken lip-sync examples remain open; all30 major tasks retain their existing in_progress statuses."
   }
 }

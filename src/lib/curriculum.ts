@@ -1,3 +1,4 @@
+import type { Supplements } from "./curriculum/supplements";
 import { foundationWorkshops } from "./foundation-workshops";
 export const stages = [
   {
@@ -435,6 +436,7 @@ const introductoryLessons = units.map((u, i) => ({
 export type Workshop = (typeof foundationWorkshops)[number];
 export type Lesson = (typeof introductoryLessons)[number] & {
   workshop?: Workshop;
+  supplements?: Supplements;
 };
 // Day labels 1–24 remain stable for saved workspace selections and assessments.
 export const lessons: Lesson[] = [

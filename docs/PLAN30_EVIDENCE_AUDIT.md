@@ -1,3 +1,13 @@
+## Original examples and catalog assessments checkpoint — 2026-12-14
+
+Implemented original procedural worked media:36-second horizontal/vertical animatics, storyboard, construction/emotion keys,12-frame walk study, clean/clipped foley and layered OpenRaster source; source generator, pinned dependencies and SHA256 manifest included. See docs/WORKED_EXAMPLES.md for exact scope, practical comparison exercises and limitations. No polished short, native KRA/BLEND, advanced acting or spoken lip-sync completion claimed.
+
+50 studies now travel in validated optional lesson supplements, with transfer questions, three evidence criteria/self-ratings, real glossary links, checked related-source metadata and persisted workspace assessment responses. Preview attaches supplements locally; hosted views consume only published lesson documents. Existing content/progress/Studio preserved. Prepared append-only trusted migration/seed and v2 JSON (SHA256 4f6ca7e0617aebe2a30301d852b1a54073436d31b47b1108007266f665a31a71). Embedded PostgreSQL confirms publication preserves baseline teaching and learner fixtures, denies learner execution, and is idempotent. **Hosted publication NOT applied**; hosted30 lessons remain last-observed revision1.
+
+Validation:75/75 unit/integration PASS, typecheck PASS, production build PASS, full existing41/41 browser PASS. New focused assessment persistence test PASS; its initial run failed because the test requested a mobile-only menu at desktop width, corrected by explicit390px viewport. Assessment responses survive reload and do not award completion. These local checks are not hosted acceptance.
+
+Hosted testing blocker: connector masks temporary secret key even on retrieval; unused isolated-test key d5a6f78e-8e66-434e-a5a9-635e797e511f was immediately deleted successfully. No learner account/session/settings changed. Real signed-in/private-file/reviewer/cross-device checks remain unverified. Native bpy execution blocked by missing system graphical libraries. Continue independent native/voice examples and trusted publication/hosted verification; do not mark all30 complete. Production remains efb127f; new changes are not deployed. Current local preview runs on port3000.
+
 # Thirty-task evidence audit — 2026-12-14
 
 **Implementation checkpoint, not an all-tasks-complete report.** Exactly thirty major PRD stories are retained alongside historical stories. All thirty are `in_progress`; no unfinished story is marked complete. This audit supersedes earlier partial counts, not historical test evidence.

@@ -1,16 +1,20 @@
 "use client";
 import { useState } from "react";
-import {
-  timingSummary,
-  designStudies,
-  type DesignStudy,
-} from "@/lib/design-studies";
+import StudyAssessment from "./StudyAssessment";
+import { timingSummary, type DesignStudy } from "@/lib/design-studies";
 export default function DesignStudies({
+  studies,
+  onTerm,
   lessonId,
   onDraft,
 }: {
   lessonId: string;
-  onDraft: (study: DesignStudy) => void;
+  studies: import("@/lib/curriculum/supplements").PublishedStudy[];
+  onTerm: (term: string) => void;
+  onDraft: (
+    study: DesignStudy,
+    response?: import("./StudyAssessment").StudyResponse,
+  ) => void;
 }) {
   const [fps, setFps] = useState("12");
   const [rows, setRows] = useState(
@@ -29,7 +33,7 @@ export default function DesignStudies({
   } catch (error) {
     timing = (error as Error).message;
   }
-  const studies = designStudies.filter((s) => s.lessonId === lessonId);
+
   if (!studies.length) return null;
   return (
     <section
@@ -172,6 +176,11 @@ export default function DesignStudies({
             <summary>Self-check: {s.question}</summary>
             <p>{s.answer}</p>
           </details>
+          <StudyAssessment
+            study={s}
+            onTerm={onTerm}
+            onSave={(response) => onDraft(s, response)}
+          />
           <button className="btn outline" onClick={() => onDraft(s)}>
             Create design evidence: {s.title}
           </button>

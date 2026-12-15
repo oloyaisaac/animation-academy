@@ -1,0 +1,51 @@
+{
+  "fps": 12,
+  "seconds": 36,
+  "origin": "Original procedural course artwork and non-vocal synthesized foley. Not generated speech or a finished professional film.",
+  "files": {
+    "acting-keys.gif": {
+      "bytes": 39882,
+      "sha256": "bf9fb6e6088729d8826e980fd199a9554807d7bbd3e742529dc92806e181ea7c"
+    },
+    "acting-sheet.png": {
+      "bytes": 5184,
+      "sha256": "8e9a42aca4c08ad128324cd49719cfeb50d82f5e8860caf41b405723ac69d7b9"
+    },
+    "courier-layered.ora": {
+      "bytes": 22173,
+      "sha256": "2a7f46b9b02758170ee7dc51c2116c79ba61d024e828b1809ad919f7cbdac0e3"
+    },
+    "courier-walk.gif": {
+      "bytes": 17249,
+      "sha256": "2db89fa290edb48f699e83e98bb2c55c63c686b1a50c2677ca486d17eabe0329"
+    },
+    "first-light-horizontal.mp4": {
+      "bytes": 120511,
+      "sha256": "b5904f19a13626215d1da0fcc5ac836749a972b59916badb1a13b47bc1f8b0fb"
+    },
+    "first-light-vertical.mp4": {
+      "bytes": 98054,
+      "sha256": "0e3ccd900ef09064a65972b9c77b310ece607a040ea26cc5bb1b4097decda274"
+    },
+    "first-light.vtt": {
+      "bytes": 201,
+      "sha256": "3ad6d85686a447734083c046da33ad616982a6e5df9529592bf5db666265a857"
+    },
+    "foley-clean.wav": {
+      "bytes": 96044,
+      "sha256": "5103e6bd6e76a71e0ef255de56ddbeca7bca80959d0bb1e4f1e16805e3987ac5"
+    },
+    "foley-clipped-bad.wav": {
+      "bytes": 96044,
+      "sha256": "d24fc52d41dc7cfc3d48eeea0d278560036587207584bda230d0553eb5e6658e"
+    },
+    "scene-foley.wav": {
+      "bytes": 1728044,
+      "sha256": "400b6883d6762409e6d10990c855b8d3dfcd8f9b91439031ef338aae63c3f433"
+    },
+    "storyboard.png": {
+      "bytes": 31327,
+      "sha256": "fcbd2a29cf23472af41f9d8b505785bade34f0caae662999bb955488081bcf71"
+    }
+  }
+}
