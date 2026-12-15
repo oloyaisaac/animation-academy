@@ -1,3 +1,8 @@
+## 2026-12-14 — verified production follow-up
+- Runtime d774bd5 deployed exactSHA as dpl_51cBxvW3aN7dUUcvvUXz3FH9Qstx READY/PROMOTED on the existing production domain.
+- Fresh hosted SQL synthetic-owner submission/review/projection/history/isolation/disabled-quota assertions passed; fixture rollback verified. Real HTTPS disabledAI200, cross-origin400, anonymouscloud401.
+- No provider activation/keys/credits; Gemini live use blocked by its current under18clientterms. Full directive refinements and authenticated UI/CAS acceptance remain documented, not called complete.
+
 ## 2026-12-14 — daily workflows, Brain, mistakes and optional assistant runtime
 - Added all30lesson five-exercise flows, adult-only scenario, independent shared/weekly contributions, actual-review revision cards, evidence versions and scored household rubric history. Added7reflections,5levels,timeboxes/checklist/resume and evidence-over-time household competency derivation.
 - Added standalone7mode/10thinking-promptBrain and searchable dated personal mistake records/reference pitfalls. Preserved legacy completion and approved Studio assets.

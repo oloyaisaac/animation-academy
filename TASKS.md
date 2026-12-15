@@ -1,3 +1,10 @@
+## Deployment verification follow-up
+- [x] Pushed runtime d774bd5 and deployed exact SHA; production READY/PROMOTED dpl_51cBxvW3aN7dUUcvvUXz3FH9Qstx.
+- [x] Real production HTTPS disabled-assistant200, foreign-origin400 and anonymous-cloud401.
+- [x] Fresh hosted SQL synthetic evidence/submission/review/isolation/append-only/disabled-quota checks; all fixtures rolled back and absence verified.
+- [ ] Full newly authenticated browser/cloud-CAS workflow acceptance (SQL/anonymous smoke is not that).
+- [ ] Next: item-level age/difficulty-aware Brain due-date scheduling, then advanced-study daily conversion/bespoke cases/all-form drafts as detailed in audit.
+
 ## Daily-system follow-up runtime delivered — final acceptance still open
 - [x] Five progressive source-grounded exercises per30lessonpages, versioned workspace evidence, scored observed rubric review; no checkbox mastery.
 - [x] One independent adult scenario; younger has no scenario/provider controls; gated model/revisions.

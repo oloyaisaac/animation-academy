@@ -1,3 +1,9 @@
+## Current follow-up deployment and acceptance
+
+Runtime d774bd5044866ef1c98ab6abc1cb7f259531151f is deployed READY/PROMOTED as dpl_51cBxvW3aN7dUUcvvUXz3FH9Qstx at https://animation-academy-phi.vercel.app. Fresh105unit/integration, typecheck/build, FULL50browserPASS. Hosted010/011/012 applied. Hosted SQL synthetic-owner evidence/review/isolation/history/disabled-quota checks passed with verified rollback. Real production HTTPS assistant-disabled200, foreign-origin400, anonymous-cloud401 passed. No provider activation/keys/credits. Remaining full-directive acceptance refinements are explicitly listed at the end; no all-complete claim.
+
+**Exact next task:** implement item-level age/difficulty-aware Brain scheduling and persisted due dates (currently lesson-level weakness/recency priority and self-recall ratings), then full hosted authenticated cloud-save/UI acceptance for the new workflows. Full advanced-study daily-contract conversion and bespoke teaching-case authoring remain separately open. Gemini live use remains blocked by provider terms, not a missing key to work around.
+
 # Daily learning enhancement audit — 2026-12-14
 
 ## Baseline and scope

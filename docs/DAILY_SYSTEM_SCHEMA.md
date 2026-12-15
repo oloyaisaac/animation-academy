@@ -27,3 +27,6 @@ Project `wqzuukeolaayqljaskqb`; connector-generated ledger versions:
 -012 `20261215125809` disabled_optional_assistant_quotas
 
 The connector's initial migration result has null version; follow-up catalog query verified actual ledger entries, both enabled learner triggers, RLS on all5new tables,0enabled AI owners and0new submissions. Existing learner-progress aggregate fingerprint before011/012 and after: `59be2ae9322d755758d8c67614c08632`, unchanged. Service timestamps are Dec15 while task date is Dec14. No existing private record was modified and no AI owner enabled. This is schema/catalog verification, not fresh hosted end-to-end owner submission testing.
+
+
+Follow-up hosted behavioral verification used a temporary invoker test routine with fresh synthetic auth/profile/learner/evidence IDs. Within a rolled-back subtransaction it exercised authenticated-owner projection, immutable history denial, observed rubric projection, outsider read exclusion, direct projected-table write denial and disabled AI reservation denial. Every assertion passed and fixture absence was verified after rollback. This is stronger than catalog-only verification, but still not a new authenticated browser/HTTP/CAS session. Production deployment and actual disabled/security HTTP smoke evidence are in TEST_REPORT.md.
