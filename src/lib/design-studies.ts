@@ -1,3 +1,4 @@
+import { imageStudies } from "./image-studies";
 export type DesignStudy = {
   id: string;
   task: number;
@@ -14,6 +15,7 @@ export type DesignStudy = {
   deliverable: string;
 };
 export const designStudies: DesignStudy[] = [
+  ...imageStudies,
   {
     id: "character-construction",
     task: 7,

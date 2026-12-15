@@ -36,7 +36,7 @@ test("design/world/boards studies navigate and save evidence; timing rejects inv
     })
     .click();
   await open("DAY 12 Environments");
-  await expect(lab.getByRole("heading", { level: 3 })).toHaveCount(3);
+  await expect(lab.getByRole("heading", { level: 3 })).toHaveCount(4);
   await lab
     .getByRole("button", {
       name: "Create design evidence: Lighting, reusable locations and continuity",

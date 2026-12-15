@@ -1,3 +1,4 @@
+import { validateVariantLedger, type VariantReview } from "../image-studies";
 import { validateResourceBookmarks } from "../resources";
 import { validateGlossaryBookmarks } from "../glossary";
 import { validatePreparation, type PreparationState } from "../preparation";
@@ -43,6 +44,11 @@ export function validateState(value: unknown): asserts value is AcademyState {
       r.version < 1
     )
       throw new Error("Invalid record in backup");
+    if (r.identityLedger === true) {
+      if (typeof r.masterReference !== "string" || !Array.isArray(r.variants))
+        throw new Error("Invalid identity ledger");
+      validateVariantLedger(r.masterReference, r.variants as VariantReview[]);
+    }
     if (ids.has(r.id)) throw new Error("Duplicate record IDs in backup");
     ids.add(r.id);
   }

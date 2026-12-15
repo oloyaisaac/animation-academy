@@ -1,6 +1,8 @@
 "use client";
 import StoryLab from "./StoryLab";
 import DesignStudies from "./DesignStudies";
+import VariantLedger from "./VariantLedger";
+import type { VariantReview } from "@/lib/image-studies";
 import PromptCentre from "./PromptCentre";
 import { designStudyNotes } from "@/lib/design-studies";
 import { storyEvidenceNotes } from "@/lib/story-lab";
@@ -1355,6 +1357,45 @@ export default function Academy({
                         }}
                       />
                     )}
+                    {lesson.id === "day-14" &&
+                      (() => {
+                        const ledger = state.records.find(
+                          (r) =>
+                            r.kind === "workspace" &&
+                            r.owner === learner &&
+                            r.identityLedger === true &&
+                            r.status === "Draft",
+                        );
+                        return (
+                          <VariantLedger
+                            key={`${learner}-identity`}
+                            initial={
+                              ledger?.variants as VariantReview[] | undefined
+                            }
+                            master={
+                              ledger?.masterReference as string | undefined
+                            }
+                            onSave={(masterReference, variants) => {
+                              putRecord(
+                                saveRecord(ledger, {
+                                  kind: "workspace",
+                                  title: "Twenty-variant identity review",
+                                  owner: learner,
+                                  status: "Draft",
+                                  identityLedger: true,
+                                  lessonId: lesson.id,
+                                  lesson: `Day ${lesson.day}: ${lesson.title}`,
+                                  masterReference,
+                                  variants,
+                                  notes:
+                                    ledger?.notes ??
+                                    "Household review ledger only. Output pointers and identity checks require human inspection. Preserve original files and unresolved failures.",
+                                }),
+                              );
+                            }}
+                          />
+                        );
+                      })()}
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
                     <h2>Let’s look a little closer</h2>

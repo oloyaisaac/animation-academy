@@ -1105,9 +1105,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: six substantive image production/identity/troubleshooting supplements connected to existing lessons and versioned workspace evidence. Task13 adds persisted20-slot identity review ledger requiring master/version, output pointer, four checks and reason before household approval; validates import/cloud model. 69 tests/typecheck/build and2 targeted browser PASS. No actual20 generated/approved assets or verified live generation claimed; output pointers are human declarations, not verified attachments. Hosted reviewer/sync acceptance remains open."
     },
     {
       "id": "PLAN30-13",
@@ -1127,9 +1128,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: six substantive image production/identity/troubleshooting supplements connected to existing lessons and versioned workspace evidence. Task13 adds persisted20-slot identity review ledger requiring master/version, output pointer, four checks and reason before household approval; validates import/cloud model. 69 tests/typecheck/build and2 targeted browser PASS. No actual20 generated/approved assets or verified live generation claimed; output pointers are human declarations, not verified attachments. Hosted reviewer/sync acceptance remains open."
     },
     {
       "id": "PLAN30-14",
@@ -1149,9 +1151,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: six substantive image production/identity/troubleshooting supplements connected to existing lessons and versioned workspace evidence. Task13 adds persisted20-slot identity review ledger requiring master/version, output pointer, four checks and reason before household approval; validates import/cloud model. 69 tests/typecheck/build and2 targeted browser PASS. No actual20 generated/approved assets or verified live generation claimed; output pointers are human declarations, not verified attachments. Hosted reviewer/sync acceptance remains open."
     },
     {
       "id": "PLAN30-15",
