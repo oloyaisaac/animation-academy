@@ -4,6 +4,8 @@ import DesignStudies from "./DesignStudies";
 import VariantLedger from "./VariantLedger";
 import MotionExplorer from "./MotionExplorer";
 import DialogueWorkbench from "./DialogueWorkbench";
+import DeliveryWorkbench from "./DeliveryWorkbench";
+import type { DeliveryReview } from "@/lib/delivery-review";
 import type { VariantReview } from "@/lib/image-studies";
 import PromptCentre from "./PromptCentre";
 import { designStudyNotes } from "@/lib/design-studies";
@@ -1471,6 +1473,42 @@ export default function Academy({
                                 cloud
                                   ? "Voice profile draft queued; check cloud save status."
                                   : "Voice profile draft saved in Studio Voice & audio.",
+                              );
+                            }}
+                          />
+                        );
+                      })()}
+                    {lesson.id === "day-20" &&
+                      (() => {
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === "assembly" &&
+                            r.owner === learner &&
+                            r.deliveryReview !== undefined &&
+                            r.status === "Draft",
+                        );
+                        return (
+                          <DeliveryWorkbench
+                            key={`${learner}-delivery`}
+                            initial={
+                              existing?.deliveryReview as
+                                DeliveryReview | undefined
+                            }
+                            onSave={(deliveryReview) => {
+                              putRecord(
+                                saveRecord(existing, {
+                                  kind: "assembly",
+                                  title:
+                                    existing?.title ??
+                                    "Two-format episode delivery review",
+                                  owner: learner,
+                                  status: "Draft",
+                                  editStatus: "Exported",
+                                  deliveryReview,
+                                  notes:
+                                    existing?.notes ??
+                                    "User-entered measured export metadata and QA declarations only. No media inspection, rights clearance, release approval or competency certification implied.",
+                                }),
                               );
                             }}
                           />

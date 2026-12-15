@@ -1,3 +1,7 @@
+import {
+  validateDeliveryReview,
+  type DeliveryReview,
+} from "../delivery-review";
 import { validateVariantLedger, type VariantReview } from "../image-studies";
 import { validateResourceBookmarks } from "../resources";
 import { validateGlossaryBookmarks } from "../glossary";
@@ -44,6 +48,8 @@ export function validateState(value: unknown): asserts value is AcademyState {
       r.version < 1
     )
       throw new Error("Invalid record in backup");
+    if (r.deliveryReview !== undefined)
+      validateDeliveryReview(r.deliveryReview as DeliveryReview);
     if (r.identityLedger === true) {
       if (typeof r.masterReference !== "string" || !Array.isArray(r.variants))
         throw new Error("Invalid identity ledger");

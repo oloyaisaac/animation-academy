@@ -1337,9 +1337,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding."
     },
     {
       "id": "PLAN30-23",
@@ -1360,9 +1361,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding."
     },
     {
       "id": "PLAN30-24",
@@ -1382,9 +1384,10 @@
         "Run all relevant existing regressions, typecheck and production build",
         "Verify actual content/functionality and report evidence, failures, commit and remaining issues"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "reconciles": [],
-      "scope_source": "docs/PLAN30.md"
+      "scope_source": "docs/PLAN30.md",
+      "implementation_notes": "2026-12-14: six substantial video-selection/editing/finishing/two-format-delivery supplements with original examples and differentiated evidence projects. Saved Studio assembly delivery-review workbench validates entered output metadata/orientation, reports missing QA and preserves Draft status. Kdenlive current requirements read; Resolve public free/Studio overview checked but readme route did not expose hardware minimums, explicitly UNVERIFIED.72 unit/integration/typecheck/build,2 focused browsers PASS. Actual polished exports/editor hardware install/hosted sync remain outstanding."
     },
     {
       "id": "PLAN30-25",
