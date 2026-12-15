@@ -1570,7 +1570,7 @@
   },
   "supplement_checkpoint": {
     "date": "2026-12-14",
-    "status": "four_followup_areas_implemented_and_accepted_final_native_artifact_deployment_pending",
+    "status": "four_followup_areas_complete_published_deployed_and_verified",
     "evidence": [
       "docs/WORKED_EXAMPLES.md",
       "content/curriculum-v2.json",
@@ -1581,6 +1581,12 @@
       "public/examples/krita-ci-acceptance.json",
       ".github/workflows/native-examples.yml"
     ],
-    "notes": "50 catalog-driven studies with transfer assessments, glossary/source links and persisted Studio responses; original 36-second animatic and media examples.75 unit tests, typecheck/build and existing41 browser tests pass; focused assessment browser passes after correcting test viewport. Hosted publication not executed. Native KRA/BLEND and spoken lip-sync examples remain open; all30 major tasks retain their existing in_progress statuses. Follow-up: hosted publication confirmed19revision2/50studies, all30v1 retained; real hosted HTTPS acceptance21/21PASS using isolated accounts, no admin key. Added native BLEND (Blender save/reopen/CPU render), native KRA (tile/container roundtrip only; GUI blocked by release-asset network restriction),8.56second spoken robot-voice lip-sync.76unit and43browserPASS, typecheck/buildPASS. Final deployment/cleanup evidence will follow in docs/HOSTED_ACCEPTANCE.md. No all30 completion claim. Final native application gap resolved by isolated GitHubCI: run49502190567 PASS; Krita read/save/reopen preserves2layers, keys0/6/12 and pixels within3/255. Fixed actual onion-skin export ghosts, did not relax fidelity assertion. Artifact proof bound to SHA256. Final76unit/typecheck/build/FULL43browserPASS. Real hosted31HTTP checks (21acceptance+10postdeploy) passed; isolatedfixture users/identities/sessions/profiles/learners/records/files all removed; temporary policy/harness absent and review trigger enabled. Corrected native artifact and wording await final production redeploy. Manual targethardware/human assessment remain distinct limits, not missing native files or spoken examples."
+    "notes": "50 catalog-driven studies with transfer assessments, glossary/source links and persisted Studio responses; original 36-second animatic and media examples.75 unit tests, typecheck/build and existing41 browser tests pass; focused assessment browser passes after correcting test viewport. Hosted publication not executed. Native KRA/BLEND and spoken lip-sync examples remain open; all30 major tasks retain their existing in_progress statuses. Follow-up: hosted publication confirmed19revision2/50studies, all30v1 retained; real hosted HTTPS acceptance21/21PASS using isolated accounts, no admin key. Added native BLEND (Blender save/reopen/CPU render), native KRA (tile/container roundtrip only; GUI blocked by release-asset network restriction),8.56second spoken robot-voice lip-sync.76unit and43browserPASS, typecheck/buildPASS. Final deployment/cleanup evidence will follow in docs/HOSTED_ACCEPTANCE.md. No all30 completion claim. Final native application gap resolved by isolated GitHubCI: run49502190567 PASS; Krita read/save/reopen preserves2layers, keys0/6/12 and pixels within3/255. Fixed actual onion-skin export ghosts, did not relax fidelity assertion. Artifact proof bound to SHA256. Final76unit/typecheck/build/FULL43browserPASS. Real hosted31HTTP checks (21acceptance+10postdeploy) passed; isolatedfixture users/identities/sessions/profiles/learners/records/files all removed; temporary policy/harness absent and review trigger enabled. Corrected native artifact and wording await final production redeploy. Manual targethardware/human assessment remain distinct limits, not missing native files or spoken examples. Final corrected native artifact/UI deployment cc14d27 is READY/PROMOTED. Hosted manifest exact SHA361a384f8e5a982040412e3430fb03c61c50b7af6bae4a50c07428e848f7525b, nativeCIproof and input artifact hash verified HTTP200, anonymouscloud401. All four requested follow-up areas complete at their documented example/test scope; no remaining deployment/native-file/spoken-example/real-HTTP acceptance blocker. Broader30-task content statuses unchanged.",
+    "production": {
+      "commit": "cc14d27ff2e1c5eddf3dbfd0ab0257c24bae7790",
+      "deployment": "dpl_DepEDuZ5ec3Y4zJRRGCoxeaC9hEd",
+      "state": "READY/PROMOTED",
+      "url": "https://animation-academy-phi.vercel.app"
+    }
   }
 }

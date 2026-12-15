@@ -50,4 +50,10 @@ A trusted SQL comparison also verified `(current content - supplements) = revisi
 
 ## Explicit limits
 
-Krita GUI open/edit/save, email confirmation/recovery delivery, physical-device/browser hosted interaction, external examiner authorization and human educational review are not asserted by these HTTP results. No authenticated learner data was exported for testing.
+Manual Krita tablet/device interaction, email confirmation/recovery delivery, physical-device/browser hosted interaction, external examiner authorization and human educational review are not asserted by these HTTP results. No authenticated learner data was exported for testing.
+
+## Final corrected-artifact deployment
+
+The initial deployment above is superseded by **cc14d27ff2e1c5eddf3dbfd0ab0257c24bae7790**, Vercel **dpl_DepEDuZ5ec3Y4zJRRGCoxeaC9hEd READY/PROMOTED**, same public alias. Krita native runtime validation is no longer blocked: [actual application CI49502190567](https://github.com/oloyaisaac/animation-academy/actions/runs/49502190567) passes read/save/reopen, two-layer/three-key preservation and strict rendered pixel comparison. The supplied native artifact is corrected to omit onion-skin export ghosts. Final76unit/typecheck/build/FULL43browser tests pass.
+
+After final promotion, real HTTPS checks confirmed hosted asset manifest SHA256 `361a384f8e5a982040412e3430fb03c61c50b7af6bae4a50c07428e848f7525b`, native acceptance proofHTTP200/true, native input hash `9b0c36f8d87a39c06c9340cbbfda52903ad516614ac7e79582d0fe061b3c1540`, and anonymouscloud401. No new fixture accounts were needed: API/cloud/review implementation is byte-unchanged from the31check accepted deployment; only native artifacts, worked-example wording, tests and evidence changed. Earlier fixturecleanup remains verified. All four requested follow-up areas are complete at this explicit scope; physical devices/human educational judgment are not fabricated.
