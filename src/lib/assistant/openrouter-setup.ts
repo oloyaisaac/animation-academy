@@ -20,9 +20,10 @@ export function assistantConfig(env: Record<string, string | undefined>) {
     return {
       provider,
       model: env[`${prefix}_MODEL`] ?? "",
-      key:
+      key: (
         env[provider === "gemini" ? "GEMINI_API_KEY" : "OPENROUTER_API_KEY"] ??
-        "",
+        ""
+      ).trim(),
       ...(env[`${prefix}_UPSTREAM`]
         ? { upstream: env[`${prefix}_UPSTREAM`] }
         : {}),

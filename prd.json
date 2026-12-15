@@ -1842,17 +1842,17 @@
   },
   "openrouter_activation": {
     "date": "2026-12-14",
-    "status": "production-ready-owner-only-live-acceptance-open",
+    "status": "early-failure-diagnostic-patch-awaiting-deployment-and-owner-retry",
     "primary": "openai/gpt-4.1-mini",
     "primary_upstream": "openai",
     "fallback": "mistralai/mistral-small-3.2-24b-instruct",
     "fallback_upstream": "deepinfra",
-    "unit_integration_passed": 125,
+    "unit_integration_passed": 126,
     "affected_browser_passed": 2,
     "live_provider_tested": false,
     "production_ai_enabled": true,
     "setup": "docs/OPENROUTER_ACTIVATION.md",
-    "next_action": "Signed-in adult owner performs one generic no-PII request and reports sanitized receipt. Live fallback untested; provider spend cap and auto-recharge unverified.",
+    "next_action": "Deploy whitespace/configuration-diagnostic patch; owner retries once and shares only sanitized message. Root cause unconfirmed; zero hosted reservations at investigation.",
     "production_runtime": "162f2239516cb5828043994024de37270b7f5c07",
     "deployment": "dpl_nFLenUGteCn99Zz6XKghmHuo3DL9"
   }
