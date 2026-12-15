@@ -1,0 +1,1255 @@
+{
+  "revision": "development-draft-2",
+  "screenplaySHA256": "a04dbf58e37c256d033607ff540ed42144bde5f7b68daca68353ba92b2db46a1",
+  "words": 15241,
+  "dialogueWords": 1384,
+  "sceneCount": 64,
+  "originalScenes": 32,
+  "scenes": [
+    {
+      "id": "1",
+      "source": "v1 retained",
+      "heading": "1. INT. LAMP WORKSHOP - MORNING",
+      "words": 177,
+      "sequence": 1
+    },
+    {
+      "id": "1A",
+      "source": "revision2 new scene",
+      "heading": "1A. INT. LAMP WORKSHOP - MORNING",
+      "words": 278,
+      "sequence": 1
+    },
+    {
+      "id": "2",
+      "source": "v1 retained",
+      "heading": "2. EXT. WORKSHOP PATH - LATER",
+      "words": 164,
+      "sequence": 1
+    },
+    {
+      "id": "2A",
+      "source": "revision2 new scene",
+      "heading": "2A. EXT. PUBLIC NOTICE BOARD - LATER",
+      "words": 271,
+      "sequence": 1
+    },
+    {
+      "id": "2B",
+      "source": "revision2 subplot",
+      "heading": "2B. EXT. LOW GARDEN GATE - LATER",
+      "words": 342,
+      "sequence": 1
+    },
+    {
+      "id": "3",
+      "source": "v1 retained",
+      "heading": "3. INT. BEACON ROOM - AFTERNOON",
+      "words": 133,
+      "sequence": 1
+    },
+    {
+      "id": "3A",
+      "source": "revision2 new scene",
+      "heading": "3A. INT. BEACON ROOM - AFTERNOON",
+      "words": 255,
+      "sequence": 1
+    },
+    {
+      "id": "4",
+      "source": "v1 retained",
+      "heading": "4. EXT. BEACON LANDING - EVENING",
+      "words": 131,
+      "sequence": 1
+    },
+    {
+      "id": "4A",
+      "source": "revision2 new scene",
+      "heading": "4A. EXT. BEACON LANDING - EVENING",
+      "words": 270,
+      "sequence": 1
+    },
+    {
+      "id": "4B",
+      "source": "revision2 subplot",
+      "heading": "4B. INT. BOAT SHELTER - EVENING",
+      "words": 291,
+      "sequence": 1
+    },
+    {
+      "id": "5",
+      "source": "v1 retained",
+      "heading": "5. INT. LAMP WORKSHOP - MORNING",
+      "words": 132,
+      "sequence": 2
+    },
+    {
+      "id": "5A",
+      "source": "revision2 new scene",
+      "heading": "5A. INT. LAMP WORKSHOP - MORNING",
+      "words": 247,
+      "sequence": 2
+    },
+    {
+      "id": "6",
+      "source": "v1 retained",
+      "heading": "6. INT. LAMP WORKSHOP - CONTINUOUS",
+      "words": 132,
+      "sequence": 2
+    },
+    {
+      "id": "6A",
+      "source": "revision2 new scene",
+      "heading": "6A. INT. LAMP WORKSHOP - MOMENTS LATER",
+      "words": 267,
+      "sequence": 2
+    },
+    {
+      "id": "6B",
+      "source": "revision2 subplot",
+      "heading": "6B. EXT. ARCHIVE DRYING PATH - SAME MORNING",
+      "words": 306,
+      "sequence": 2
+    },
+    {
+      "id": "7",
+      "source": "v1 retained",
+      "heading": "7. EXT. WORKSHOP PATH - MIDDAY",
+      "words": 129,
+      "sequence": 2
+    },
+    {
+      "id": "7A",
+      "source": "revision2 new scene",
+      "heading": "7A. EXT. WORKSHOP PATH - AFTER THE DEMONSTRATION",
+      "words": 260,
+      "sequence": 2
+    },
+    {
+      "id": "8",
+      "source": "v1 retained",
+      "heading": "8. EXT. MARSH DOCK - DUSK",
+      "words": 129,
+      "sequence": 2
+    },
+    {
+      "id": "8A",
+      "source": "revision2 new scene",
+      "heading": "8A. INT. LAMP WORKSHOP - NIGHT",
+      "words": 254,
+      "sequence": 2
+    },
+    {
+      "id": "8B",
+      "source": "revision2 subplot",
+      "heading": "8B. EXT. LOW GARDEN GATE - NEXT MORNING",
+      "words": 288,
+      "sequence": 2
+    },
+    {
+      "id": "9",
+      "source": "v1 retained",
+      "heading": "9. EXT. MARSH CHANNEL - MORNING",
+      "words": 103,
+      "sequence": 3
+    },
+    {
+      "id": "9A",
+      "source": "revision2 new scene",
+      "heading": "9A. EXT. ARCHIVE CHANNEL - MORNING",
+      "words": 260,
+      "sequence": 3
+    },
+    {
+      "id": "10",
+      "source": "v1 retained",
+      "heading": "10. EXT. ARCHIVE DRYING PATH - LATER",
+      "words": 123,
+      "sequence": 3
+    },
+    {
+      "id": "10A",
+      "source": "revision2 new scene",
+      "heading": "10A. EXT. ARCHIVE DRYING BENCH - LATER",
+      "words": 251,
+      "sequence": 3
+    },
+    {
+      "id": "10B",
+      "source": "revision2 subplot",
+      "heading": "10B. INT. ARCHIVE RECORD ALCOVE - MIDDAY",
+      "words": 303,
+      "sequence": 3
+    },
+    {
+      "id": "11",
+      "source": "v1 retained",
+      "heading": "11. EXT. ARCHIVE RIDGE PATH - AFTERNOON",
+      "words": 114,
+      "sequence": 3
+    },
+    {
+      "id": "11A",
+      "source": "revision2 new scene",
+      "heading": "11A. EXT. ARCHIVE RIDGE PATH - AFTERNOON",
+      "words": 254,
+      "sequence": 3
+    },
+    {
+      "id": "12",
+      "source": "v1 retained",
+      "heading": "12. EXT. ARCHIVE MOORING - LATE AFTERNOON",
+      "words": 115,
+      "sequence": 3
+    },
+    {
+      "id": "12A",
+      "source": "revision2 new scene",
+      "heading": "12A. EXT. ARCHIVE MOORING - LATE AFTERNOON",
+      "words": 251,
+      "sequence": 3
+    },
+    {
+      "id": "12B",
+      "source": "revision2 subplot",
+      "heading": "12B. EXT. LOW GARDEN GATE - EVENING",
+      "words": 287,
+      "sequence": 3
+    },
+    {
+      "id": "13",
+      "source": "revision2 replacement",
+      "heading": "13. EXT. BEACON LANDING - MORNING",
+      "words": 246,
+      "sequence": 4
+    },
+    {
+      "id": "14",
+      "source": "revision2 replacement",
+      "heading": "14. INT. LAMP WORKSHOP - LATER",
+      "words": 253,
+      "sequence": 4
+    },
+    {
+      "id": "14B",
+      "source": "revision2 subplot",
+      "heading": "14B. INT. LAMP WORKSHOP - BEFORE NERI'S RETURN",
+      "words": 299,
+      "sequence": 4
+    },
+    {
+      "id": "15",
+      "source": "revision2 replacement",
+      "heading": "15. INT. LAMP WORKSHOP - CONTINUOUS",
+      "words": 243,
+      "sequence": 4
+    },
+    {
+      "id": "16",
+      "source": "revision2 replacement",
+      "heading": "16. EXT. WORKSHOP PATH - AFTERNOON",
+      "words": 242,
+      "sequence": 4
+    },
+    {
+      "id": "16B",
+      "source": "revision2 subplot",
+      "heading": "16B. EXT. LOW GARDEN GATE - LATE AFTERNOON",
+      "words": 294,
+      "sequence": 4
+    },
+    {
+      "id": "17",
+      "source": "v1 retained",
+      "heading": "17. EXT. MARSH DOCK - MORNING",
+      "words": 106,
+      "sequence": 5
+    },
+    {
+      "id": "17A",
+      "source": "revision2 new scene",
+      "heading": "17A. EXT. MARSH DOCK - MORNING",
+      "words": 251,
+      "sequence": 5
+    },
+    {
+      "id": "18",
+      "source": "v1 retained",
+      "heading": "18. INT. LAMP WORKSHOP - NIGHT",
+      "words": 121,
+      "sequence": 5
+    },
+    {
+      "id": "18A",
+      "source": "revision2 new scene",
+      "heading": "18A. INT. LAMP WORKSHOP - NIGHT",
+      "words": 240,
+      "sequence": 5
+    },
+    {
+      "id": "18B",
+      "source": "revision2 subplot",
+      "heading": "18B. INT. ARCHIVE RECORD ALCOVE - NIGHT",
+      "words": 301,
+      "sequence": 5
+    },
+    {
+      "id": "19",
+      "source": "revision2 replacement",
+      "heading": "19. EXT. WORKSHOP PATH - NEXT DAY",
+      "words": 240,
+      "sequence": 5
+    },
+    {
+      "id": "20",
+      "source": "revision2 replacement",
+      "heading": "20. EXT. MARSH DOCK - AFTERNOON",
+      "words": 238,
+      "sequence": 5
+    },
+    {
+      "id": "20B",
+      "source": "revision2 subplot",
+      "heading": "20B. EXT. MARSH DOCK - AFTERNOON",
+      "words": 300,
+      "sequence": 5
+    },
+    {
+      "id": "21",
+      "source": "revision2 replacement",
+      "heading": "21. EXT. WORKSHOP PATH - REHEARSAL MORNING",
+      "words": 254,
+      "sequence": 6
+    },
+    {
+      "id": "22",
+      "source": "revision2 replacement",
+      "heading": "22. EXT. ARCHIVE DRYING PATH - LATER",
+      "words": 247,
+      "sequence": 6
+    },
+    {
+      "id": "22B",
+      "source": "revision2 subplot",
+      "heading": "22B. EXT. LOW GARDEN GATE - SAME AFTERNOON",
+      "words": 288,
+      "sequence": 6
+    },
+    {
+      "id": "23",
+      "source": "revision2 replacement",
+      "heading": "23. INT. LAMP WORKSHOP - AFTERNOON",
+      "words": 240,
+      "sequence": 6
+    },
+    {
+      "id": "24",
+      "source": "revision2 replacement",
+      "heading": "24. INT. LAMP WORKSHOP - EVENING",
+      "words": 237,
+      "sequence": 6
+    },
+    {
+      "id": "24B",
+      "source": "revision2 subplot",
+      "heading": "24B. INT. ARCHIVE RECORD ALCOVE - EVENING",
+      "words": 290,
+      "sequence": 6
+    },
+    {
+      "id": "25",
+      "source": "revision2 replacement",
+      "heading": "25. EXT. MARSH DOCK - MORNING",
+      "words": 255,
+      "sequence": 7
+    },
+    {
+      "id": "26",
+      "source": "revision2 replacement",
+      "heading": "26. INT. LAMP WORKSHOP - MIDDAY",
+      "words": 249,
+      "sequence": 7
+    },
+    {
+      "id": "26B",
+      "source": "revision2 subplot",
+      "heading": "26B. EXT. LOW GARDEN GATE - AFTERNOON",
+      "words": 297,
+      "sequence": 7
+    },
+    {
+      "id": "27",
+      "source": "revision2 replacement",
+      "heading": "27. EXT. WORKSHOP PATH - FINAL REHEARSAL",
+      "words": 240,
+      "sequence": 7
+    },
+    {
+      "id": "28",
+      "source": "revision2 replacement",
+      "heading": "28. INT. LAMP WORKSHOP - CONTINUOUS",
+      "words": 243,
+      "sequence": 7
+    },
+    {
+      "id": "28B",
+      "source": "revision2 subplot",
+      "heading": "28B. EXT. MARSH DOCK - CONTINUOUS",
+      "words": 282,
+      "sequence": 7
+    },
+    {
+      "id": "29",
+      "source": "revision2 replacement",
+      "heading": "29. EXT. MARSH CHANNEL / ARCHIVE PATH - CONTINUOUS",
+      "words": 252,
+      "sequence": 7
+    },
+    {
+      "id": "30",
+      "source": "v1 retained",
+      "heading": "30. EXT. WORKSHOP PATH - FOLLOWING MORNING",
+      "words": 111,
+      "sequence": 8
+    },
+    {
+      "id": "30A",
+      "source": "revision2 new scene",
+      "heading": "30A. EXT. PUBLIC NOTICE BOARD - FOLLOWING MORNING",
+      "words": 241,
+      "sequence": 8
+    },
+    {
+      "id": "30B",
+      "source": "revision2 subplot",
+      "heading": "30B. EXT. LOW GARDEN GATE - AFTERNOON",
+      "words": 300,
+      "sequence": 8
+    },
+    {
+      "id": "31",
+      "source": "v1 retained",
+      "heading": "31. EXT. ARCHIVE DRYING PATH - AFTERNOON",
+      "words": 112,
+      "sequence": 8
+    },
+    {
+      "id": "31A",
+      "source": "revision2 new scene",
+      "heading": "31A. EXT. ARCHIVE DRYING PATH - AFTERNOON",
+      "words": 253,
+      "sequence": 8
+    },
+    {
+      "id": "31B",
+      "source": "revision2 subplot",
+      "heading": "31B. INT. LAMP WORKSHOP - DUSK",
+      "words": 320,
+      "sequence": 8
+    },
+    {
+      "id": "32",
+      "source": "v1 retained",
+      "heading": "32. INT. LAMP WORKSHOP - NEXT MORNING",
+      "words": 150,
+      "sequence": 8
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "PIP",
+      "text": "That one's the archive test."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "And the first?"
+    },
+    {
+      "speaker": "PIP",
+      "text": "A test of the test, perhaps."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "I brought it yesterday. For the first bell."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "There wasn't a collection yesterday."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "I don't mind tomorrow. I need to know which tomorrow to wait for."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Can you leave it with us? We'll bring an answer to your gate."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "The low gate. The tall one's for the vines."
+    },
+    {
+      "speaker": "PIP",
+      "text": "I can collect the answer with the gloves."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "There ought to be an answer you don't have to collect."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "One signal. Then everyone knows when the next route begins."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Do they all begin at the same place?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "They don't have to. They just need one clear answer."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I know where the dock is."
+    },
+    {
+      "speaker": "PIP",
+      "text": "My boat isn't always at the dock."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I haven't finished."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "We'll need a place to put everything."
+    },
+    {
+      "speaker": "PIP",
+      "text": "And a way to find it again."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Which one did you ask for?"
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "The one after the shade reaches that post."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "The boat doesn't need my sunshine. It needs to know when the pots are ready."
+    },
+    {
+      "speaker": "PIP",
+      "text": "I can carry that. Is there another for the return trip?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "No more guessing which bell belongs to whom."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Neri works behind the eastern reeds."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "We'll include the island. First we prove the centre works."
+    },
+    {
+      "speaker": "PIP",
+      "text": "What are we signing?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Put it on the table."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Who looks after the shade?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Whoever uses the beacon."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Is that one person or all of them?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "See? One thing in one place. Easier to keep right."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Would you like me to move the workshop as well?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Tomorrow we test from the workbench."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "We can deliver a rehearsal time."
+    },
+    {
+      "speaker": "PIP",
+      "text": "A rehearsal time is an answer about the rehearsal."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "That one's supposed to come off. Easier to dry."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Nobody else can see it."
+    },
+    {
+      "speaker": "PIP",
+      "text": "They don't need the gardener's collection time."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "We could collect the pots first and come back for the archive."
+    },
+    {
+      "speaker": "PIP",
+      "text": "That is two collections. I can offer two if the route has time for two."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "We haven't said no to the garden."
+    },
+    {
+      "speaker": "PIP",
+      "text": "I know. I would like to say yes to something useful before I leave."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Again, from the door."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Those are two useful answers."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "The beginning of one useful system."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "The houses are too tall."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "That is less helpful than the first model."
+    },
+    {
+      "speaker": "PIP",
+      "text": "It may be more helpful than the first answer."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "We show the two measured places. Not the paper village."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "After the near-bank test."
+    },
+    {
+      "speaker": "PIP (O.S.)",
+      "text": "Do we need this shade or the spare?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "The tested one."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "It's still a rehearsal."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "There. An eastern result."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Where should I put the circle?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Where you were when it worked."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Maybe their glass needs cleaning."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Then we should look at their glass."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "And measure the place."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I told them it was a rehearsal."
+    },
+    {
+      "speaker": "PIP",
+      "text": "You did."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Then why did they move the basket?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I wanted the useful part to be the first thing they saw."
+    },
+    {
+      "speaker": "PIP",
+      "text": "The unfinished part is useful too."
+    },
+    {
+      "speaker": "PIP",
+      "text": "One yes is not both yeses."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "Will you bring the copy back if it changes?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "We'll bring the change. Keep this one until then."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Sorry. Blue marker, then the wider channel."
+    },
+    {
+      "speaker": "PIP",
+      "text": "I'm not worried about being first."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I know."
+    },
+    {
+      "speaker": "PIP",
+      "text": "I was asking whether you saw the marker."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "That channel wasn't on the board."
+    },
+    {
+      "speaker": "PIP",
+      "text": "It was under the archive fold."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I copied the edge of the fold."
+    },
+    {
+      "speaker": "PIP",
+      "text": "We'll mark it when we're tied up."
+    },
+    {
+      "speaker": "NERI",
+      "text": "I didn't know how high to draw your beacon."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Neither did I, from here."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Try it from here."
+    },
+    {
+      "speaker": "NERI",
+      "text": "That is where your hand works. Mine is here."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Your glass isn't the problem."
+    },
+    {
+      "speaker": "NERI",
+      "text": "That one's not a parcel yet."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "It has a destination."
+    },
+    {
+      "speaker": "NERI",
+      "text": "It hasn't finished being made."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "What happens if the signal arrives while this is wet?"
+    },
+    {
+      "speaker": "NERI",
+      "text": "I answer when I can put it down."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "The next station might have stopped looking."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Then your signal needs to wait longer than my sheet needs my hands."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Which collection is this?"
+    },
+    {
+      "speaker": "PIP",
+      "text": "That is what I'm asking. One folder on the second return would leave room for the garden tray on the first."
+    },
+    {
+      "speaker": "NERI",
+      "text": "The record can go on the second return. The experiment can stay here."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Do you want a new page?"
+    },
+    {
+      "speaker": "NERI",
+      "text": "No. I want to remember why this one needed another line."
+    },
+    {
+      "speaker": "NERI",
+      "text": "I can come here. I can't keep the archive here."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "What if someone else comes up here for you?"
+    },
+    {
+      "speaker": "NERI",
+      "text": "Who?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "A neighbour. Someone on the route."
+    },
+    {
+      "speaker": "NERI",
+      "text": "They aren't idle because you can't see their work."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I could come."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Today you can. Every collection?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "No."
+    },
+    {
+      "speaker": "NERI",
+      "text": "I need an answer I can keep using when you're somewhere else."
+    },
+    {
+      "speaker": "PIP",
+      "text": "We'll have a better arrangement by the next rehearsal."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Better in what way?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "We'll bring a test. You can tell us whether it works here."
+    },
+    {
+      "speaker": "PIP",
+      "text": "I thought this was coming back with us."
+    },
+    {
+      "speaker": "NERI",
+      "text": "That was before you said there would be another test."
+    },
+    {
+      "speaker": "PIP",
+      "text": "I can bring it tomorrow instead."
+    },
+    {
+      "speaker": "NERI",
+      "text": "You can tell me whether there is room tomorrow. I can decide what to finish for that collection."
+    },
+    {
+      "speaker": "PIP",
+      "text": "That is what I can bring."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "Leave it until the first collection comes. I haven't seen the new way work yet."
+    },
+    {
+      "speaker": "PIP",
+      "text": "We did bring an answer."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "For two trays and a folder."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Those are the things that needed carrying."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Same lamp. Same card."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Different place is the part we haven't put here."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Keep it there."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Not another go?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Not from the same place."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I removed the job again."
+    },
+    {
+      "speaker": "NERI",
+      "text": "That helped this bench."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Not every bench."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "You don't want me to fix this one?"
+    },
+    {
+      "speaker": "NERI",
+      "text": "I want to know which one this is."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I kept asking whether everyone could see my answer."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I didn't ask where the questions were."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "We haven't got three of this one."
+    },
+    {
+      "speaker": "PIP",
+      "text": "The local lamps are already there. We stopped using them together because nobody knew which answer to follow."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Who keeps this one working when you're away?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I can check them on the route."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "That says you can call me. Where do I say yes?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Who would be able to check the gate card before the first collection?"
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "I'll try it. Trying isn't promising it'll be ready every morning."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "That pause will make it slower."
+    },
+    {
+      "speaker": "NERI",
+      "text": "It will make a missed answer visible."
+    },
+    {
+      "speaker": "PIP",
+      "text": "The paper one lasted two collections."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Now try with the basket here."
+    },
+    {
+      "speaker": "PIP",
+      "text": "When do you answer your own station?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "After I check the others."
+    },
+    {
+      "speaker": "PIP",
+      "text": "And when do they know you've finished checking?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "It works if nothing needs changing."
+    },
+    {
+      "speaker": "PIP",
+      "text": "What are the checks for?"
+    },
+    {
+      "speaker": "PIP",
+      "text": "I can check the dock before my first collection. I can't do the archive and still be the first boat."
+    },
+    {
+      "speaker": "PIP",
+      "text": "When you put me here, who is in the boat?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I thought the archive collection could wait."
+    },
+    {
+      "speaker": "NERI",
+      "text": "You thought. You didn't ask which sheets can wait."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "If I don't check it myself, how do I know it was checked?"
+    },
+    {
+      "speaker": "NERI",
+      "text": "You can ask for a record. You can't be every record."
+    },
+    {
+      "speaker": "PIP",
+      "text": "I said I could take them. I didn't check when."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Keep what happened."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Then the light got here."
+    },
+    {
+      "speaker": "NERI",
+      "text": "The answer didn't get back."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "Your test didn't answer. This card still did."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Both can be true?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "The tray is going. The test didn't work."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "If she saw it, why didn't we see her answer?"
+    },
+    {
+      "speaker": "PIP",
+      "text": "We had already stopped looking."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Keep what happened."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I gave everyone a turn to send. I didn't give the answer a way home."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I thought I was finished learning this part."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Which part?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Not doing everything alone."
+    },
+    {
+      "speaker": "PIP",
+      "text": "You brought us with you. You still wrote the finish before we got there."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "I wanted there to be one clear point where I could say it worked."
+    },
+    {
+      "speaker": "PIP",
+      "text": "There can be. We just haven't asked everybody what it needs to include."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Received means I saw which station and which collection you meant. Not just that something was bright."
+    },
+    {
+      "speaker": "PIP",
+      "text": "At the dock it means I can tell the next boat whether to wait or go."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "And at the workshop it means I can stop holding the first signal."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "That takes longer."
+    },
+    {
+      "speaker": "NERI",
+      "text": "Than pretending it arrived?"
+    },
+    {
+      "speaker": "NERI",
+      "text": "Which collection is that answer for?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Keep it for one more rehearsal."
+    },
+    {
+      "speaker": "PIP",
+      "text": "Not on this confirmed route. I can put a request on the next one."
+    },
+    {
+      "speaker": "GARDENER (O.S.)",
+      "text": "You don't need to carry that around forever."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Not as a debt. As a reason for the new one."
+    },
+    {
+      "speaker": "PIP",
+      "text": "I can bring a larger sample with the next collection. Not the final one."
+    },
+    {
+      "speaker": "NERI",
+      "text": "I'll try it from the bench."
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Do we know where they work?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Where does this one need to go?"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "Let's ask before we draw the route."
+    }
+  ],
+  "planningSequences": [
+    {
+      "sequence": 1,
+      "title": "One clear answer",
+      "sourceScenes": [
+        1,
+        4
+      ],
+      "plannedMinutes": 8
+    },
+    {
+      "sequence": 2,
+      "title": "The successful test",
+      "sourceScenes": [
+        5,
+        8
+      ],
+      "plannedMinutes": 8
+    },
+    {
+      "sequence": 3,
+      "title": "Where the work happens",
+      "sourceScenes": [
+        9,
+        12
+      ],
+      "plannedMinutes": 10
+    },
+    {
+      "sequence": 4,
+      "title": "The wrong question",
+      "sourceScenes": [
+        13,
+        16
+      ],
+      "plannedMinutes": 8
+    },
+    {
+      "sequence": 5,
+      "title": "The inspection route",
+      "sourceScenes": [
+        17,
+        20
+      ],
+      "plannedMinutes": 8
+    },
+    {
+      "sequence": 6,
+      "title": "Failure with a cause",
+      "sourceScenes": [
+        21,
+        24
+      ],
+      "plannedMinutes": 8
+    },
+    {
+      "sequence": 7,
+      "title": "An answer that can wait",
+      "sourceScenes": [
+        25,
+        29
+      ],
+      "plannedMinutes": 11
+    },
+    {
+      "sequence": 8,
+      "title": "Room for another route",
+      "sourceScenes": [
+        30,
+        32
+      ],
+      "plannedMinutes": 6
+    }
+  ],
+  "plannedMinutes": 67,
+  "timingStatus": "67 minute blocking/sequence BUDGET, not a measured screen runtime, completed animatic, human table-read or permission to pad holds. Narrated read includes stage directions; it is NOT film running time.",
+  "approval": "Authored development handoff, not independent approval or a locked feature film.",
+  "typesetPages": 48,
+  "typesetting": "USLetter;12ptCourier/12leading;1.25inleft/1inright;naturalflow, no forced scene/page padding; page count NOT runtime."
+}

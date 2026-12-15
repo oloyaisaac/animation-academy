@@ -1,0 +1,392 @@
+{
+  "operation": "Actually synthesised all scene action/dialogue through local non-cloned eSpeak; measured generated sample counts, audio deliberately not retained to keep download small.",
+  "scope": "Mechanical full-text reading, includes stage directions. NOT screen runtime, human table read, listening assessment, performance approval or feature film.",
+  "voice": "local synthetic English pitch62/rate148",
+  "seconds": 5819.136462585035,
+  "scenes": [
+    {
+      "scene": "1",
+      "samples": 1564281,
+      "sampleRate": 22050,
+      "spokenSeconds": 70.94244897959183
+    },
+    {
+      "scene": "1A",
+      "samples": 2493431,
+      "sampleRate": 22050,
+      "spokenSeconds": 113.0807709750567
+    },
+    {
+      "scene": "2",
+      "samples": 1459027,
+      "sampleRate": 22050,
+      "spokenSeconds": 66.16902494331066
+    },
+    {
+      "scene": "2A",
+      "samples": 2297104,
+      "sampleRate": 22050,
+      "spokenSeconds": 104.17705215419501
+    },
+    {
+      "scene": "2B",
+      "samples": 2927222,
+      "sampleRate": 22050,
+      "spokenSeconds": 132.75383219954648
+    },
+    {
+      "scene": "3",
+      "samples": 1212444,
+      "sampleRate": 22050,
+      "spokenSeconds": 54.98612244897959
+    },
+    {
+      "scene": "3A",
+      "samples": 2244264,
+      "sampleRate": 22050,
+      "spokenSeconds": 101.78068027210884
+    },
+    {
+      "scene": "4",
+      "samples": 1199407,
+      "sampleRate": 22050,
+      "spokenSeconds": 54.39487528344671
+    },
+    {
+      "scene": "4A",
+      "samples": 2354551,
+      "sampleRate": 22050,
+      "spokenSeconds": 106.78235827664399
+    },
+    {
+      "scene": "4B",
+      "samples": 2435296,
+      "sampleRate": 22050,
+      "spokenSeconds": 110.44426303854875
+    },
+    {
+      "scene": "5",
+      "samples": 1240772,
+      "sampleRate": 22050,
+      "spokenSeconds": 56.27083900226757
+    },
+    {
+      "scene": "5A",
+      "samples": 2206215,
+      "sampleRate": 22050,
+      "spokenSeconds": 100.05510204081632
+    },
+    {
+      "scene": "6",
+      "samples": 1191539,
+      "sampleRate": 22050,
+      "spokenSeconds": 54.038049886621316
+    },
+    {
+      "scene": "6A",
+      "samples": 2271213,
+      "sampleRate": 22050,
+      "spokenSeconds": 103.00285714285714
+    },
+    {
+      "scene": "6B",
+      "samples": 2552121,
+      "sampleRate": 22050,
+      "spokenSeconds": 115.74244897959184
+    },
+    {
+      "scene": "7",
+      "samples": 1231526,
+      "sampleRate": 22050,
+      "spokenSeconds": 55.851519274376415
+    },
+    {
+      "scene": "7A",
+      "samples": 2228118,
+      "sampleRate": 22050,
+      "spokenSeconds": 101.04843537414966
+    },
+    {
+      "scene": "8",
+      "samples": 1162021,
+      "sampleRate": 22050,
+      "spokenSeconds": 52.69936507936508
+    },
+    {
+      "scene": "8A",
+      "samples": 2157501,
+      "sampleRate": 22050,
+      "spokenSeconds": 97.84585034013605
+    },
+    {
+      "scene": "8B",
+      "samples": 2459663,
+      "sampleRate": 22050,
+      "spokenSeconds": 111.54934240362812
+    },
+    {
+      "scene": "9",
+      "samples": 864146,
+      "sampleRate": 22050,
+      "spokenSeconds": 39.1902947845805
+    },
+    {
+      "scene": "9A",
+      "samples": 2232320,
+      "sampleRate": 22050,
+      "spokenSeconds": 101.2390022675737
+    },
+    {
+      "scene": "10",
+      "samples": 1135581,
+      "sampleRate": 22050,
+      "spokenSeconds": 51.50027210884354
+    },
+    {
+      "scene": "10A",
+      "samples": 2138878,
+      "sampleRate": 22050,
+      "spokenSeconds": 97.00126984126985
+    },
+    {
+      "scene": "10B",
+      "samples": 2654590,
+      "sampleRate": 22050,
+      "spokenSeconds": 120.38956916099774
+    },
+    {
+      "scene": "11",
+      "samples": 1037093,
+      "sampleRate": 22050,
+      "spokenSeconds": 47.033696145124715
+    },
+    {
+      "scene": "11A",
+      "samples": 2231259,
+      "sampleRate": 22050,
+      "spokenSeconds": 101.1908843537415
+    },
+    {
+      "scene": "12",
+      "samples": 1031149,
+      "sampleRate": 22050,
+      "spokenSeconds": 46.76412698412698
+    },
+    {
+      "scene": "12A",
+      "samples": 2218794,
+      "sampleRate": 22050,
+      "spokenSeconds": 100.62557823129252
+    },
+    {
+      "scene": "12B",
+      "samples": 2473636,
+      "sampleRate": 22050,
+      "spokenSeconds": 112.18303854875283
+    },
+    {
+      "scene": "13",
+      "samples": 2185569,
+      "sampleRate": 22050,
+      "spokenSeconds": 99.11877551020409
+    },
+    {
+      "scene": "14",
+      "samples": 2262086,
+      "sampleRate": 22050,
+      "spokenSeconds": 102.58893424036282
+    },
+    {
+      "scene": "14B",
+      "samples": 2528521,
+      "sampleRate": 22050,
+      "spokenSeconds": 114.67215419501134
+    },
+    {
+      "scene": "15",
+      "samples": 2239670,
+      "sampleRate": 22050,
+      "spokenSeconds": 101.57233560090702
+    },
+    {
+      "scene": "16",
+      "samples": 2132030,
+      "sampleRate": 22050,
+      "spokenSeconds": 96.6907029478458
+    },
+    {
+      "scene": "16B",
+      "samples": 2432421,
+      "sampleRate": 22050,
+      "spokenSeconds": 110.31387755102041
+    },
+    {
+      "scene": "17",
+      "samples": 941958,
+      "sampleRate": 22050,
+      "spokenSeconds": 42.71918367346939
+    },
+    {
+      "scene": "17A",
+      "samples": 2201570,
+      "sampleRate": 22050,
+      "spokenSeconds": 99.84444444444445
+    },
+    {
+      "scene": "18",
+      "samples": 1001212,
+      "sampleRate": 22050,
+      "spokenSeconds": 45.40643990929705
+    },
+    {
+      "scene": "18A",
+      "samples": 2100626,
+      "sampleRate": 22050,
+      "spokenSeconds": 95.26648526077098
+    },
+    {
+      "scene": "18B",
+      "samples": 2465947,
+      "sampleRate": 22050,
+      "spokenSeconds": 111.83433106575964
+    },
+    {
+      "scene": "19",
+      "samples": 2184341,
+      "sampleRate": 22050,
+      "spokenSeconds": 99.06308390022676
+    },
+    {
+      "scene": "20",
+      "samples": 2037664,
+      "sampleRate": 22050,
+      "spokenSeconds": 92.41106575963718
+    },
+    {
+      "scene": "20B",
+      "samples": 2670540,
+      "sampleRate": 22050,
+      "spokenSeconds": 121.11292517006802
+    },
+    {
+      "scene": "21",
+      "samples": 2284807,
+      "sampleRate": 22050,
+      "spokenSeconds": 103.61936507936508
+    },
+    {
+      "scene": "22",
+      "samples": 2160909,
+      "sampleRate": 22050,
+      "spokenSeconds": 98.0004081632653
+    },
+    {
+      "scene": "22B",
+      "samples": 2590486,
+      "sampleRate": 22050,
+      "spokenSeconds": 117.48235827664399
+    },
+    {
+      "scene": "23",
+      "samples": 2067263,
+      "sampleRate": 22050,
+      "spokenSeconds": 93.75342403628117
+    },
+    {
+      "scene": "24",
+      "samples": 2001467,
+      "sampleRate": 22050,
+      "spokenSeconds": 90.76947845804989
+    },
+    {
+      "scene": "24B",
+      "samples": 2403741,
+      "sampleRate": 22050,
+      "spokenSeconds": 109.01319727891156
+    },
+    {
+      "scene": "25",
+      "samples": 2262561,
+      "sampleRate": 22050,
+      "spokenSeconds": 102.61047619047619
+    },
+    {
+      "scene": "26",
+      "samples": 2263002,
+      "sampleRate": 22050,
+      "spokenSeconds": 102.63047619047619
+    },
+    {
+      "scene": "26B",
+      "samples": 2581776,
+      "sampleRate": 22050,
+      "spokenSeconds": 117.08734693877551
+    },
+    {
+      "scene": "27",
+      "samples": 1984268,
+      "sampleRate": 22050,
+      "spokenSeconds": 89.98947845804989
+    },
+    {
+      "scene": "28",
+      "samples": 2135634,
+      "sampleRate": 22050,
+      "spokenSeconds": 96.85414965986395
+    },
+    {
+      "scene": "28B",
+      "samples": 2378210,
+      "sampleRate": 22050,
+      "spokenSeconds": 107.85532879818594
+    },
+    {
+      "scene": "29",
+      "samples": 2166975,
+      "sampleRate": 22050,
+      "spokenSeconds": 98.27551020408163
+    },
+    {
+      "scene": "30",
+      "samples": 1007376,
+      "sampleRate": 22050,
+      "spokenSeconds": 45.68598639455782
+    },
+    {
+      "scene": "30A",
+      "samples": 2129774,
+      "sampleRate": 22050,
+      "spokenSeconds": 96.58839002267574
+    },
+    {
+      "scene": "30B",
+      "samples": 2501842,
+      "sampleRate": 22050,
+      "spokenSeconds": 113.46222222222222
+    },
+    {
+      "scene": "31",
+      "samples": 941821,
+      "sampleRate": 22050,
+      "spokenSeconds": 42.71297052154195
+    },
+    {
+      "scene": "31A",
+      "samples": 2138744,
+      "sampleRate": 22050,
+      "spokenSeconds": 96.99519274376418
+    },
+    {
+      "scene": "31B",
+      "samples": 2689171,
+      "sampleRate": 22050,
+      "spokenSeconds": 121.95786848072562
+    },
+    {
+      "scene": "32",
+      "samples": 1332815,
+      "sampleRate": 22050,
+      "spokenSeconds": 60.44512471655329
+    }
+  ]
+}

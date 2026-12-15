@@ -19,7 +19,7 @@ test("mobile finish supplement plays real media and imports linked drafts idempo
   await expect(
     panel.getByRole("heading", { name: "Three Places, One Question" }),
   ).toBeVisible();
-  const video = panel.locator('video[src="/examples/finish/episode.mp4"]');
+  const video = panel.locator('video[src="/examples/finish-v2/episode.mp4"]');
   await video.evaluate(async (v: HTMLVideoElement) => {
     v.load();
     await new Promise<void>((resolve, reject) => {
@@ -37,7 +37,12 @@ test("mobile finish supplement plays real media and imports linked drafts idempo
   expect(media.height).toBe(540);
   await expect(
     panel.getByRole("link", { name: /Editable source package/ }),
-  ).toHaveAttribute("href", "/examples/finish/shared-signal-source.zip");
+  ).toHaveAttribute("href", "/examples/finish-v2/final-source.zip");
+  const pdf = await page.request.get(
+    "/examples/finish-v2/the-shared-signal-revision-2.pdf",
+  );
+  expect(pdf.ok()).toBe(true);
+  expect((await pdf.body()).subarray(0, 4).toString()).toBe("%PDF");
   await panel
     .getByRole("button", { name: "Add worked finish as Studio drafts" })
     .click();
@@ -49,11 +54,21 @@ test("mobile finish supplement plays real media and imports linked drafts idempo
     JSON.parse(localStorage.getItem("animation-academy-v1")!),
   );
   const imported = state.records.filter(
-    (r: any) => r.exampleImport === "shared-signal-finish-v1",
+    (r: any) => r.exampleImport === "shared-signal-finish-v2",
   );
-  expect(imported).toHaveLength(9);
+  expect(imported).toHaveLength(10);
   expect(
     imported.every((r: any) => r.owner === "adult" && r.status === "Draft"),
+  ).toBe(true);
+  const episodes = imported.filter((r: any) => r.kind === "episodes");
+  expect(episodes).toHaveLength(2);
+  const feature = episodes.find((r: any) =>
+    r.title.startsWith("The Shared Signal"),
+  );
+  expect(
+    imported
+      .filter((r: any) => r.kind === "scenes")
+      .every((r: any) => r.episode === feature.id),
   ).toBe(true);
   expect(state.profiles.adult.completed).toEqual([]);
   expect(state.profiles.young.completed).toEqual([]);

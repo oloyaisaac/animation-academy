@@ -1,13 +1,13 @@
 import { saveRecord, type RecordData } from "./studio";
 
-export const finishLessons = ["day-23", "day-24", "day-27", "day-28", "day-30"];
-export const finishRoot = "/examples/finish/";
+export const finishLessons = ["day-20", "day-21", "day-23", "day-24"];
+export const finishRoot = "/examples/finish-v2/";
 export const finishScope =
-  "54-second original edited short; 84-second Shared Signal S13–16 workprint. Not a finished feature, feature-length screenplay, human approval or learner achievement.";
+  "Finished54-second original limited-animation short; full feature-development screenplay/design handoff plus84-second draft1 representative workprint. Not a finished feature, measured feature runtime, independent approval or learner achievement.";
 
 /** Import ordinary versioned Studio records only. Never changes progress, reviews, or existing records. */
 export function finishProjectDrafts(owner: string, existing: RecordData[]) {
-  const key = "shared-signal-finish-v1";
+  const key = "shared-signal-finish-v2";
   if (existing.some((r) => r.owner === owner && r.exampleImport === key))
     return [];
   const draft = (
@@ -48,7 +48,19 @@ export function finishProjectDrafts(owner: string, existing: RecordData[]) {
         "Original local non-cloned robot voices, not cast performers.",
     },
   );
-  const rows = [project, episode];
+  const feature = draft(
+    "episodes",
+    "The Shared Signal — full development screenplay revision2",
+    {
+      project: project.id,
+      synopsis:
+        "Mira trades central control for local acknowledgment; garden collection, Pip's promise/capacity and Neri's record-keeping arcs are fully written through the ending.",
+      script: finishRoot + "the-shared-signal-revision-2.fountain",
+      notes:
+        "Full authored development screenplay,15241words/64scenes.67minute blocking estimate is not measured feature runtime. Actual84second draft1 workprint is a separate adaptation, not the full script or revision2 footage.",
+    },
+  );
+  const rows = [project, episode, feature];
   const scenes = [
     [13, "Beacon test", "landing", 21],
     [14, "Work-position reflection", "workshop", 14],
@@ -59,13 +71,16 @@ export function finishProjectDrafts(owner: string, existing: RecordData[]) {
     rows.push(
       draft("scenes", `S${order}: ${title} — feature workprint`, {
         project: project.id,
-        episode: episode.id,
+        episode: feature.id,
         order,
         location,
         duration,
-        background: finishRoot + "archive-master.png",
+        background:
+          "/examples/finish/feature-workprint-board-" +
+          { 13: "01", 14: "04", 15: "06", 16: "09" }[order] +
+          ".png",
         cast: "Mira, Pip, Neri",
-        notes: `Feature sequence, not short cut timing. Source revision narrative-draft-1; shot handoff ${finishRoot}production-handoff.md. Review before reuse.`,
+        notes: `Feature sequence, not short cut timing. Footage revision narrative-draft-1; new screenplay development-draft-2 requires retake decisions in ${finishRoot}development-review.md. Review before reuse.`,
       }),
     );
   for (const [name, seconds] of [
@@ -75,12 +90,14 @@ export function finishProjectDrafts(owner: string, existing: RecordData[]) {
     rows.push(
       draft("assembly", `${name}: supplied example picture edit and mix`, {
         project: project.id,
-        episode: episode.id,
-        editStatus: "Rough cut",
+        episode: name === "episode" ? episode.id : feature.id,
+        editStatus: name === "episode" ? "Exported" : "Rough cut",
         format: "Horizontal 16:9",
-        clipOrder: finishRoot + `${name}-timeline.json`,
-        exportSettings: `960×540 /24fps /${seconds}s /H.264 +AAC. Native Blender PICTURE edit; external WAV stems (headless build lacks Audaspace).`,
-        notes: `Review export: ${finishRoot}${name}.mp4; editable source ${finishRoot}shared-signal-source.zip; not an approved learner export.`,
+        clipOrder:
+          (name === "episode" ? finishRoot : "/examples/finish/") +
+          `${name}-timeline.json`,
+        exportSettings: `960×540 /24fps /${seconds}s /H.264 +AAC. Native Blender PICTURE edit; external ${name === "episode" ? "48kHz stereo lossless FLAC" : "WAV"} stems (headless build lacks Audaspace).`,
+        notes: `Review export: ${name === "episode" ? finishRoot : "/examples/finish/"}${name}.mp4; editable source ${finishRoot}final-source.zip (short) or /examples/finish/shared-signal-source.zip (feature workprint); no approved learner export.`,
       }),
     );
   rows.push(
@@ -94,7 +111,7 @@ export function finishProjectDrafts(owner: string, existing: RecordData[]) {
         blocked:
           "Watch/listen, read QA and revise one shot; named household review required for learner gate.",
         notes:
-          "No Passed review or capstone decision is imported. Full feature screenplay remains a condensed narrative draft, not feature-length or production lock.",
+          "No Passed review or capstone decision is imported. Full development screenplay revision2 supplied; actual feature runtime, whole-film production lock and release are not asserted.",
       },
     ),
   );
