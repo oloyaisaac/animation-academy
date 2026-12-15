@@ -1,0 +1,1413 @@
+{
+  "master": "MIRA-01",
+  "approvalScope": "Technical construction identity review only. Learner/household visual review remains separate.",
+  "variants": [
+    {
+      "id": "MIRA-01",
+      "file": "mira-01.png",
+      "view": "front",
+      "emotion": "neutral",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "front",
+        "emotion": "neutral",
+        "arms": [
+          [
+            -48,
+            -45
+          ],
+          [
+            -30,
+            -5
+          ],
+          [
+            48,
+            -45
+          ],
+          [
+            30,
+            -5
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-02",
+      "file": "mira-02.png",
+      "view": "three-quarter",
+      "emotion": "neutral",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "three-quarter",
+        "emotion": "neutral",
+        "arms": [
+          [
+            -48,
+            -45
+          ],
+          [
+            -30,
+            -5
+          ],
+          [
+            48,
+            -45
+          ],
+          [
+            30,
+            -5
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-03",
+      "file": "mira-03.png",
+      "view": "profile",
+      "emotion": "neutral",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "profile",
+        "emotion": "neutral",
+        "arms": [
+          [
+            -48,
+            -45
+          ],
+          [
+            -30,
+            -5
+          ],
+          [
+            48,
+            -45
+          ],
+          [
+            30,
+            -5
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-04",
+      "file": "mira-04.png",
+      "view": "back",
+      "emotion": "neutral",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "back",
+        "emotion": "neutral",
+        "arms": [
+          [
+            -48,
+            -45
+          ],
+          [
+            -30,
+            -5
+          ],
+          [
+            48,
+            -45
+          ],
+          [
+            30,
+            -5
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-05",
+      "file": "mira-05.png",
+      "view": "front",
+      "emotion": "happy",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "front",
+        "emotion": "happy",
+        "arms": [
+          [
+            -55,
+            -54
+          ],
+          [
+            -68,
+            -39
+          ],
+          [
+            45,
+            -48
+          ],
+          [
+            60,
+            -14
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-06",
+      "file": "mira-06.png",
+      "view": "three-quarter",
+      "emotion": "happy",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "three-quarter",
+        "emotion": "happy",
+        "arms": [
+          [
+            -55,
+            -55
+          ],
+          [
+            -68,
+            -40
+          ],
+          [
+            45,
+            -47
+          ],
+          [
+            60,
+            -13
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-07",
+      "file": "mira-07.png",
+      "view": "profile",
+      "emotion": "happy",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "profile",
+        "emotion": "happy",
+        "arms": [
+          [
+            -55,
+            -56
+          ],
+          [
+            -68,
+            -41
+          ],
+          [
+            45,
+            -46
+          ],
+          [
+            60,
+            -12
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-08",
+      "file": "mira-08.png",
+      "view": "back",
+      "emotion": "happy",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "back",
+        "emotion": "happy",
+        "arms": [
+          [
+            -55,
+            -57
+          ],
+          [
+            -68,
+            -42
+          ],
+          [
+            45,
+            -45
+          ],
+          [
+            60,
+            -11
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-09",
+      "file": "mira-09.png",
+      "view": "front",
+      "emotion": "sad",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "front",
+        "emotion": "sad",
+        "arms": [
+          [
+            -55,
+            -58
+          ],
+          [
+            -68,
+            -43
+          ],
+          [
+            45,
+            -44
+          ],
+          [
+            60,
+            -10
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-10",
+      "file": "mira-10.png",
+      "view": "three-quarter",
+      "emotion": "sad",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "three-quarter",
+        "emotion": "sad",
+        "arms": [
+          [
+            -55,
+            -59
+          ],
+          [
+            -68,
+            -44
+          ],
+          [
+            45,
+            -43
+          ],
+          [
+            60,
+            -9
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-11",
+      "file": "mira-11.png",
+      "view": "profile",
+      "emotion": "sad",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "profile",
+        "emotion": "sad",
+        "arms": [
+          [
+            -55,
+            -60
+          ],
+          [
+            -68,
+            -45
+          ],
+          [
+            45,
+            -42
+          ],
+          [
+            60,
+            -8
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-12",
+      "file": "mira-12.png",
+      "view": "back",
+      "emotion": "sad",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "back",
+        "emotion": "sad",
+        "arms": [
+          [
+            -55,
+            -61
+          ],
+          [
+            -68,
+            -46
+          ],
+          [
+            45,
+            -41
+          ],
+          [
+            60,
+            -7
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-13",
+      "file": "mira-13.png",
+      "view": "front",
+      "emotion": "anger",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "front",
+        "emotion": "anger",
+        "arms": [
+          [
+            -55,
+            -62
+          ],
+          [
+            -68,
+            -47
+          ],
+          [
+            45,
+            -40
+          ],
+          [
+            60,
+            -6
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-14",
+      "file": "mira-14.png",
+      "view": "three-quarter",
+      "emotion": "anger",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "three-quarter",
+        "emotion": "anger",
+        "arms": [
+          [
+            -55,
+            -63
+          ],
+          [
+            -68,
+            -48
+          ],
+          [
+            45,
+            -39
+          ],
+          [
+            60,
+            -5
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-15",
+      "file": "mira-15.png",
+      "view": "profile",
+      "emotion": "anger",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "profile",
+        "emotion": "anger",
+        "arms": [
+          [
+            -55,
+            -64
+          ],
+          [
+            -68,
+            -49
+          ],
+          [
+            45,
+            -38
+          ],
+          [
+            60,
+            -4
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-16",
+      "file": "mira-16.png",
+      "view": "back",
+      "emotion": "anger",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "back",
+        "emotion": "anger",
+        "arms": [
+          [
+            -55,
+            -65
+          ],
+          [
+            -68,
+            -50
+          ],
+          [
+            45,
+            -37
+          ],
+          [
+            60,
+            -3
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-17",
+      "file": "mira-17.png",
+      "view": "front",
+      "emotion": "surprise",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "front",
+        "emotion": "surprise",
+        "arms": [
+          [
+            -55,
+            -66
+          ],
+          [
+            -68,
+            -51
+          ],
+          [
+            45,
+            -36
+          ],
+          [
+            60,
+            -2
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-18",
+      "file": "mira-18.png",
+      "view": "three-quarter",
+      "emotion": "surprise",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "three-quarter",
+        "emotion": "surprise",
+        "arms": [
+          [
+            -55,
+            -67
+          ],
+          [
+            -68,
+            -52
+          ],
+          [
+            45,
+            -35
+          ],
+          [
+            60,
+            -1
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-19",
+      "file": "mira-19.png",
+      "view": "profile",
+      "emotion": "surprise",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "profile",
+        "emotion": "surprise",
+        "arms": [
+          [
+            -55,
+            -68
+          ],
+          [
+            -68,
+            -53
+          ],
+          [
+            45,
+            -34
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    },
+    {
+      "id": "MIRA-20",
+      "file": "mira-20.png",
+      "view": "back",
+      "emotion": "surprise",
+      "pose": {
+        "x": 320,
+        "y": 290,
+        "tilt": 0,
+        "head": 0,
+        "view": "back",
+        "emotion": "surprise",
+        "arms": [
+          [
+            -55,
+            -69
+          ],
+          [
+            -68,
+            -54
+          ],
+          [
+            45,
+            -33
+          ],
+          [
+            60,
+            1
+          ]
+        ],
+        "legs": [
+          [
+            -20,
+            42
+          ],
+          [
+            -24,
+            95
+          ],
+          [
+            20,
+            42
+          ],
+          [
+            24,
+            95
+          ]
+        ],
+        "scale": 1
+      },
+      "checks": {
+        "tealTunic": true,
+        "singleFin": true,
+        "twoArmChains": true,
+        "twoLegChains": true,
+        "headTorsoRatio": 0.44871794871794873,
+        "strapDirection": "master-left-shoulder to right-hip",
+        "badgeSide": "master-left"
+      },
+      "decision": "technical-pass",
+      "review": "Generator invariant checks plus published master comparison; not independent human artistic approval."
+    }
+  ],
+  "authoredVisualReview": {
+    "reviewer": "AI-assisted authored visual QA, not a human art director",
+    "method": "All twenty actual output images visually inspected together against MIRA-01 construction, side-view occlusion, strap and badge rules on2026-12-14. Source-file hashes bind the observations.",
+    "result": "20 approved for this written course identity brief; not learner competency approvals or professional certification.",
+    "variants": [
+      {
+        "id": "MIRA-01",
+        "file": "mira-01.png",
+        "sha256": "db51c8436bc479346ab1a88364e42a7f1c75ec9868eb9de245e746f6d558b33e",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Two visible eyes, angular cream head, one teal fin, teal tapered tunic, master-left badge and diagonal strap. neutral face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-02",
+        "file": "mira-02.png",
+        "sha256": "e9ab9881527037a0143fdaa481008a95e60f98c4557e550ec4f778accbdfa5d7",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Compressed width/far side while retaining two visible eyes, same single fin/tunic/strap and front badge anchor. neutral face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-03",
+        "file": "mira-03.png",
+        "sha256": "b8845ad29b0c49c3bac6023650fc9e0972ec812997df7a0e657fc657280ceb27",
+        "decision": "approved-for-course-identity-example",
+        "observed": "One visible eye and narrower head/torso; front strap/badge visible from the selected side, two overlapping limb chains. neutral face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-04",
+        "file": "mira-04.png",
+        "sha256": "f620953e8fbe92a574418f98760113c8514219981354b59107ebd7fb6c3273dc",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Blank rear head without facial marks; front badge correctly hidden; single fin and diagonal strap retained. neutral face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-05",
+        "file": "mira-05.png",
+        "sha256": "9540efa22840f4a54602dcb669fa6b42925bece729a98426c779d771a3745911",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Two visible eyes, angular cream head, one teal fin, teal tapered tunic, master-left badge and diagonal strap. happy face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-06",
+        "file": "mira-06.png",
+        "sha256": "ace857e263fc990a0f468cda9d624b26115a6f5c47cc3af0c119a32b071f828b",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Compressed width/far side while retaining two visible eyes, same single fin/tunic/strap and front badge anchor. happy face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-07",
+        "file": "mira-07.png",
+        "sha256": "65db02ce9d47f630c19991727e02eb94269b374d1436c0ee29b60489e994d88e",
+        "decision": "approved-for-course-identity-example",
+        "observed": "One visible eye and narrower head/torso; front strap/badge visible from the selected side, two overlapping limb chains. happy face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-08",
+        "file": "mira-08.png",
+        "sha256": "bf3e75946b9b2ee48f3b51712884090caeb6f70ecfc88ece5e5539d0508e9bb8",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Blank rear head without facial marks; front badge correctly hidden; single fin and diagonal strap retained. happy face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-09",
+        "file": "mira-09.png",
+        "sha256": "48257eb01909c4943b523dcf22cfe8695063b08c034af9aeda9f242176c0d1e9",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Two visible eyes, angular cream head, one teal fin, teal tapered tunic, master-left badge and diagonal strap. sad face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-10",
+        "file": "mira-10.png",
+        "sha256": "46d30b280e7840d6326012e6e998ba583bf0b693c13fcc916c9f475f73dadefe",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Compressed width/far side while retaining two visible eyes, same single fin/tunic/strap and front badge anchor. sad face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-11",
+        "file": "mira-11.png",
+        "sha256": "36ac47235d9d30ce34c2c7cfb174fc8b935fd16a1a8794520b289919c695ea81",
+        "decision": "approved-for-course-identity-example",
+        "observed": "One visible eye and narrower head/torso; front strap/badge visible from the selected side, two overlapping limb chains. sad face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-12",
+        "file": "mira-12.png",
+        "sha256": "b37e0b336b2833eb369cf7265fd590950d007d3112be89ffc40115b55257ef0a",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Blank rear head without facial marks; front badge correctly hidden; single fin and diagonal strap retained. sad face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-13",
+        "file": "mira-13.png",
+        "sha256": "94968d63f03ee3764e232ec15ef36e1f397ed666c4c25b009762b107c8a34be7",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Two visible eyes, angular cream head, one teal fin, teal tapered tunic, master-left badge and diagonal strap. anger face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-14",
+        "file": "mira-14.png",
+        "sha256": "f49e019e94fa54141ad8233aa9d55a6176b62b81f071e55989b67c0b30aa6117",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Compressed width/far side while retaining two visible eyes, same single fin/tunic/strap and front badge anchor. anger face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-15",
+        "file": "mira-15.png",
+        "sha256": "e654f1fee63ac4c89098baac192d6e504d7ddb2c5536e4c2f0fe255bcbf52762",
+        "decision": "approved-for-course-identity-example",
+        "observed": "One visible eye and narrower head/torso; front strap/badge visible from the selected side, two overlapping limb chains. anger face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-16",
+        "file": "mira-16.png",
+        "sha256": "2e04ff90c2e5fdc6d5264621f7f6cdb1263de814d11fa68658238d566e53c436",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Blank rear head without facial marks; front badge correctly hidden; single fin and diagonal strap retained. anger face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-17",
+        "file": "mira-17.png",
+        "sha256": "cc0c1449799032cfcb295971caa8c1166ecf8b4d5d5c80364477a6e2d9417588",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Two visible eyes, angular cream head, one teal fin, teal tapered tunic, master-left badge and diagonal strap. surprise face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-18",
+        "file": "mira-18.png",
+        "sha256": "022be942636c4a039900f488adf3339559eb164f43a29f79603fec0e73c9f505",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Compressed width/far side while retaining two visible eyes, same single fin/tunic/strap and front badge anchor. surprise face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-19",
+        "file": "mira-19.png",
+        "sha256": "cda613eab9c474b854c40093dc4a4ce26b7fc452a9d2bb6aa7eb93f6b66b70e6",
+        "decision": "approved-for-course-identity-example",
+        "observed": "One visible eye and narrower head/torso; front strap/badge visible from the selected side, two overlapping limb chains. surprise face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      },
+      {
+        "id": "MIRA-20",
+        "file": "mira-20.png",
+        "sha256": "5cfa02bf228ab96bd7ca263ddd32e828a19d1b9abb5c1374681a8574d6886fe5",
+        "decision": "approved-for-course-identity-example",
+        "observed": "Blank rear head without facial marks; front badge correctly hidden; single fin and diagonal strap retained. surprise face is view-occluded at the rear; emotion need not be visible from every camera.",
+        "limits": "Schematic geometric construction, not naturalistic drawing or an independent human approval."
+      }
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "fps": 12,
+  "frames": 36,
+  "duration": 3.0,
+  "kind": "Original stylised geometric puppet study, not anatomical/real-world technique reference",
+  "poses": [
+    {
+      "frame": 0,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 1,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 2,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 3,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 4,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 5,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 6,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 7,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 8,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 9,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 10,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 11,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 12,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 13,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 14,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 15,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 16,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 17,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 18,
+      "defect": true,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 19,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 20,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 21,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 22,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 23,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 24,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 25,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 26,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 27,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 28,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 29,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 30,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 31,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 32,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 33,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 34,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    },
+    {
+      "frame": 35,
+      "defect": false,
+      "repaired": "same original walk pose restored at frame18; no interpolation claim"
+    }
+  ]
+}

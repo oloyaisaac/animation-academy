@@ -1,0 +1,74 @@
+[
+  {
+    "id": "face",
+    "cause": "An extra central eye destroys the two-eye design.",
+    "correction": "Remove only the added central shape; preserve eye spacing.",
+    "promptRevision": "Use master MIRA-01. Remove only the added central shape; preserve eye spacing. Keep viewpoint, proportion, strap and clothing unchanged. If unsupported, use the shown manual layer repair.",
+    "changedPixelsInArt": 177,
+    "observedResult": "Published B removes the deliberately inserted defect; inspect A/B and rejected alternatives yourself.",
+    "scope": "Controlled actual raster repair, not a live generative-tool result."
+  },
+  {
+    "id": "hand",
+    "cause": "A duplicated hand overlaps the correct terminal.",
+    "correction": "Remove duplicate silhouette; retain one hand per arm chain.",
+    "promptRevision": "Use master MIRA-01. Remove duplicate silhouette; retain one hand per arm chain. Keep viewpoint, proportion, strap and clothing unchanged. If unsupported, use the shown manual layer repair.",
+    "changedPixelsInArt": 274,
+    "observedResult": "Published B removes the deliberately inserted defect; inspect A/B and rejected alternatives yourself.",
+    "scope": "Controlled actual raster repair, not a live generative-tool result."
+  },
+  {
+    "id": "limb",
+    "cause": "A third arm chain branches from the torso.",
+    "correction": "Delete the surplus chain; compare two shoulders through elbows to hands.",
+    "promptRevision": "Use master MIRA-01. Delete the surplus chain; compare two shoulders through elbows to hands. Keep viewpoint, proportion, strap and clothing unchanged. If unsupported, use the shown manual layer repair.",
+    "changedPixelsInArt": 986,
+    "observedResult": "Published B removes the deliberately inserted defect; inspect A/B and rejected alternatives yourself.",
+    "scope": "Controlled actual raster repair, not a live generative-tool result."
+  },
+  {
+    "id": "clothes",
+    "cause": "Tunic hue drifts from the approved teal.",
+    "correction": "Restore master colour while keeping pose and scene light.",
+    "promptRevision": "Use master MIRA-01. Restore master colour while keeping pose and scene light. Keep viewpoint, proportion, strap and clothing unchanged. If unsupported, use the shown manual layer repair.",
+    "changedPixelsInArt": 3888,
+    "observedResult": "Published B removes the deliberately inserted defect; inspect A/B and rejected alternatives yourself.",
+    "scope": "Controlled actual raster repair, not a live generative-tool result."
+  },
+  {
+    "id": "proportion",
+    "cause": "Oversize head erases the established head/body ratio.",
+    "correction": "Restore original construction; do not fix by scaling the whole image.",
+    "promptRevision": "Use master MIRA-01. Restore original construction; do not fix by scaling the whole image. Keep viewpoint, proportion, strap and clothing unchanged. If unsupported, use the shown manual layer repair.",
+    "changedPixelsInArt": 6846,
+    "observedResult": "Published B removes the deliberately inserted defect; inspect A/B and rejected alternatives yourself.",
+    "scope": "Controlled actual raster repair, not a live generative-tool result."
+  },
+  {
+    "id": "background",
+    "cause": "A sign competes with the face and obscures the silhouette.",
+    "correction": "Remove the sign from behind the face and preserve the route warning in its real location.",
+    "promptRevision": "Use master MIRA-01. Remove the sign from behind the face and preserve the route warning in its real location. Keep viewpoint, proportion, strap and clothing unchanged. If unsupported, use the shown manual layer repair.",
+    "changedPixelsInArt": 5657,
+    "observedResult": "Published B removes the deliberately inserted defect; inspect A/B and rejected alternatives yourself.",
+    "scope": "Controlled actual raster repair, not a live generative-tool result."
+  },
+  {
+    "id": "light",
+    "cause": "A bright rectangle clips the face and disconnects it from scene light.",
+    "correction": "Remove unmotivated overlay, retain motivated soft key.",
+    "promptRevision": "Use master MIRA-01. Remove unmotivated overlay, retain motivated soft key. Keep viewpoint, proportion, strap and clothing unchanged. If unsupported, use the shown manual layer repair.",
+    "changedPixelsInArt": 3036,
+    "observedResult": "Published B removes the deliberately inserted defect; inspect A/B and rejected alternatives yourself.",
+    "scope": "Controlled actual raster repair, not a live generative-tool result."
+  },
+  {
+    "id": "object",
+    "cause": "Unrequested orange disc obstructs the hand silhouette.",
+    "correction": "Remove the disc without changing fingers or strap.",
+    "promptRevision": "Use master MIRA-01. Remove the disc without changing fingers or strap. Keep viewpoint, proportion, strap and clothing unchanged. If unsupported, use the shown manual layer repair.",
+    "changedPixelsInArt": 2025,
+    "observedResult": "Published B removes the deliberately inserted defect; inspect A/B and rejected alternatives yourself.",
+    "scope": "Controlled actual raster repair, not a live generative-tool result."
+  }
+]

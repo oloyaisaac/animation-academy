@@ -1,0 +1,122 @@
+[
+  {
+    "role": "portrait",
+    "archiveFile": "portrait.png",
+    "source": "/examples/asset-pack/mira-portrait.png",
+    "dimensions": [
+      360,
+      300
+    ],
+    "sha256": "e25e0f1f3b9e347152945442f39a1342eaf06d50ad6ef5c14904f1faab69f90c",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  },
+  {
+    "role": "full-body",
+    "archiveFile": "full-body.png",
+    "source": "/examples/character-lab/mira-01.png",
+    "dimensions": [
+      640,
+      480
+    ],
+    "sha256": "db51c8436bc479346ab1a88364e42a7f1c75ec9868eb9de245e746f6d558b33e",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  },
+  {
+    "role": "expression-happy",
+    "archiveFile": "expression-happy.png",
+    "source": "/examples/character-lab/mira-05.png",
+    "dimensions": [
+      640,
+      480
+    ],
+    "sha256": "9540efa22840f4a54602dcb669fa6b42925bece729a98426c779d771a3745911",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  },
+  {
+    "role": "expression-sad",
+    "archiveFile": "expression-sad.png",
+    "source": "/examples/character-lab/mira-09.png",
+    "dimensions": [
+      640,
+      480
+    ],
+    "sha256": "48257eb01909c4943b523dcf22cfe8695063b08c034af9aeda9f242176c0d1e9",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  },
+  {
+    "role": "expression-surprise",
+    "archiveFile": "expression-surprise.png",
+    "source": "/examples/character-lab/mira-17.png",
+    "dimensions": [
+      640,
+      480
+    ],
+    "sha256": "cc0c1449799032cfcb295971caa8c1166ecf8b4d5d5c80364477a6e2d9417588",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  },
+  {
+    "role": "pose-sit",
+    "archiveFile": "pose-sit.png",
+    "source": "/examples/asset-pack/pose-sit.png",
+    "dimensions": [
+      640,
+      480
+    ],
+    "sha256": "3787c3e63fe3c3a87505247ce70aa2d2f710eee5c2f24cae4da920406db55d82",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  },
+  {
+    "role": "pose-reach",
+    "archiveFile": "pose-reach.png",
+    "source": "/examples/asset-pack/pose-reach.png",
+    "dimensions": [
+      640,
+      480
+    ],
+    "sha256": "4cd48327bd1c0aafa67b0be30304f9cd4f10d4ee5635d1bf414905bc6c5f0a00",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  },
+  {
+    "role": "pose-dance",
+    "archiveFile": "pose-dance.png",
+    "source": "/examples/asset-pack/pose-dance.png",
+    "dimensions": [
+      640,
+      480
+    ],
+    "sha256": "9fe7ba75d319d3ff2337e82de719ae1567d96d2442f4dbb3b6490fb3396561fc",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  },
+  {
+    "role": "prop",
+    "archiveFile": "prop.png",
+    "source": "/examples/asset-pack/hat-prop.png",
+    "dimensions": [
+      320,
+      240
+    ],
+    "sha256": "637fdfd633c785f52797087f2204571c695312a3007883e4bd95d1f95fc45746",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  },
+  {
+    "role": "environment",
+    "archiveFile": "environment.png",
+    "source": "/examples/series/workshop-preview.png",
+    "dimensions": [
+      960,
+      540
+    ],
+    "sha256": "3f6a5917cc0f5cd71a9864398bdd22ae63802823e98d6e178c96559ee75cf79c",
+    "workflow": "Original local procedural drawing; poses sampled from actual rendered frames. No model/seed/account claim.",
+    "qa": "Cleared original course design, complete intended framing; schematic art, not independent artistic certification."
+  }
+]

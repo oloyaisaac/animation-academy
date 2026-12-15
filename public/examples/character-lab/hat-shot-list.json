@@ -1,0 +1,56 @@
+[
+  {
+    "shot": 1,
+    "start": 0,
+    "end": 6,
+    "purpose": "misplaced hat",
+    "axis": "Mira left / Pip right; neutral wide before changed blocking",
+    "transition": "hard cut",
+    "audio": "original synthetic pluck and quiet original airy bed"
+  },
+  {
+    "shot": 2,
+    "start": 6,
+    "end": 12,
+    "purpose": "rolling chase",
+    "axis": "Mira left / Pip right; neutral wide before changed blocking",
+    "transition": "hard cut",
+    "audio": "original synthetic pluck and quiet original airy bed"
+  },
+  {
+    "shot": 3,
+    "start": 12,
+    "end": 18,
+    "purpose": "opposite guesses",
+    "axis": "Mira left / Pip right; neutral wide before changed blocking",
+    "transition": "hard cut",
+    "audio": "original synthetic pluck and quiet original airy bed"
+  },
+  {
+    "shot": 4,
+    "start": 18,
+    "end": 24,
+    "purpose": "grand bow",
+    "axis": "Mira left / Pip right; neutral wide before changed blocking",
+    "transition": "hard cut",
+    "audio": "original synthetic pluck and quiet original airy bed"
+  },
+  {
+    "shot": 5,
+    "start": 24,
+    "end": 30,
+    "purpose": "paper surprise",
+    "axis": "Mira left / Pip right; neutral wide before changed blocking",
+    "transition": "hard cut",
+    "audio": "original synthetic pluck and quiet original airy bed"
+  },
+  {
+    "shot": 6,
+    "start": 30,
+    "end": 36,
+    "purpose": "shared stand",
+    "axis": "Mira left / Pip right; neutral wide before changed blocking",
+    "transition": "hard cut",
+    "audio": "original synthetic pluck and quiet original airy bed"
+  }
+]
