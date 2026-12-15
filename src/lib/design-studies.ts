@@ -1,3 +1,4 @@
+import { pathwayStudies } from "./pathway-studies";
 import { finishingStudies } from "./finishing-studies";
 import { audioStudies } from "./audio-studies";
 import { performanceStudies } from "./performance-studies";
@@ -24,6 +25,7 @@ export const designStudies: DesignStudy[] = [
   ...performanceStudies,
   ...audioStudies,
   ...finishingStudies,
+  ...pathwayStudies,
   {
     id: "character-construction",
     task: 7,

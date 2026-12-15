@@ -6,10 +6,11 @@ import {
   timingSummary,
 } from "../src/lib/design-studies";
 import { lessons } from "../src/lib/curriculum";
-test("tasks 07–10 have substantial differentiated studies linked to preserved lessons", () => {
-  assert.equal(new Set(designStudies.map((s) => s.id)).size, 34);
+test("tasks 07–30 retain substantial differentiated studies linked to preserved lessons", () => {
+  assert.equal(new Set(designStudies.map((s) => s.id)).size, 46);
   for (const task of [
-    7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+    7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+    28, 29, 30,
   ])
     assert.equal(designStudies.filter((s) => s.task === task).length, 2);
   for (const s of designStudies) {

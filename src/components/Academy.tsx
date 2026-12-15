@@ -5,6 +5,8 @@ import VariantLedger from "./VariantLedger";
 import MotionExplorer from "./MotionExplorer";
 import DialogueWorkbench from "./DialogueWorkbench";
 import DeliveryWorkbench from "./DeliveryWorkbench";
+import CapstoneReview from "./CapstoneReview";
+import type { CapstoneGateReview } from "@/lib/capstone-review";
 import type { DeliveryReview } from "@/lib/delivery-review";
 import type { VariantReview } from "@/lib/image-studies";
 import PromptCentre from "./PromptCentre";
@@ -98,6 +100,7 @@ import {
 import World from "./World";
 import LearningStatus from "./LearningStatus";
 import VerifiedResources from "./VerifiedResources";
+import StudyDirectory from "./StudyDirectory";
 import { learningResources } from "@/lib/resources";
 import Glossary from "./Glossary";
 import PreparationCentre from "./PreparationCentre";
@@ -1514,6 +1517,42 @@ export default function Academy({
                           />
                         );
                       })()}
+                    {(lesson.id === "day-21" || lesson.id === "day-24") &&
+                      (() => {
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === "workspace" &&
+                            r.owner === learner &&
+                            Array.isArray(r.capstoneReview) &&
+                            r.status === "Draft",
+                        );
+                        return (
+                          <CapstoneReview
+                            key={`${learner}-capstone`}
+                            records={state.records}
+                            learner={learner}
+                            initial={
+                              existing?.capstoneReview as
+                                CapstoneGateReview[] | undefined
+                            }
+                            onSave={(capstoneReview) => {
+                              putRecord(
+                                saveRecord(existing, {
+                                  kind: "workspace",
+                                  title:
+                                    "Separate short and feature pathway review",
+                                  owner: learner,
+                                  status: "Draft",
+                                  capstoneReview,
+                                  notes:
+                                    existing?.notes ??
+                                    "Household evidence index only. Inspect actual linked artifacts; short and feature gates remain separate. No professional certification or automatic production release.",
+                                }),
+                              );
+                            }}
+                          />
+                        );
+                      })()}
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
                     <h2>Let’s look a little closer</h2>
@@ -1878,6 +1917,13 @@ export default function Academy({
                         : "Research evidence draft saved in My workspace.",
                     );
                   }}
+                />
+              )}
+              {(filter === "All" || filter === "Worksheets") && (
+                <StudyDirectory
+                  lessons={lessons}
+                  search={search}
+                  onOpen={openLesson}
                 />
               )}
               <div className="resource-grid">

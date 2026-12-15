@@ -1,4 +1,8 @@
 import {
+  validateCapstoneReview,
+  type CapstoneGateReview,
+} from "../capstone-review";
+import {
   validateDeliveryReview,
   type DeliveryReview,
 } from "../delivery-review";
@@ -48,6 +52,8 @@ export function validateState(value: unknown): asserts value is AcademyState {
       r.version < 1
     )
       throw new Error("Invalid record in backup");
+    if (r.capstoneReview !== undefined)
+      validateCapstoneReview(r.capstoneReview as CapstoneGateReview[]);
     if (r.deliveryReview !== undefined)
       validateDeliveryReview(r.deliveryReview as DeliveryReview);
     if (r.identityLedger === true) {

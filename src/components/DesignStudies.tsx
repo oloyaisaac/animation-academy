@@ -73,6 +73,77 @@ export default function DesignStudies({
           </p>
         </fieldset>
       )}
+      {lessonId === "day-22" && (
+        <details>
+          <summary>Official software study sources · checked2026-12-14</summary>
+          <p>
+            <a
+              href="https://docs.krita.org/en/user_manual/animation.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Krita documentation: Animation with Krita
+            </a>{" "}
+            — planning, timeline and short-clip memory sections read; use the
+            existing Resources study for observation/exercises. Not every later
+            section was reviewed.
+          </p>
+          <p>
+            <a
+              href="https://docs.blender.org/manual/en/latest/animation/armatures/introduction.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Blender Manual: Armatures Introduction
+            </a>{" "}
+            — full public page retrieved/read: armature/rest state,
+            Object/Edit/Pose distinctions. Observe why object transforms differ
+            from bone posing. No installed rig/deformation test performed. Start
+            with a new test scene rather than replacing existing learner files.
+          </p>
+          <p>
+            Official Blender animation/keyframe and Krita onion-skin studies are
+            already in Resources. Current hardware/licence checks remain in
+            Before you start; these documentation checks are not proof your
+            machine supports a particular version. No paid application or online
+            account is required for the paper alternatives.
+          </p>
+        </details>
+      )}
+      {lessonId === "day-24" && (
+        <details>
+          <summary>Publishing verification limits · checked2026-12-14</summary>
+          <p>
+            <a
+              href="https://www.youtube.com/static?template=terms"
+              target="_blank"
+              rel="noreferrer"
+            >
+              YouTube Terms of Service
+            </a>{" "}
+            public page retrieved; opening age/guardian/content sections read.
+            The retrieved terms state13+ general use and guardian permission
+            under18, with supervised alternatives described. This does not
+            verify a specific learner account, regional account terms,
+            monetization, sponsorship or release eligibility. The course uses
+            adult-managed release planning and requires no younger account.
+          </p>
+          <p>
+            <a
+              href="https://www.tiktok.com/legal/page/row/terms-of-service/en"
+              target="_blank"
+              rel="noreferrer"
+            >
+              TikTok regional terms
+            </a>{" "}
+            retrieval failedHTTP400. Current eligibility, regional availability,
+            monetization and upload requirements are UNVERIFIED. Do not create
+            an account or upload based on this course; adult must inspect
+            applicable current terms independently. Festival requirements and
+            legal ownership advice also remain recipient/jurisdiction-specific.
+          </p>
+        </details>
+      )}
       {studies.map((s) => (
         <article key={s.id}>
           <div className="eyebrow">TASK {s.task} · PRACTICAL STUDY</div>
