@@ -53,7 +53,7 @@ test("glossary filters, saves per learner, follows related terms and opens actua
   await page.getByRole("button", { name: "Glossary", exact: true }).click();
   await glossary
     .getByRole("combobox", { name: "Glossary category" })
-    .selectOption("World-building");
+    .selectOption("Storytelling");
   await expect(
     glossary.getByRole("heading", { name: "World rule", exact: true }),
   ).toBeVisible();

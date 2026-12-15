@@ -1,8 +1,19 @@
+import {
+  validateCapstoneReview,
+  type CapstoneGateReview,
+} from "../capstone-review";
+import {
+  validateDeliveryReview,
+  type DeliveryReview,
+} from "../delivery-review";
+import { validateVariantLedger, type VariantReview } from "../image-studies";
+import { validateResourceBookmarks } from "../resources";
 import { validateGlossaryBookmarks } from "../glossary";
 import { validatePreparation, type PreparationState } from "../preparation";
 import { validateReviewHistory, type EvidenceReview } from "../learning-review";
 import type { RecordData } from "../studio";
 export type LearnerProgress = {
+  resourceBookmarks?: string[];
   glossaryBookmarks?: string[];
   preparation?: PreparationState;
   evidenceReviews?: EvidenceReview[];
@@ -41,9 +52,20 @@ export function validateState(value: unknown): asserts value is AcademyState {
       r.version < 1
     )
       throw new Error("Invalid record in backup");
+    if (r.capstoneReview !== undefined)
+      validateCapstoneReview(r.capstoneReview as CapstoneGateReview[]);
+    if (r.deliveryReview !== undefined)
+      validateDeliveryReview(r.deliveryReview as DeliveryReview);
+    if (r.identityLedger === true) {
+      if (typeof r.masterReference !== "string" || !Array.isArray(r.variants))
+        throw new Error("Invalid identity ledger");
+      validateVariantLedger(r.masterReference, r.variants as VariantReview[]);
+    }
     if (ids.has(r.id)) throw new Error("Duplicate record IDs in backup");
     ids.add(r.id);
   }
+  for (const learner of ["adult", "young"])
+    validateResourceBookmarks(s.profiles[learner].resourceBookmarks);
   for (const learner of ["adult", "young"])
     validateGlossaryBookmarks(s.profiles[learner].glossaryBookmarks);
   for (const learner of ["adult", "young"])

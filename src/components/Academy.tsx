@@ -1,4 +1,17 @@
 "use client";
+import StoryLab from "./StoryLab";
+import DesignStudies from "./DesignStudies";
+import VariantLedger from "./VariantLedger";
+import MotionExplorer from "./MotionExplorer";
+import DialogueWorkbench from "./DialogueWorkbench";
+import DeliveryWorkbench from "./DeliveryWorkbench";
+import CapstoneReview from "./CapstoneReview";
+import type { CapstoneGateReview } from "@/lib/capstone-review";
+import type { DeliveryReview } from "@/lib/delivery-review";
+import type { VariantReview } from "@/lib/image-studies";
+import PromptCentre from "./PromptCentre";
+import { designStudyNotes } from "@/lib/design-studies";
+import { storyEvidenceNotes } from "@/lib/story-lab";
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
   ArrowUpRight,
@@ -86,6 +99,9 @@ import {
 } from "@/lib/storage";
 import World from "./World";
 import LearningStatus from "./LearningStatus";
+import VerifiedResources from "./VerifiedResources";
+import StudyDirectory from "./StudyDirectory";
+import { learningResources } from "@/lib/resources";
 import Glossary from "./Glossary";
 import PreparationCentre from "./PreparationCentre";
 import type { PreparationState } from "@/lib/preparation";
@@ -107,6 +123,7 @@ import {
 import type { Catalog } from "@/lib/curriculum/catalog";
 import type { Lesson } from "@/lib/curriculum";
 type Progress = {
+  resourceBookmarks?: string[];
   glossaryBookmarks?: string[];
   preparation?: PreparationState;
   evidenceReviews?: EvidenceReview[];
@@ -1231,6 +1248,311 @@ export default function Academy({
                         </>
                       )}
                     </div>
+                    <StoryLab
+                      lessonId={lesson.id}
+                      onDraft={(study, episode) => {
+                        const kind = episode ? "episodes" : "workspace";
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === kind &&
+                            r.owner === learner &&
+                            r.storyStudy === study.id &&
+                            r.status === "Draft",
+                        );
+                        putRecord(
+                          saveRecord(existing, {
+                            kind,
+                            title: episode
+                              ? "Original pilot — screenplay draft"
+                              : `Story study: ${study.title}`,
+                            owner: learner,
+                            status: "Draft",
+                            storyStudy: study.id,
+                            lessonId: lesson.id,
+                            lesson: `Day ${lesson.day}: ${lesson.title}`,
+                            ...(episode
+                              ? {
+                                  script:
+                                    existing?.script ??
+                                    "TITLE: [Your original pilot]\n\nEXT. [LOCATION] – [TIME]\n[Write visible opening action, escalating attempts, a decisive choice and a complete ending.]",
+                                  concept: existing?.concept ?? "",
+                                  notes: storyEvidenceNotes(study),
+                                }
+                              : {
+                                  notes:
+                                    existing?.notes ??
+                                    storyEvidenceNotes(study),
+                                }),
+                          }),
+                        );
+                        notify(
+                          episode
+                            ? "Pilot draft saved in Studio Episode scripts; not approved."
+                            : "Story evidence draft saved in My workspace; add your original work.",
+                        );
+                      }}
+                    />
+                    <DesignStudies
+                      lessonId={lesson.id}
+                      onDraft={(study) => {
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === "workspace" &&
+                            r.owner === learner &&
+                            r.designStudy === study.id &&
+                            r.status === "Draft",
+                        );
+                        putRecord(
+                          saveRecord(existing, {
+                            kind: "workspace",
+                            title: `Design study: ${study.title}`,
+                            owner: learner,
+                            status: "Draft",
+                            designStudy: study.id,
+                            lessonId: lesson.id,
+                            lesson: `Day ${lesson.day}: ${lesson.title}`,
+                            notes: existing?.notes ?? designStudyNotes(study),
+                          }),
+                        );
+                        notify(
+                          cloud
+                            ? "Design evidence draft queued; check cloud save status."
+                            : "Design evidence draft saved in My workspace.",
+                        );
+                      }}
+                    />
+                    {lesson.id === "day-11" && (
+                      <PromptCentre
+                        onLesson={(id) => {
+                          const related = lessons.find((l) => l.id === id);
+                          if (related) openLesson(related.day);
+                          else
+                            notify(
+                              "Related lesson is not currently published.",
+                            );
+                        }}
+                        onDraft={(template) => {
+                          const existing = state.records.find(
+                            (r) =>
+                              r.kind === "prompts" &&
+                              r.owner === learner &&
+                              r.templateId === template.id &&
+                              r.status === "Draft",
+                          );
+                          putRecord(
+                            saveRecord(existing, {
+                              kind: "prompts",
+                              title: template.title,
+                              owner: learner,
+                              status: "Draft",
+                              templateId: template.id,
+                              category: template.category,
+                              collection: "Explained production templates",
+                              prompt: existing?.prompt ?? template.template,
+                              expected: existing?.expected ?? template.checks,
+                              result: existing?.result ?? "Untested",
+                              notes:
+                                existing?.notes ??
+                                "UNTESTED TEMPLATE. Fill placeholders and verify the actual service terms/support before adult-operated use. Paper alternatives are valid. Record baseline, one variable, actual result and revision; do not claim success without evidence.",
+                            }),
+                          );
+                          notify(
+                            cloud
+                              ? "Untested Studio template queued; check cloud save status."
+                              : "Untested template saved in Studio AI prompt library.",
+                          );
+                        }}
+                      />
+                    )}
+                    {lesson.id === "day-14" &&
+                      (() => {
+                        const ledger = state.records.find(
+                          (r) =>
+                            r.kind === "workspace" &&
+                            r.owner === learner &&
+                            r.identityLedger === true &&
+                            r.status === "Draft",
+                        );
+                        return (
+                          <VariantLedger
+                            key={`${learner}-identity`}
+                            initial={
+                              ledger?.variants as VariantReview[] | undefined
+                            }
+                            master={
+                              ledger?.masterReference as string | undefined
+                            }
+                            onSave={(masterReference, variants) => {
+                              putRecord(
+                                saveRecord(ledger, {
+                                  kind: "workspace",
+                                  title: "Twenty-variant identity review",
+                                  owner: learner,
+                                  status: "Draft",
+                                  identityLedger: true,
+                                  lessonId: lesson.id,
+                                  lesson: `Day ${lesson.day}: ${lesson.title}`,
+                                  masterReference,
+                                  variants,
+                                  notes:
+                                    ledger?.notes ??
+                                    "Household review ledger only. Output pointers and identity checks require human inspection. Preserve original files and unresolved failures.",
+                                }),
+                              );
+                            }}
+                          />
+                        );
+                      })()}
+                    {lesson.id === "day-15" && <MotionExplorer />}
+                    {lesson.id === "day-18" &&
+                      (() => {
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === "workspace" &&
+                            r.owner === learner &&
+                            r.dialogueCueSheet === true &&
+                            r.status === "Draft",
+                        );
+                        return (
+                          <DialogueWorkbench
+                            key={`${learner}-dialogue`}
+                            initial={
+                              existing
+                                ? {
+                                    text: String(existing.cueText ?? ""),
+                                    fps: Number(existing.cueFps ?? 12),
+                                  }
+                                : undefined
+                            }
+                            onSave={(cueText, cueFps) => {
+                              putRecord(
+                                saveRecord(existing, {
+                                  kind: "workspace",
+                                  title: "Manual dialogue cue sheet",
+                                  owner: learner,
+                                  status: "Draft",
+                                  lessonId: lesson.id,
+                                  lesson: `Day ${lesson.day}: ${lesson.title}`,
+                                  dialogueCueSheet: true,
+                                  cueText,
+                                  cueFps,
+                                  notes:
+                                    existing?.notes ??
+                                    "Manual listening-led cue chart. Link approved audio and actual synchronized output; no automatic audio analysis or professional approval.",
+                                }),
+                              );
+                            }}
+                            onProfile={(name) => {
+                              const profile = state.records.find(
+                                (r) =>
+                                  r.kind === "audio" &&
+                                  r.owner === learner &&
+                                  r.teachingVoice === name &&
+                                  r.status === "Draft",
+                              );
+                              putRecord(
+                                saveRecord(profile, {
+                                  kind: "audio",
+                                  title:
+                                    profile?.title ??
+                                    `${name} — original voice profile`,
+                                  owner: learner,
+                                  status: "Draft",
+                                  teachingVoice: name,
+                                  category: "Character voice",
+                                  voice: profile?.voice ?? name,
+                                  description:
+                                    profile?.description ??
+                                    "Write original personality, intention, comfortable pitch/resonance, pace, articulation, emotional range and pronunciation. Do not imitate a real person.",
+                                  consent:
+                                    profile?.consent ??
+                                    "Not recorded or cleared yet. Document performer, recording/upload/publication permissions and limits before use.",
+                                  notes:
+                                    profile?.notes ??
+                                    "TEST LINE / INTENTION:\nTAKES AND RAW FILE REFERENCES:\nCOMPARISON / REVISION:\nNo generated audio or publication approval implied.",
+                                }),
+                              );
+                              notify(
+                                cloud
+                                  ? "Voice profile draft queued; check cloud save status."
+                                  : "Voice profile draft saved in Studio Voice & audio.",
+                              );
+                            }}
+                          />
+                        );
+                      })()}
+                    {lesson.id === "day-20" &&
+                      (() => {
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === "assembly" &&
+                            r.owner === learner &&
+                            r.deliveryReview !== undefined &&
+                            r.status === "Draft",
+                        );
+                        return (
+                          <DeliveryWorkbench
+                            key={`${learner}-delivery`}
+                            initial={
+                              existing?.deliveryReview as
+                                DeliveryReview | undefined
+                            }
+                            onSave={(deliveryReview) => {
+                              putRecord(
+                                saveRecord(existing, {
+                                  kind: "assembly",
+                                  title:
+                                    existing?.title ??
+                                    "Two-format episode delivery review",
+                                  owner: learner,
+                                  status: "Draft",
+                                  editStatus: "Exported",
+                                  deliveryReview,
+                                  notes:
+                                    existing?.notes ??
+                                    "User-entered measured export metadata and QA declarations only. No media inspection, rights clearance, release approval or competency certification implied.",
+                                }),
+                              );
+                            }}
+                          />
+                        );
+                      })()}
+                    {(lesson.id === "day-21" || lesson.id === "day-24") &&
+                      (() => {
+                        const existing = state.records.find(
+                          (r) =>
+                            r.kind === "workspace" &&
+                            r.owner === learner &&
+                            Array.isArray(r.capstoneReview) &&
+                            r.status === "Draft",
+                        );
+                        return (
+                          <CapstoneReview
+                            key={`${learner}-capstone`}
+                            records={state.records}
+                            learner={learner}
+                            initial={
+                              existing?.capstoneReview as
+                                CapstoneGateReview[] | undefined
+                            }
+                            onSave={(capstoneReview) => {
+                              putRecord(
+                                saveRecord(existing, {
+                                  kind: "workspace",
+                                  title:
+                                    "Separate short and feature pathway review",
+                                  owner: learner,
+                                  status: "Draft",
+                                  capstoneReview,
+                                  notes:
+                                    existing?.notes ??
+                                    "Household evidence index only. Inspect actual linked artifacts; short and feature gates remain separate. No professional certification or automatic production release.",
+                                }),
+                              );
+                            }}
+                          />
+                        );
+                      })()}
                     <h2>The simple idea</h2>
                     <p className="large-reading">{lesson.simple}</p>
                     <h2>Let’s look a little closer</h2>
@@ -1555,6 +1877,55 @@ export default function Academy({
                 </div>
                 <SearchBox value={search} onChange={setSearch} />
               </div>
+              {(filter === "All" || filter === "Reading") && (
+                <VerifiedResources
+                  lessons={lessons}
+                  search={search}
+                  bookmarks={progress.resourceBookmarks ?? []}
+                  onBookmarks={(resourceBookmarks) =>
+                    updateProgress((p) => ({ ...p, resourceBookmarks }))
+                  }
+                  onOpen={openLesson}
+                  onPractice={(resource) => {
+                    const linked = lessons.find((l) =>
+                      resource.lessonIds.includes(l.id),
+                    );
+                    const existing = state.records.find(
+                      (r) =>
+                        r.kind === "workspace" &&
+                        r.owner === learner &&
+                        r.resourceId === resource.id &&
+                        r.status === "Draft",
+                    );
+                    putRecord(
+                      saveRecord(existing, {
+                        kind: "workspace",
+                        title: `Research: ${resource.title}`,
+                        resourceId: resource.id,
+                        owner: learner,
+                        status: "Draft",
+                        lessonId: linked?.id,
+                        lesson: linked
+                          ? `Day ${linked.day}: ${linked.title}`
+                          : "",
+                        notes: `SOURCE: ${resource.title} — ${resource.creator}\n${resource.url}\nVerification: ${resource.verified}; ${resource.scope}\n\nPURPOSE: ${resource.purpose}\nOBSERVE: ${resource.observe}\n\nADULT PRACTICE: ${resource.adult}\nYOUNGER PRACTICE: ${resource.young}\nSHARED: ${resource.shared}\n\nMY ORIGINAL OUTPUT / OBSERVATIONS:\n\nSELF-CHECK: ${resource.question}\nMY EXPLANATION:\n\nREVISION AND NEXT TEST:\n`,
+                      }),
+                    );
+                    notify(
+                      cloud
+                        ? "Research draft queued; check cloud save status."
+                        : "Research evidence draft saved in My workspace.",
+                    );
+                  }}
+                />
+              )}
+              {(filter === "All" || filter === "Worksheets") && (
+                <StudyDirectory
+                  lessons={lessons}
+                  search={search}
+                  onOpen={openLesson}
+                />
+              )}
               <div className="resource-grid">
                 {(filter === "All" || filter === "Videos") &&
                   videos
@@ -1588,6 +1959,24 @@ export default function Academy({
                           <span className="caption">{v.creator}</span>
                           <p>{v.reason}</p>
                           <p className="caption">{v.observe}</p>
+                          {lessons
+                            .filter((l) => l.video === v.id)
+                            .map((l) => (
+                              <button
+                                key={l.id}
+                                className="text-link"
+                                onClick={() => openLesson(l.day)}
+                              >
+                                {l.title}
+                              </button>
+                            ))}
+                          <p className="caption">
+                            Public title, creator, duration and chapters
+                            rechecked 2026-12-14. Regional playback and viewing
+                            without an account are not guaranteed. Study the
+                            method using original drawings; viewing alone does
+                            not demonstrate skill.
+                          </p>
                           <a
                             className="text-link"
                             href={v.url}
@@ -1605,6 +1994,9 @@ export default function Academy({
                     ))}
                 {(filter === "All" || filter === "Reading") &&
                   tools
+                    .filter(
+                      (t) => !learningResources.some((r) => r.url === t.source),
+                    )
                     .filter((t) =>
                       t.name.toLowerCase().includes(search.toLowerCase()),
                     )
@@ -1619,6 +2011,26 @@ export default function Academy({
                         <Tag tone="green">OFFICIAL DOCUMENTATION</Tag>
                         <h3>{t.name} guide</h3>
                         <p>{t.description}</p>
+                        <p className="caption">
+                          Tool source check recorded {t.verified}; account,
+                          rights and region limits remain as described in
+                          Research & tools.
+                        </p>
+                        {lessons
+                          .filter(
+                            (l) =>
+                              l.reading === t.source ||
+                              (t.name === "Blender" && l.id === "day-22"),
+                          )
+                          .map((l) => (
+                            <button
+                              key={l.id}
+                              className="text-link"
+                              onClick={() => openLesson(l.day)}
+                            >
+                              {l.title}
+                            </button>
+                          ))}
                         <a
                           className="text-link"
                           href={t.source}

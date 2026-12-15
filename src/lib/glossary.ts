@@ -2,24 +2,48 @@ import { glossaryDetails } from "./glossary-details";
 import type { Lesson } from "./curriculum";
 export const glossaryCategories = [
   "Animation fundamentals",
-  "Timing & spacing",
-  "Drawing & design",
-  "Story & screenplay",
+  "Movement and physics",
+  "Character design",
+  "Storytelling",
+  "Storyboarding",
+  "Cinematography",
+  "Background art",
+  "AI prompting",
+  "Image generation",
+  "Video generation",
   "Character acting",
-  "Backgrounds",
-  "World-building",
-  "Storyboards & camera",
-  "Prompt engineering",
-  "AI images",
-  "Character consistency",
-  "Motion & cycles",
-  "Voice & dialogue",
+  "Audio",
   "Lip-sync",
-  "Sound & music",
-  "AI video",
-  "Editing & finishing",
-  "Production & business",
+  "Editing",
+  "2D animation",
+  "3D animation",
+  "Production",
+  "Film business",
 ] as const;
+// Existing authored entries use editorial topic indices. Adapt their category without changing term IDs or bookmarks.
+function categoryFor(index: number, term: string) {
+  const overrides: Record<string, number> = {
+    Storyboard: 4,
+    Animatic: 4,
+    "Cut-out": 14,
+    "Onion skin": 14,
+    "Pose-to-pose": 14,
+    "Straight-ahead": 14,
+    CGI: 15,
+    Rig: 15,
+    Rendering: 15,
+    Texture: 15,
+    "Brand identity": 17,
+    Licence: 17,
+    "Rights ledger": 17,
+    "Chain of title": 17,
+    Distribution: 17,
+    "Content calendar": 17,
+    Engagement: 17,
+  };
+  const mapped = [0, 1, 2, 3, 10, 6, 3, 5, 7, 8, 2, 1, 11, 12, 11, 9, 13, 16];
+  return glossaryCategories[overrides[term] ?? mapped[index] ?? 0];
+}
 export type GlossaryEntry = {
   id: string;
   term: string;
@@ -208,13 +232,13 @@ export function buildGlossary(lessons: Lesson[]): GlossaryEntry[] {
         simple: term.definition,
         detail: `Lesson context — ${lesson.simple}`,
         example: `Practice this idea in “${lesson.assignment}”. Compare two attempts and explain which observation supports your choice.`,
-        category:
-          glossaryCategories[
-            [
-              0, 0, 0, 3, 3, 3, 2, 10, 7, 7, 8, 5, 10, 10, 15, 15, 4, 12, 16,
-              16, 17, 17, 17, 17,
-            ][lesson.day - 1] ?? 0
-          ],
+        category: categoryFor(
+          [
+            0, 0, 0, 3, 3, 3, 2, 10, 7, 7, 8, 5, 10, 10, 15, 15, 4, 12, 16, 16,
+            17, 17, 17, 17,
+          ][lesson.day - 1] ?? 0,
+          term.term,
+        ),
         lessonIds: [lesson.id],
         related: lesson.terms
           .filter((t) => t.term !== term.term)
@@ -232,7 +256,7 @@ export function buildGlossary(lessons: Lesson[]): GlossaryEntry[] {
       simple: previous?.simple ?? simple,
       detail,
       example,
-      category: glossaryCategories[category],
+      category: categoryFor(category, term),
       lessonIds: Array.from(
         new Set([
           ...(previous?.lessonIds ?? []),
@@ -255,7 +279,7 @@ export function buildGlossary(lessons: Lesson[]): GlossaryEntry[] {
       Object.assign(entry, {
         detail,
         example,
-        category: glossaryCategories[category],
+        category: categoryFor(category, term),
         authoredDetail: true,
       });
   }
