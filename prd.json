@@ -1795,6 +1795,71 @@
       "remaining": [
         "Reviewed email-only deployment; real owner email delivery/callback/session/original-data acceptance."
       ]
+    },
+    {
+      "id": "DAILY-EXP-01",
+      "description": "Audit all rendered study-day coverage and preserve curriculum/history identities",
+      "priority": "P0",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Inventory 30 core and 50 advanced days without double counting six workshops",
+        "Identify generic scenario/exercise/media gaps and distinguish structural inventory from deep review"
+      ],
+      "testing_requirements": [
+        "docs/DAILY_LESSON_EXPANSION.md inventory; no identity/order or learner-state changes"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "DAILY-EXP-02",
+      "description": "Expand frames, bounce and gravity lessons with additive beginner packs",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Three substantive beginner packs with demonstrations, worked cases, vocabulary and distinct constrained scenarios",
+        "Each has two page-verified relevant video selections, five concrete exercises and five understanding questions",
+        "Render notes/media; keep stable work targets and withheld scenario feedback"
+      ],
+      "testing_requirements": [
+        "133 unit/integration tests pass; typecheck/build pass; five targeted mobile browser tests pass"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "DAILY-EXP-03",
+      "description": "Publish and verify first beginner batch in hosted private curriculum",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Review atomic v4-based draft/publication artifact against actual current revisions",
+        "Publish only after conflict review; verify private deployed lesson display and preserved learner histories"
+      ],
+      "testing_requirements": [
+        "Local PGlite draft/publication/authenticated retrieval PASS; hosted execution/deployment NOT performed"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "DAILY-EXP-04",
+      "description": "Expand remaining 77 catalog days, all revision scenarios and weekly progression",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Complete deep review and substantive unique teaching for all remaining 27 core and 50 advanced days",
+        "Verify two relevant videos for each remaining day; report unavailable media gaps explicitly",
+        "Author distinct independent scenarios including dynamically assigned revision days",
+        "Improve progressive weekly projects and weakness-based revision without automatic mastery"
+      ],
+      "testing_requirements": [
+        "Open: exact pending IDs and limits recorded in docs/DAILY_LESSON_EXPANSION.md"
+      ],
+      "status": "in_progress"
     }
   ],
   "delivery_status": "prior_30_authored_deliverables_accepted_daily_system_enhancement_in_progress",

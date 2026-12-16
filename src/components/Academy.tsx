@@ -1,4 +1,5 @@
 "use client";
+import { BeginnerTeaching, BeginnerVideos } from "./BeginnerTeaching";
 import StoryLab from "./StoryLab";
 import WorkedCaseStudies from "./WorkedCaseStudies";
 import WorkedExamples from "./WorkedExamples";
@@ -1806,6 +1807,9 @@ export default function Academy({
                         />
                       )}
                       {lesson.supplements && <WorkedExamples />}
+                      {lesson.beginner && (
+                        <BeginnerTeaching pack={lesson.beginner} />
+                      )}
                       <h2>The simple idea</h2>
                       <p className="large-reading">{lesson.simple}</p>
                       <h2>Let’s look a little closer</h2>
@@ -1916,7 +1920,9 @@ export default function Academy({
                         </div>
                       </div>
                       <h2>Watch & explore</h2>
-                      {lesson.video ? (
+                      {lesson.beginner ? (
+                        <BeginnerVideos pack={lesson.beginner} />
+                      ) : lesson.video ? (
                         <>
                           <p>
                             Use selected sections within the 20-minute

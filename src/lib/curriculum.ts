@@ -1,3 +1,4 @@
+import { beginnerLessons, type BeginnerLesson } from "./curriculum/beginner";
 import type { Supplements } from "./curriculum/supplements";
 import { foundationWorkshops } from "./foundation-workshops";
 export const stages = [
@@ -435,6 +436,7 @@ const introductoryLessons = units.map((u, i) => ({
 }));
 export type Workshop = (typeof foundationWorkshops)[number];
 export type Lesson = (typeof introductoryLessons)[number] & {
+  beginner?: BeginnerLesson;
   workshop?: Workshop;
   supplements?: Supplements;
 };
@@ -464,6 +466,12 @@ export const recommendedLessonIds = [
 export const recommendedLessons = recommendedLessonIds.map((id) =>
   lessons.find((l) => l.id === id)!,
 );
+for (const lesson of lessons) {
+  const pack = beginnerLessons[lesson.id];
+  if (pack) {
+    lesson.beginner = pack;
+  }
+}
 for (let i = 0; i < recommendedLessons.length; i++)
   recommendedLessons[i].next = recommendedLessons[i + 1]?.id || null;
 export const videos = [

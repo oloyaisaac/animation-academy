@@ -9,6 +9,8 @@ export function advancedDayLesson(
   const glossary = buildGlossary([parent]);
   return {
     ...parent,
+    // An advanced day must not inherit an unrelated parent teaching pack.
+    beginner: undefined,
     title: study.title,
     simple: study.teach
       .split(/(?<=[.!?])\s/)

@@ -1,3 +1,4 @@
+import { validateBeginner } from "./beginner";
 import { validateSupplements } from "./supplements";
 import type { Lesson, stages as authoredStages } from "../curriculum";
 export type Stage = (typeof authoredStages)[number];
@@ -109,6 +110,7 @@ export function validateCatalog(value: unknown): asserts value is Catalog {
       (l.video !== null && !/^[A-Za-z0-9_-]{11}$/.test(l.video))
     )
       throw new Error(`Incomplete lesson content: ${l.id}`);
+    if (l.beginner !== undefined) validateBeginner(l.beginner);
     if (l.supplements !== undefined) validateSupplements(l.supplements, l.id);
     const w = l.workshop;
     if (

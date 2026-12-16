@@ -116,6 +116,13 @@ export type WorkBrief = {
   model: string;
 };
 export function exerciseBriefs(l: Lesson): WorkBrief[] {
+  if (l.beginner)
+    return l.beginner.exercises.map((e, i) => ({
+      ...e,
+      kind: "exercise",
+      target: `exercise-${i + 1}`,
+      prompt: `${e.prompt} Materials: ${e.materials.join("; ")}. Common mistakes: ${e.mistakes.join("; ")}`,
+    }));
   const actions = [
     [
       "Observe and annotate",
@@ -169,6 +176,13 @@ export function exerciseBriefs(l: Lesson): WorkBrief[] {
   }));
 }
 export function scenarioBrief(l: Lesson): WorkBrief {
+  if (l.beginner)
+    return {
+      ...l.beginner.scenario,
+      kind: "scenario",
+      target: "scenario",
+      minutes: 10,
+    };
   return {
     kind: "scenario",
     target: "scenario",
@@ -190,6 +204,13 @@ export function scenarioBrief(l: Lesson): WorkBrief {
   };
 }
 export function sharedBrief(l: Lesson): WorkBrief {
+  if (l.beginner)
+    return {
+      ...l.beginner.shared,
+      kind: "shared",
+      target: "shared",
+      minutes: 10,
+    };
   return {
     kind: "shared",
     target: "shared",
@@ -217,6 +238,13 @@ export function weeklyBrief(l: Lesson, order: Lesson[]): WorkBrief {
     order.findIndex((x) => x.id === l.id),
   );
   const week = Math.floor(index / 5) + 1;
+  if (l.beginner?.project)
+    return {
+      ...l.beginner.project,
+      kind: "weekly",
+      target: `week-${week}`,
+      minutes: 60,
+    };
   const group = order.slice((week - 1) * 5, week * 5);
   return {
     kind: "weekly",
