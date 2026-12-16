@@ -2023,5 +2023,15 @@
     "full_audiovisual_review": "pending_full_watch",
     "uganda_playback": "not_tested",
     "review_handoff": "docs/review/README.md"
+  },
+  "beginner_final_regression": {
+    "full_browser_passed": 59,
+    "duration": "6.5 minutes",
+    "environment": "local production-mode latest functional build on port3009",
+    "pr14": "merged by owner",
+    "merge_commit": "a1073a1c6c47a1bacb8d382f10d0f8158931583c",
+    "formal_github_reviews": 0,
+    "fresh_hosted_browser_session": "pending owner-operated check",
+    "human_and_regional_checks": "pending external participation"
   }
 }
