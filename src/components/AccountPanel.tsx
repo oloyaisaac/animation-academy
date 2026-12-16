@@ -56,10 +56,6 @@ export default function AccountPanel({
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
-      if (action === "linkGoogle" && d.url) {
-        window.location.assign(d.url);
-        return;
-      }
       setMessage(d.message);
       if (action === "profile" || action === "learner")
         setDraft((v) => ({ ...v, [track || "profile"]: "" }));
@@ -157,13 +153,7 @@ export default function AccountPanel({
         <p role="status">{message}</p>
         <nav className="auth-links">
           <Link href="/app">Return to Academy</Link>
-          <button
-            className="btn outline"
-            disabled={busy}
-            onClick={() => void action("linkGoogle")}
-          >
-            Connect Google to this account
-          </button>
+
           <button
             className="btn outline"
             disabled={busy}

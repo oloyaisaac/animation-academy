@@ -164,3 +164,48 @@ test("MOCK expired session refresh succeeds; invalid refresh never authenticates
   assert.equal(result.data.user, null);
   assert.equal(refreshes, 2);
 });
+
+test("MOCK email link sends PKCE challenge and cannot create a replacement user", async () => {
+  const jar = new Map<string, string>();
+  let sent = false;
+  const db = createServerClient(
+    "https://mock-project.supabase.co",
+    "test-public-key",
+    {
+      cookies: {
+        getAll: () => [...jar].map(([name, value]) => ({ name, value })),
+        setAll: (items) => {
+          for (const i of items) jar.set(i.name, i.value);
+        },
+      },
+      global: {
+        fetch: async (input, init) => {
+          assert.match(String(input), /\/otp\?/);
+          const url = new URL(String(input));
+          assert.equal(
+            url.searchParams.get("redirect_to"),
+            "https://academy.example.invalid/auth/callback",
+          );
+          const body = JSON.parse(String(init?.body));
+          assert.equal(body.email, "owner@example.invalid");
+          assert.equal(body.create_user, false);
+          assert.ok(body.code_challenge);
+          assert.equal(body.code_challenge_method, "s256");
+          assert.equal("password" in body, false);
+          sent = true;
+          return Response.json({});
+        },
+      },
+    },
+  );
+  const result = await db.auth.signInWithOtp({
+    email: "owner@example.invalid",
+    options: {
+      shouldCreateUser: false,
+      emailRedirectTo: "https://academy.example.invalid/auth/callback",
+    },
+  });
+  assert.equal(result.error, null);
+  assert.ok(sent);
+  assert.ok([...jar.keys()].some((k) => k.includes("code-verifier")));
+});

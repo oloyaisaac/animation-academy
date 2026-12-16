@@ -1,3 +1,13 @@
+## Email links selected instead of Google — current rollout decision
+
+Owner chose the passwordless email alternative. Email address + “Email me a sign-in link” is now the primary entry, not hidden under an existing-account disclosure. Removed Google entry/linking actions from UI/API; no Google Cloud/billing/provider configuration is required. Public root remains device-only Academy, private routes/RLS/readiness/AI checks unchanged. Existing users only (`shouldCreateUser:false`): no replacement identities, account merges, DB migrations or data/configuration changes. New user enrolment is intentionally not implemented or implied.
+
+130unit/integration + typecheck/build PASS; targeted11auth/draftbrowserPASS. New mocked real-SDK email OTP contract verifies PKCE, callback URL, create_user=false and no password; existing mock exchange/restore/refresh/signout coverage retained. Earlier full59browserPASS applies to preceding Google-entry runtime, not this final email-only delta. No lint script exists. No real email sent or session claimed in this increment. PR12 was externally merged; email-only follow-up requires its own reviewed release. Live delivery, exact Supabase redirect allowlist/email template, existing owner UUID/session persistence and production acceptance remain OPEN. Supabase email capability was previously verified enabled, not delivery. Preserve existing SMTP/confirmation/security settings; don't buy services or paste credentials into chat.
+
+Owner acceptance after deployment: /login → existing account email → Email me a sign-in link → open newest email link in SAME browser. Check spam and avoid repeated sends due to provider rate limits. A generic “if account…” message is not delivery proof. Verify original learner work/account, refresh and sign-out. If callback/identity differs or work seems missing, stop; do not recreate/merge/import accounts. If delivery fails, diagnose sanitized error/configuration; do not claim unlimited/free email or disable verification. Local port3007 preview is available, but cross-origin development callback must be explicitly allowlisted before a live email test. Don't test from localhost on a remote user's machine.
+
+This decision supersedes Google-required rollout instructions below; historical implementation/test records are retained, not rewritten as email-live proof.
+
 # Passwordless entry and public learning
 
 ## Status and investigation

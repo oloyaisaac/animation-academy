@@ -7,7 +7,7 @@ export default function Page() {
       <aside className="notice" aria-label="Local learning mode">
         Learning without an account · Progress and files stay in this browser,
         not synced or backed up.{" "}
-        <a href="/login">Continue with Google for private cloud work</a>
+        <a href="/login">Sign in by email for private cloud work</a>
       </aside>
       <Academy />
     </>

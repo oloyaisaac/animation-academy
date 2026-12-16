@@ -46,3 +46,7 @@ BRAIN-02 (2026-12-14): implement persisted per-item Brain scheduling by guardian
 ## Passwordless public entry directive
 
 The owner now requests no application-specific passwords. Public authored lessons/resources and browser-local practice must be available without login, clearly labelled device-only. Keep real Supabase Google OAuth for account-owned cloud state, private Studio/files and AI; retain origin/session/RLS/readiness protections. Preserve existing user UUIDs and all learner/production records. Use authenticated provider identity linking or existing-account-only email links for recovery, never email-based SQL merges or automatic cloud import. No live OAuth completion claim before provider configuration, deployed callback/session/ownership verification. AUTH-02 and docs/PASSWORDLESS_AUTH.md track implementation and external blockers separately from historical auth stories.
+
+## Owner-selected email alternative
+
+Owner chose email sign-in links instead of Google setup. Make existing-account magic links primary; no app password, Google Cloud or billing required. Keep public learning/local progress, private cloud identity/RLS and original account UUID intact. Do not enable new-account creation or merge accounts implicitly. Delivery, callback/session and original-data acceptance remain required before declaring live completion.

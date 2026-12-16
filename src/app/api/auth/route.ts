@@ -26,46 +26,7 @@ export async function POST(request: Request) {
     const origin = new URL(request.headers.get("origin")!).origin;
     let error;
     let message = "";
-    if (action === "google" || action === "linkGoogle") {
-      // Public provider capability metadata only; never fetch dashboard secrets.
-      let googleEnabled = false;
-      try {
-        const settings = await fetch(
-          `${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`,
-          {
-            headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY! },
-            cache: "no-store",
-            signal: AbortSignal.timeout(5000),
-          },
-        );
-        googleEnabled =
-          settings.ok && (await settings.json()).external?.google === true;
-      } catch {
-        /* Fail closed with a recoverable message, not a broken broker page. */
-      }
-      if (!googleEnabled)
-        throw new Error(
-          "Google sign-in is not available yet. Continue learning without signing in, or use an existing-account email link. The owner must enable Google in Supabase.",
-        );
-      const options = {
-        redirectTo: `${origin}/auth/callback`,
-        skipBrowserRedirect: true,
-        queryParams: { prompt: "select_account" },
-      };
-      if (action === "linkGoogle") await authenticated();
-      const result =
-        action === "linkGoogle"
-          ? await db.auth.linkIdentity({ provider: "google", options })
-          : await db.auth.signInWithOAuth({ provider: "google", options });
-      if (result.error || !result.data.url)
-        throw new Error(
-          "Google sign-in is unavailable. Please retry or contact the owner to check Google provider configuration.",
-        );
-      return Response.json(
-        { url: result.data.url },
-        { headers: { "Cache-Control": "no-store" } },
-      );
-    } else if (action === "magiclink") {
+    if (action === "magiclink") {
       if (
         typeof email !== "string" ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||

@@ -17,9 +17,8 @@ test("public hosted entry renders local Academy without private cloud transport;
 test("passwordless auth retains owner identity, origin checks, PKCE callback and existing-account-only email recovery", () => {
   const route = readFileSync("src/app/api/auth/route.ts", "utf8");
   assert.match(route, /assertWrite\(request\)/);
-  assert.match(route, /signInWithOAuth/);
-  assert.match(route, /linkIdentity/);
-  assert.match(route, /action === "linkGoogle"\) await authenticated/);
+  assert.match(route, /signInWithOtp/);
+  assert.doesNotMatch(route, /signInWithOAuth|linkIdentity/);
   assert.match(route, /shouldCreateUser: false/);
   assert.doesNotMatch(
     route,
