@@ -24,7 +24,8 @@ export function BeginnerTeaching({ pack }: { pack: BeginnerLesson }) {
         <article key={c.title}>
           <h3>{c.title}</h3>
           <p>
-            <strong>Meaning:</strong> {c.definition} {c.plain}
+            <strong>Meaning:</strong> {c.definition}{" "}
+            {c.plain !== c.definition ? c.plain : ""}
           </p>
           <p>
             <strong>Why it matters:</strong> {c.purpose}
@@ -111,36 +112,43 @@ export function BeginnerVideos({ pack }: { pack: BeginnerLesson }) {
   return (
     <div aria-label="Verified daily video selections">
       <p>
-        Two topic-specific selections. Pause to predict, then do the watch task.
-        Links are optional: the paper demonstration above is complete without
-        streaming. An adult can supervise viewing; no learner account is
+        Topic-specific video selections. Pause to predict, then do the watch
+        task. Links are optional: the paper demonstration above is complete
+        without streaming. An adult can supervise viewing; no learner account is
         required.
       </p>
+      {pack.videoGaps?.map((gap) => (
+        <p className="notice" key={gap}>
+          {gap}
+        </p>
+      ))}
       {pack.videos.map((v) => (
         <article key={v.id}>
           <h3>{v.title}</h3>
           <p>
             {v.creator} · {v.duration} · Page checked {v.verified}
           </p>
-          <details>
-            <summary>Load embedded video: {v.title}</summary>
-            <div className="video-embed">
-              <iframe
-                title={v.title}
-                src={`https://www.youtube-nocookie.com/embed/${v.id}`}
-                loading="lazy"
-                allowFullScreen
-                sandbox="allow-scripts allow-same-origin allow-presentation"
-              />
-            </div>
-          </details>
+          {/^[A-Za-z0-9_-]{11}$/.test(v.id) && (
+            <details>
+              <summary>Load embedded video: {v.title}</summary>
+              <div className="video-embed">
+                <iframe
+                  title={v.title}
+                  src={`https://www.youtube-nocookie.com/embed/${v.id}`}
+                  loading="lazy"
+                  allowFullScreen
+                  sandbox="allow-scripts allow-same-origin allow-presentation"
+                />
+              </div>
+            </details>
+          )}
           <a
             className="resource-link"
             href={v.url}
             target="_blank"
             rel="noreferrer"
           >
-            Open {v.title} on YouTube
+            Open {v.title} on its host
           </a>
           <p>
             <strong>Watch for:</strong> {v.observe}

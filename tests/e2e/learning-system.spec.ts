@@ -23,14 +23,14 @@ test("daily evidence workflow submits five exercises, reviews actual weakness, s
     classroom.getByRole("heading", { name: "One independent adult scenario" }),
   ).toBeVisible();
   const names = [
-    "Observe and annotate",
-    "Build a small first pass",
-    "Compare one variable",
-    "Diagnose and repair",
-    "Transfer and hand off",
-    "Production desk challenge",
-    "Two creators, one reviewable decision",
-    "Week 1: original production study",
+    "Read the strip",
+    "Build a steady crossing",
+    "Change duration, not drawings",
+    "Repair an unexplained jump",
+    "Transfer to an original messenger",
+    "The notice disappears before it can be read",
+    "One dot, two intentions",
+    "A readable depot greeting",
   ];
   for (let i = 0; i < names.length; i++) {
     const card = classroom
@@ -83,8 +83,18 @@ test("daily evidence workflow submits five exercises, reviews actual weakness, s
     }
     await card.locator(":scope > summary").click();
   }
+  await classroom
+    .locator("details.prerequisite")
+    .filter({
+      has: page
+        .locator("summary")
+        .filter({ hasText: "Independent repair challenge:" }),
+    })
+    .first()
+    .locator(":scope > summary")
+    .click();
   await expect(
-    classroom.getByText(/Planned correction — no new topic/),
+    classroom.getByText(/Weakest reviewed criterion:/),
   ).toBeVisible();
   await classroom
     .getByLabel("What will you revise next, and why?", { exact: true })

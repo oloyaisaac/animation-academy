@@ -1,3 +1,118 @@
+# Full-course continuation — current implementation evidence
+
+This section supersedes the historical batch01 counts below; the original audit remains preserved.
+
+## Delivered locally
+
+- 80/80 study days have connected beginner packs: 30 stable core IDs and 50 independently scoped advanced studies. Remaining unexpanded packs: 0. All 80 passed schema, question/exercise, distinct scenario and server-render checks. This is not a claim of 80 independent human editorial sign-offs: the original three received deeper manual review; the remaining 77 were authored and programmatically checked, with shared prerequisite explanations retained where appropriate.
+- 400 progressive exercises; 400 daily questions (240 authored reasoning questions plus 160 retained recall/vocabulary questions); 80 daily constrained scenarios; 80 shared tasks; introductions, concepts, vocabulary, demonstrations, poor/improved examples, reflection/checklists and repair guidance throughout.
+- 80 distinct study-specific revision situations now incorporate the actual saved minimum-rated criterion, reviewer observation and prior reasoning. Captured source target/rubric remain unchanged. These are not infinitely unique future sessions: repeating a study can reuse its situation, contextualised by a different saved weakness. Revision sessions reuse the study's two topic videos; no separate revision-only video pair is claimed.
+- 16 multi-session original garden-depot cartoon project blocks, each combining five sequential studies, with objectives, materials, numbered production steps, output, handoff and assessment. Projects repeat intentionally across their contributing days; they are not 80 different weekly productions.
+- 160 video placements across 27 distinct source URLs, two different relevant selections per study; zero declared missing-pair exceptions. Detailed placement titles/creators/durations/watch tasks/caveats in the pack JSON; durable authoring/media registry under `content/beginner-authoring/`. Verification means retrieved public metadata and available transcript/description/host summary, not full audiovisual, regional streaming, caption or installed-software verification. Long/advanced videos have selective watch tasks and offline beginner routes. Khan links use the actual host page, never invented embeds. Reused principles videos have task-specific observation prompts. No paid purchase or younger account required.
+
+## Preservation and publication
+
+`content/beginner-lessons-02.json` adds the 77 packs; `content/beginner-programme.json` supplies revision/project progression. Immutable cloning avoids altering imported historical batch01 objects. Advanced packs attach through published study payloads rather than inheriting unrelated parent teaching. Existing completion/history/Studio/auth/provider data are not reset or automatically awarded.
+
+`npx tsx scripts/beginner-course.ts` builds `content/curriculum-v6-beginner-course.json` and `content/beginner-course.sql`. The SQL requires the exact v5 batch01 baseline, locks/checks all editorial rows, appends 30 revisions (including 50 nested study packs) atomically and rejects drift/replay. No learner-table statements. Historical seeds/catalogs remain unchanged. Local PGlite execution and authenticated catalog delivery round-trip tested with unchanged learner fixtures. **NOT applied to hosted Supabase; not a deployment claim.** Reconcile actual hosted baseline before any trusted publication; do not force-reset editorial rows.
+
+Model answers require an attempt matching the current prompt and rubric; old attempts remain reviewable without unlocking a newly changed production problem. Submission IDs/targets and saved evidence remain intact.
+
+## Verification
+
+137/137 unit/integration tests; TypeScript and production build PASS. Six targeted browser tests PASS against the production build on port3009: opening three packs on mobile, five-question gating/history/profile isolation, eight evidence-backed practical submissions and weakness review/revision, Brain, younger restrictions, advanced capstone directory/rendering. All 80 packs also server-rendered in tests. Not a full browser suite or every-day interactive human review. Earlier browser failures were stale generic exercise titles and closed revision details; updated assertions to actual authored briefs and explicitly opened the revision card, without removing gating/submission/history checks.
+
+Limits: no hosted release, new signed-in production persistence test, independent pedagogical acceptance, complete audiovisual review, or execution of each software demonstration. These are not disguised as completed verification. Watching/checklists remain distinct from practice, competency and mastery.
+
+## Per-day implementation ledger
+
+| Study key | Teaching / 5 exercises / 5 questions | Videos | Daily + revision scenario |
+|---|---|---|---|
+| `day-1` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-2` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `foundation-weight` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `foundation-pendulum` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `foundation-jump` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `foundation-overlap` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `foundation-staging` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `foundation-walk` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-3` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-4` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-5` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-6` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-7` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-8` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-9` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-10` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-11` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-12` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-13` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-14` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-15` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-16` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-17` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-18` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-19` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-20` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-21` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-22` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-23` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `day-24` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `causal-concepts` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `world-rules` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `scene-turns` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `structure-scale` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `pilot-draft` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `character-construction` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `emotion-language` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `character-performance` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `boards-camera` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `boards-animatic` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `image-production` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `image-refinement` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `environment-space` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `environment-light` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `world-continuity` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `identity-master` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `identity-review` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `image-diagnosis` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `movement-mechanics` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `movement-cycles` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `cartoon-action` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `emotion-timing` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `motion-direction` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `video-plan` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `temporal-diagnosis` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `cartoon-chase` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `motion-multishot` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `video-selection` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `voice-profiles` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `voice-recording` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `lip-sync-chart` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `lip-sync-repair` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `sound-palette` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `sound-mix` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `editing-assembly` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `editing-finish` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `delivery-reframe` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `delivery-package` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `feature-post` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `pipeline-handoffs` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `pipeline-restore` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `feature-development` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `feature-preproduction` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `feature-production` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `feature-pathway` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `krita-progression` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `blender-progression` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `business-rights` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `business-release` | Connected; schema/render checked | 2 placements | Authored, distinct |
+| `short-capstone` | Connected; schema/render checked | 2 placements | Authored, distinct |
+
+---
+
+## Historical batch01 record
+
 # Daily lesson expansion — batch 01 audit and evidence
 
 Recorded 2026-12-14. This is an incremental implementation, **not completion of the full request**.

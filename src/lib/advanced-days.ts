@@ -10,7 +10,7 @@ export function advancedDayLesson(
   return {
     ...parent,
     // An advanced day must not inherit an unrelated parent teaching pack.
-    beginner: undefined,
+    beginner: study.beginner,
     title: study.title,
     simple: study.teach
       .split(/(?<=[.!?])\s/)

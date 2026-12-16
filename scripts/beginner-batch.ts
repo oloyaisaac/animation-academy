@@ -1,6 +1,8 @@
 /** Additive editorial artifact. Does not connect to or mutate a hosted database. */
 import { readFileSync, writeFileSync } from "node:fs";
-import { beginnerLessons } from "../src/lib/curriculum/beginner";
+import first from "../content/beginner-lessons-01.json";
+import type { BeginnerLesson } from "../src/lib/curriculum/beginner";
+const beginnerLessons = first as Record<string, BeginnerLesson>;
 import { type Catalog, validateCatalog } from "../src/lib/curriculum/catalog";
 import { draftSQL } from "../src/lib/curriculum/editorial";
 const base = JSON.parse(

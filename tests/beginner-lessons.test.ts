@@ -1,3 +1,4 @@
+import firstBatch from "../content/beginner-lessons-01.json";
 import { createElement } from "react";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -25,13 +26,13 @@ import {
 import { publishedCurriculumResponse } from "../src/lib/curriculum/delivery";
 
 test("batch01 has three substantive, distinct packs and stable question/work targets", () => {
-  assert.deepEqual(Object.keys(beginnerLessons), [
+  assert.deepEqual(Object.keys(firstBatch), [
     "day-1",
     "day-2",
     "foundation-weight",
   ]);
   const scenarios = new Set<string>();
-  for (const l of lessons.filter((l) => l.beginner)) {
+  for (const l of lessons.filter((l) => l.id in firstBatch)) {
     const p = l.beginner!;
     validateBeginner(p);
     assert.ok(JSON.stringify(p).split(/\s+/).length > 1600);
@@ -83,7 +84,7 @@ test("batch01 has three substantive, distinct packs and stable question/work tar
       { ...entry.parent, beginner: beginnerLessons["day-1"] },
       entry.study,
     ).beginner,
-    undefined,
+    entry.study.beginner,
   );
 });
 
@@ -146,8 +147,11 @@ test("atomic editorial SQL stores and serves beginner packs through Postgres wit
       const next = catalog.lessons.find((l: any) => l.id === row.id);
       const { beginner, ...legacy } = next;
       assert.deepEqual(legacy, row.content);
-      if (beginnerLessons[row.id])
-        assert.deepEqual(beginner, beginnerLessons[row.id]);
+      if (row.id in firstBatch)
+        assert.deepEqual(
+          beginner,
+          firstBatch[row.id as keyof typeof firstBatch],
+        );
       else assert.equal(beginner, undefined);
     }
     await db.exec("reset role");

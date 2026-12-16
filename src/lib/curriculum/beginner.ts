@@ -1,4 +1,7 @@
-import content from "../../../content/beginner-lessons-01.json";
+import first from "../../../content/beginner-lessons-01.json";
+import remaining from "../../../content/beginner-lessons-02.json";
+import programme from "../../../content/beginner-programme.json";
+const content = structuredClone({ ...first, ...remaining });
 
 export type BeginnerConcept = {
   title: string;
@@ -39,6 +42,8 @@ export type BeginnerLesson = {
   };
   worked: { title: string; poor: string; improved: string; why: string }[];
   vocabulary: { term: string; definition: string; example: string }[];
+  videoGaps?: string[];
+  revisionScenario?: BeginnerLesson["scenario"];
   videos: {
     id: string;
     title: string;
@@ -139,13 +144,19 @@ export function validateBeginner(
       (v) => !v || ![v.term, v.definition, v.example].every(text),
     ) ||
     !Array.isArray(b.videos) ||
-    b.videos.length < 2 ||
+    (b.videos.length < 2 && !list(b.videoGaps)) ||
     new Set(b.videos.map((v) => v.id)).size !== b.videos.length ||
     b.videos.some(
       (v) =>
         !v ||
-        !/^[A-Za-z0-9_-]{11}$/.test(v.id) ||
-        v.url !== `https://www.youtube.com/watch?v=${v.id}` ||
+        !(
+          (/^[A-Za-z0-9_-]{11}$/.test(v.id) &&
+            v.url === `https://www.youtube.com/watch?v=${v.id}`) ||
+          (/^khan-[a-z]+$/.test(v.id) &&
+            /^https:\/\/www\.khanacademy\.org\/partner-content\/hass-storytelling\/storytelling-pixar-in-a-box\/[a-z0-9-]+\/v\/[a-z0-9-]+$/.test(
+              v.url,
+            ))
+        ) ||
         ![
           v.title,
           v.creator,
@@ -181,10 +192,18 @@ export function validateBeginner(
         q.criteria.length !== 2,
     ) ||
     !list(b.revisionGuide, 3) ||
+    (b.revisionScenario !== undefined && !brief(b.revisionScenario)) ||
     (b.project !== undefined && !brief(b.project))
   )
     throw new Error("Invalid beginner teaching pack");
 }
-for (const value of Object.values(content)) validateBeginner(value);
+for (const [id, value] of Object.entries(content)) {
+  Object.assign(value, (programme as Record<string, unknown>)[id]);
+  try {
+    validateBeginner(value);
+  } catch {
+    throw new Error(`Invalid beginner pack: ${id}`);
+  }
+}
 export const beginnerLessons: Record<string, BeginnerLesson> =
   content as Record<string, BeginnerLesson>;

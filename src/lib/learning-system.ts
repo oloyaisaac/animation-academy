@@ -284,6 +284,19 @@ export function eligibleEvidence(
         r.history.some((h) => h.version === version)),
   );
 }
+/** Old attempts remain reviewable but cannot unlock a newly authored production problem. */
+export function canRevealWorkModel(
+  brief: WorkBrief,
+  history: LearningSubmission[],
+): boolean {
+  return history.some(
+    (s) =>
+      s.kind === brief.kind &&
+      s.target === brief.target &&
+      s.brief === brief.prompt &&
+      JSON.stringify(s.criteria) === JSON.stringify(brief.criteria),
+  );
+}
 export function submitWork(
   brief: WorkBrief,
   lessonId: string,
@@ -528,7 +541,35 @@ export function revisionTargets(d: LearningSystem) {
         !d.submissions.some((r) => r.kind === "revision" && r.target === s.id),
     );
 }
-export function revisionBrief(s: LearningSubmission): WorkBrief {
+export function revisionBrief(
+  s: LearningSubmission,
+  lesson?: Lesson,
+  reviews: WorkReview[] = [],
+): WorkBrief {
+  const challenge = lesson?.beginner?.revisionScenario;
+  if (challenge && s.lessonId === lesson.id) {
+    const review = reviews.filter((r) => r.submissionId === s.id).at(-1);
+    const weakIndex = review
+      ? review.ratings.indexOf(Math.min(...review.ratings))
+      : -1;
+    const weak =
+      weakIndex >= 0
+        ? s.criteria[weakIndex]
+        : "Read the saved rubric review before selecting a repair";
+    const observation =
+      weakIndex >= 0 ? review?.observations[weakIndex] : undefined;
+    return {
+      ...challenge,
+      kind: "revision",
+      target: s.id,
+      minutes: 35,
+      prompt: `${challenge.prompt} Actual revision source excerpt: ${s.brief.slice(0, 1000)}. Weakest reviewed criterion: ${weak}. ${observation ? `Saved reviewer observation: ${observation}.` : "No new weakness is inferred."} Your prior reasoning excerpt: ${s.response.slice(0, 1000)}`,
+      output: `${challenge.output} Respond to: ${weak}.`,
+      // Preserve the captured rubric basis and original submission target.
+      criteria: s.criteria,
+      steps: [...challenge.steps, ...(lesson?.beginner?.revisionGuide ?? [])],
+    };
+  }
   return {
     kind: "revision",
     target: s.id,

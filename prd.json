@@ -5,6 +5,30 @@
   "source": "requirement_file.md",
   "stories": [
     {
+      "id": "DAILY-EXP-05",
+      "description": "Complete remaining 77 study packs, 80 weakness-contextualised revision situations and 16 five-study projects",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-EXP-04"
+      ],
+      "acceptance_criteria": [
+        "All 80 packs connected including published advanced-study payloads",
+        "Two metadata/relevance-verified topic video placements per day with honest streaming/software limits",
+        "Preserve IDs and learner data; additive atomic catalog publication; current-brief model gating"
+      ],
+      "testing_requirements": [
+        "137 unit/integration tests",
+        "Production build and typecheck",
+        "Six targeted browser regressions; full-course PGlite publication and unchanged learner fixture"
+      ],
+      "status": "implemented_locally",
+      "limitations": [
+        "Hosted catalog publication/deployment pending",
+        "No full audiovisual or independent human pedagogical acceptance"
+      ],
+      "evidence": "docs/DAILY_LESSON_EXPANSION.md"
+    },
+    {
       "id": "FOUND-01",
       "description": "Inspect environment and preserve requirements",
       "priority": "P0",
@@ -1973,5 +1997,17 @@
     "next_action": "Owner refreshes production and retries once; share sanitized message. Root cause and live success remain unconfirmed.",
     "production_runtime": "76b867161a954a3164f1837860c6b399ba058315",
     "deployment": "dpl_5dzk4cGcq3kbmJLwaZZvLF6xjgwU"
+  },
+  "daily_expansion_current": {
+    "packs": 80,
+    "remaining_unexpanded": 0,
+    "video_placements": 160,
+    "distinct_video_urls": 27,
+    "daily_scenarios": 80,
+    "revision_situations": 80,
+    "project_blocks": 16,
+    "exercises": 400,
+    "questions": 400,
+    "hosted_published": false
   }
 }
