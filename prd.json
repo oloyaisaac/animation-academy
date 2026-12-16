@@ -2009,5 +2009,19 @@
     "exercises": 400,
     "questions": 400,
     "hosted_published": false
+  },
+  "beginner_hosted_release": {
+    "technical_release": "hosted_verified",
+    "runtime": "e76e9542335ce08fe075eda0b5ae9cff19a976db",
+    "deployment": "dpl_FSZM6gX5ujfAjgjKDJu5sw2GjMTV",
+    "state": "READY/PROMOTED",
+    "hosted_core": 30,
+    "hosted_advanced": 50,
+    "video_placements": 160,
+    "history_and_learner_preservation": "transaction_checked_unchanged",
+    "independent_human_acceptance": "pending_actual_reviewer",
+    "full_audiovisual_review": "pending_full_watch",
+    "uganda_playback": "not_tested",
+    "review_handoff": "docs/review/README.md"
   }
 }
