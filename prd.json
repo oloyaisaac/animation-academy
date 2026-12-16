@@ -1742,6 +1742,36 @@
         "Deterministic unit schedules, malformed/history/legacy tests, embedded Postgres guards, full responsive browser regressions; production verification separately recorded"
       ],
       "status": "completed"
+    },
+    {
+      "id": "AUTH-02",
+      "description": "Passwordless Google entry and public device-local learning without weakening private ownership",
+      "priority": "P0",
+      "dependencies": [
+        "AUTH-01"
+      ],
+      "acceptance_criteria": [
+        "Public authored learning and explicitly device-local practice without login; private cloud routes remain protected.",
+        "Real Supabase Google PKCE entry/callback; no app-password fields, registration or password-reset flow.",
+        "Preserve existing user UUID and records; authenticated identity linking and existing-account-only email-link recovery, no unverified-email SQL merge.",
+        "Verify deployed Google selection/callback, refresh/return/expiration/signout, owner data and two-account isolation before completion."
+      ],
+      "implementation": [
+        "Public local root and passwordless legacy entry pages; server OAuth capability check and PKCE callback; authenticated Google linking; existing-only magic links.",
+        "No migration, RLS/config/env mutation, identity merge, data reset, dependencies or deployment."
+      ],
+      "evidence": [
+        "129 unit/integration PASS; typecheck/build PASS; full59browserPASS; targeted16PASS.",
+        "Mock real-SDK PKCE/session restore/expiry/refresh/signout tests are NOT live Google evidence.",
+        "Read-only hosted settings: google=false/email=true; owner/learner counts and progress fingerprint unchanged.",
+        "docs/PASSWORDLESS_AUTH.md"
+      ],
+      "remaining": [
+        "Google Cloud/Supabase provider credentials/configuration in owner dashboard; exact redirect allowlists, manual linking and email delivery validation.",
+        "Reviewed deployment and actual Google/account/session/private ownership/two-account/CAS acceptance.",
+        "Repository has no lint script; attempted lint fails Missing script, not passed."
+      ],
+      "status": "in_progress"
     }
   ],
   "delivery_status": "prior_30_authored_deliverables_accepted_daily_system_enhancement_in_progress",
