@@ -1,0 +1,179 @@
+{
+  "arcs": [
+    "I1_tZ9LhJD4",
+    "7. Arcs - 12 Principles of Animation",
+    "AlanBeckerTutorials",
+    "02:12",
+    "Trace the curved centre/hand path, then compare it with your own route."
+  ],
+  "ease": [
+    "fQBFsTqbKhY",
+    "6. Slow In & Slow Out - 12 Principles of Animation",
+    "AlanBeckerTutorials",
+    "02:09",
+    "Compare close and wide equal-time gaps; the floor-contact exception matters."
+  ],
+  "anticipation": [
+    "F8OtE60T8yU",
+    "2. Anticipation - 12 Principles of Animation",
+    "AlanBeckerTutorials",
+    "02:35",
+    "Study the jump preparation and attention cues; ignore combat examples."
+  ],
+  "overlap": [
+    "4OxphYV8W3E",
+    "5. Follow Through & Overlapping Action - 12 Principles of Animation",
+    "AlanBeckerTutorials",
+    "02:33",
+    "Track the order in which the body and loose parts start and settle."
+  ],
+  "secondary": [
+    "MjBHWw1TbP4",
+    "8. Secondary Action - 12 Principles of Animation",
+    "AlanBeckerTutorials",
+    "02:04",
+    "Distinguish a purposeful supporting gesture from passive overlap."
+  ],
+  "staging": [
+    "u-SXLaQGg50",
+    "3. Staging - 12 Principles of Animation",
+    "AlanBeckerTutorials",
+    "02:51",
+    "Study competing actions, camera distance and reading time. Do not adopt the body stereotypes in the later food example."
+  ],
+  "walk": [
+    "2y6aVz0Acx0",
+    "ALAN BECKER - Animating Walk Cycles",
+    "AlanBeckerTutorials",
+    "03:53",
+    "Compare contacts, passing poses and the warning about foot sliding."
+  ],
+  "run": [
+    "jggdbxTJPG4",
+    "ALAN BECKER - Animating Run Cycles",
+    "AlanBeckerTutorials",
+    "02:36",
+    "Compare flight and support in walking, running and skipping; draw only."
+  ],
+  "silhouette": [
+    "5AVplPdJPJE",
+    "Character Design - Silhouette Part 1",
+    "Toffer Kim",
+    "02:29",
+    "Observe the silhouette-first process; this is a visual demonstration, not a detailed narrated beginner course."
+  ],
+  "animatic": [
+    "MVAOOeK1YQM",
+    "Creating an Animatic: Making an Animated Movie (#4)",
+    "Bloop Animation",
+    "05:12",
+    "Observe boards arranged in time, temporary sound and shot/time references. Legacy After Effects UI; paper or an available editor is enough."
+  ],
+  "background": [
+    "tVynETvms-o",
+    "Tips for Drawing Backgrounds!",
+    "BaM Animation",
+    "14:45",
+    "Use the published 2:51 simple-background exercise and 11:50 tangent section. Adult preview recommended: the opening contains a crude joke; start after it. Pixel dimensions, not DPI alone, determine screen detail."
+  ],
+  "perspective": [
+    "upxBGNcryRs",
+    "Perspective Drawing in Photoshop! Grids and Tips",
+    "BaM Animation",
+    "13:12",
+    "Study horizon, receding edges and value separation. Draw the grid on paper; no Photoshop purchase or current-menu assumption."
+  ],
+  "krita": [
+    "-B3LDBlkFWU",
+    "How To Animate in Krita for Beginners \u2014 UPDATED 2023!",
+    "Jesse J. Jones",
+    "25:38",
+    "Krita 5.1.0 is explicitly identified. Use 1:49\u20134:23 for frames and onion skins, 11:25\u201312:20 for playback, or the relevant published chapter. It assumes basic drawing familiarity."
+  ],
+  "edit": [
+    "qDHnCFMZ9HA",
+    "Introduction to DaVinci Resolve - [Full Course] for Beginners (2024)",
+    "Casey Faris",
+    "4:39:22",
+    "Resolve 18.6.4; watch only the needed published chapter: Edit 00:29:28, Fairlight 04:04:39 or Deliver 04:27:15. Unlisted but link-accessible when checked; not a four-hour daily assignment."
+  ],
+  "lip-workflow": [
+    "HES2OiMCFUQ",
+    "Papagayo | Getting Started (Animation Lip Sync Tutorial)",
+    "TJ FREE",
+    "06:55",
+    "Observe listening, word alignment and manual timing correction. The video shows Papagayo 2.0 and notes differences from 1.4; installation is optional."
+  ],
+  "lip-performance": [
+    "0yqfpQ_G65c",
+    "Animating Lip Sync for Dialogue Scenes",
+    "Animation Mentor; Carlo Loffredo",
+    "50:14",
+    "Study audio-led jaw/lip blocking and the distinction between lips and jaw. Advanced Maya demonstration, not beginner button instructions; paid picker is unnecessary. Do not imitate or clone real performers."
+  ],
+  "foley": [
+    "Kux_LvRl57U",
+    "How To Make Sound Effects For Games",
+    "Jonas Tyroller with Ryan Stockwell / Blipsounds",
+    "18:54",
+    "Use 0:57\u20134:33 recording basics or 7:29 footsteps/11:16 wind. Skip weapon examples after 15:20. Make only safe paper/table sounds. Legacy Audacity UI, no equipment purchase."
+  ],
+  "cc": [
+    "oHovD0351ys",
+    "Creative Commons Kiwi (captioned)",
+    "Professor Gregory Beyrer; original by Creative Commons Aotearoa New Zealand",
+    "05:24",
+    "Compare BY, NC, ND and SA conditions. Captions/transcript can contain errors: check actual licence text for the asset. This is general education, not legal advice."
+  ],
+  "ai-reference": [
+    "JqwsF8YUgfY",
+    "Create Consistent AI Characters with Reference Images | Adobe Firefly Boards",
+    "Adobe Live",
+    "05:11",
+    "Study reference preparation and stable wardrobe/identity descriptions only. Promotional adult workflow includes partner models; do not use Gemini, upload learner likenesses, buy credits or assume access. Use original drawn references offline."
+  ],
+  "blender": [
+    "xACMr9nFELU",
+    "The Basics of Animation & Keyframes in Blender (Complete Beginner Tutorial)",
+    "Ryan King Art",
+    "16:55",
+    "Blender 4.1 is identified in the transcript. Compare key values, time and interpolation. Key-insertion shortcuts differ by version/context; consult installed-version documentation."
+  ],
+  "cc-animation": [
+    "dPZTh2NKTm4",
+    "What is Creative Commons?",
+    "Wikipedia; Victor Grigas / Wikimedia Foundation",
+    "01:24",
+    "Study permission and remixing through the visual explanation. The retrieved transcript is music rather than a reliable English narration, so use the host description and actual licence text, not automatic captions."
+  ],
+  "audio": [
+    "Kux_LvRl57U",
+    "How To Make Sound Effects For Games",
+    "Jonas Tyroller with Ryan Stockwell / Blipsounds",
+    "18:54",
+    "Use 0:57\u20134:33 recording basics or 7:29 footsteps/11:16 wind. Skip weapon examples after 15:20. Make only safe paper/table sounds. Legacy Audacity UI, no equipment purchase."
+  ],
+  "timing": [
+    "BarOk2p38LQ",
+    "9. Timing - 12 Principles of Animation",
+    "AlanBeckerTutorials",
+    "02:42",
+    "Compare displayed frames, unique drawings and held exposures at a stated FPS."
+  ],
+  "wants": [
+    "khan-wants",
+    "Wants vs. needs",
+    "Khan Academy / Pixar in a Box",
+    "04:12",
+    "Separate an external pursuit from the change a character needs. Use original characters, not copied film designs.",
+    "https://www.khanacademy.org/partner-content/hass-storytelling/storytelling-pixar-in-a-box/ah-piab-character/v/2-character"
+  ],
+  "spine": [
+    "khan-spine",
+    "Story spine",
+    "Khan Academy / Pixar in a Box",
+    "05:15",
+    "Observe how story beats form a causal structure; treat the pattern as a tool, not a compulsory formula.",
+    "https://www.khanacademy.org/partner-content/hass-storytelling/storytelling-pixar-in-a-box/ah-piab-story-structure/v/video1a-fine"
+  ]
+}

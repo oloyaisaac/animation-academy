@@ -1,4 +1,9 @@
 import {
+  beginnerLessons,
+  validateBeginner,
+  type BeginnerLesson,
+} from "./beginner";
+import {
   casesForLesson,
   validateWorkedCases,
   type WorkedCase,
@@ -9,6 +14,7 @@ import { storyStudies } from "../story-lab";
 import { promptLessons, promptTemplates } from "../prompt-centre";
 import { learningResources, type LearningResource } from "../resources";
 export type PublishedStudy = DesignStudy & {
+  beginner?: BeginnerLesson;
   glossaryTerms: string[];
   sources: LearningResource[];
   assessment: { transfer: string; guidance: string; anchors: string[] };
@@ -61,6 +67,7 @@ export function supplementsFor(id: string): Supplements | undefined {
     ...(casesForLesson(id).length ? { workedCases: casesForLesson(id) } : {}),
     studies: studies.map((s) => ({
       ...s,
+      ...(beginnerLessons[s.id] ? { beginner: beginnerLessons[s.id] } : {}),
       glossaryTerms: (terms[s.task] ?? ["Review log"]).filter(
         (t) => t !== "Continuity",
       ),
@@ -133,6 +140,7 @@ export function validateSupplements(value: Supplements, id: string) {
       s.assessment.anchors.length !== 3
     )
       throw new Error("Invalid published study");
+    if (s.beginner !== undefined) validateBeginner(s.beginner);
     ids.add(s.id);
     for (const r of s.sources) {
       const u = new URL(r.url);

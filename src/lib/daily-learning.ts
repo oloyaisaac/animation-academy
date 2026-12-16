@@ -24,7 +24,7 @@ export type DailyAttempt = {
 export type DailyLearning = { version: 1; attempts: DailyAttempt[] };
 export function dailyQuestions(lesson: Lesson): DailyQuestion[] {
   const term = lesson.terms[0];
-  return [
+  const questions: DailyQuestion[] = [
     {
       id: "recall",
       kind: "recall",
@@ -76,6 +76,11 @@ export function dailyQuestions(lesson: Lesson): DailyQuestion[] {
       ],
     },
   ];
+  if (lesson.beginner)
+    lesson.beginner.reasoningQuestions.forEach((q, i) => {
+      questions[i + 2] = { ...questions[i + 2], ...q };
+    });
+  return questions;
 }
 export function createDailyAttempt(
   question: DailyQuestion,

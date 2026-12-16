@@ -44,7 +44,10 @@ test("all 30 lesson contents and twelve stages round-trip through published data
   assert.deepEqual(result.prerequisites, c.prerequisites);
   assert.deepEqual(
     JSON.parse(readFileSync("content/curriculum-v1.json", "utf8")),
-    c,
+    {
+      ...c,
+      lessons: c.lessons.map(({ beginner: _pack, ...legacy }) => legacy),
+    },
   );
 });
 test("database identity, content, URL, visual, revision and prerequisite/order checks fail closed", () => {

@@ -54,7 +54,7 @@ test("real publication SQL -> authenticated RPC -> delivery response preserves a
       { ...delivered, lessons: undefined },
       { ...expected, lessons: undefined },
     );
-    for (const lesson of expected.lessons)
+    for (const { beginner: _pack, ...lesson } of expected.lessons)
       assert.deepEqual(
         delivered.lessons.find((l: { id: string }) => l.id === lesson.id),
         lesson,

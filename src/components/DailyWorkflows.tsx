@@ -12,6 +12,7 @@ import {
   emptyLearningSystem,
   exerciseBriefs,
   scenarioBrief,
+  canRevealWorkModel,
   sharedBrief,
   weeklyBrief,
   submitWork,
@@ -226,14 +227,22 @@ export function WorkCard({
       <p aria-live="polite">{error}</p>
       {latest && (
         <>
-          <details>
-            <summary>Model approach — available after submission</summary>
-            <p>{brief.model}</p>
+          {canRevealWorkModel(brief, history) ? (
+            <details>
+              <summary>Model approach — available after submission</summary>
+              <p>{brief.model}</p>
+              <p>
+                Compare the approach with your own evidence; this is not an
+                automatic mark.
+              </p>
+            </details>
+          ) : (
             <p>
-              Compare the approach with your own evidence; this is not an
-              automatic mark.
+              The saved attempt belongs to an earlier brief. It remains in your
+              history; submit reasoning for this current problem before opening
+              its model approach.
             </p>
-          </details>
+          )}
           <p>
             <strong>Latest submission:</strong> {latest.response} · Evidence
             version {latest.evidenceVersion}
@@ -433,7 +442,7 @@ export default function DailyWorkflows({
                 <p key={r.id}>Review: {r.observations.join("; ")}</p>
               ))}
             <WorkCard
-              brief={revisionBrief(s)}
+              brief={revisionBrief(s, lesson, d.reviews)}
               {...props}
               lessonId={s.lessonId}
             />

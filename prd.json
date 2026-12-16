@@ -5,6 +5,30 @@
   "source": "requirement_file.md",
   "stories": [
     {
+      "id": "DAILY-EXP-05",
+      "description": "Complete remaining 77 study packs, 80 weakness-contextualised revision situations and 16 five-study projects",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-EXP-04"
+      ],
+      "acceptance_criteria": [
+        "All 80 packs connected including published advanced-study payloads",
+        "Two metadata/relevance-verified topic video placements per day with honest streaming/software limits",
+        "Preserve IDs and learner data; additive atomic catalog publication; current-brief model gating"
+      ],
+      "testing_requirements": [
+        "137 unit/integration tests",
+        "Production build and typecheck",
+        "Six targeted browser regressions; full-course PGlite publication and unchanged learner fixture"
+      ],
+      "status": "implemented_locally",
+      "limitations": [
+        "Hosted catalog publication/deployment pending",
+        "No full audiovisual or independent human pedagogical acceptance"
+      ],
+      "evidence": "docs/DAILY_LESSON_EXPANSION.md"
+    },
+    {
       "id": "FOUND-01",
       "description": "Inspect environment and preserve requirements",
       "priority": "P0",
@@ -1795,6 +1819,71 @@
       "remaining": [
         "Reviewed email-only deployment; real owner email delivery/callback/session/original-data acceptance."
       ]
+    },
+    {
+      "id": "DAILY-EXP-01",
+      "description": "Audit all rendered study-day coverage and preserve curriculum/history identities",
+      "priority": "P0",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Inventory 30 core and 50 advanced days without double counting six workshops",
+        "Identify generic scenario/exercise/media gaps and distinguish structural inventory from deep review"
+      ],
+      "testing_requirements": [
+        "docs/DAILY_LESSON_EXPANSION.md inventory; no identity/order or learner-state changes"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "DAILY-EXP-02",
+      "description": "Expand frames, bounce and gravity lessons with additive beginner packs",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Three substantive beginner packs with demonstrations, worked cases, vocabulary and distinct constrained scenarios",
+        "Each has two page-verified relevant video selections, five concrete exercises and five understanding questions",
+        "Render notes/media; keep stable work targets and withheld scenario feedback"
+      ],
+      "testing_requirements": [
+        "133 unit/integration tests pass; typecheck/build pass; five targeted mobile browser tests pass"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "DAILY-EXP-03",
+      "description": "Publish and verify first beginner batch in hosted private curriculum",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Review atomic v4-based draft/publication artifact against actual current revisions",
+        "Publish only after conflict review; verify private deployed lesson display and preserved learner histories"
+      ],
+      "testing_requirements": [
+        "Local PGlite draft/publication/authenticated retrieval PASS; hosted execution/deployment NOT performed"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "DAILY-EXP-04",
+      "description": "Expand remaining 77 catalog days, all revision scenarios and weekly progression",
+      "priority": "P0",
+      "dependencies": [
+        "DAILY-EXP-01"
+      ],
+      "acceptance_criteria": [
+        "Complete deep review and substantive unique teaching for all remaining 27 core and 50 advanced days",
+        "Verify two relevant videos for each remaining day; report unavailable media gaps explicitly",
+        "Author distinct independent scenarios including dynamically assigned revision days",
+        "Improve progressive weekly projects and weakness-based revision without automatic mastery"
+      ],
+      "testing_requirements": [
+        "Open: exact pending IDs and limits recorded in docs/DAILY_LESSON_EXPANSION.md"
+      ],
+      "status": "in_progress"
     }
   ],
   "delivery_status": "prior_30_authored_deliverables_accepted_daily_system_enhancement_in_progress",
@@ -1908,5 +1997,31 @@
     "next_action": "Owner refreshes production and retries once; share sanitized message. Root cause and live success remain unconfirmed.",
     "production_runtime": "76b867161a954a3164f1837860c6b399ba058315",
     "deployment": "dpl_5dzk4cGcq3kbmJLwaZZvLF6xjgwU"
+  },
+  "daily_expansion_current": {
+    "packs": 80,
+    "remaining_unexpanded": 0,
+    "video_placements": 160,
+    "distinct_video_urls": 27,
+    "daily_scenarios": 80,
+    "revision_situations": 80,
+    "project_blocks": 16,
+    "exercises": 400,
+    "questions": 400,
+    "hosted_published": false
+  },
+  "beginner_hosted_release": {
+    "technical_release": "hosted_verified",
+    "runtime": "e76e9542335ce08fe075eda0b5ae9cff19a976db",
+    "deployment": "dpl_FSZM6gX5ujfAjgjKDJu5sw2GjMTV",
+    "state": "READY/PROMOTED",
+    "hosted_core": 30,
+    "hosted_advanced": 50,
+    "video_placements": 160,
+    "history_and_learner_preservation": "transaction_checked_unchanged",
+    "independent_human_acceptance": "pending_actual_reviewer",
+    "full_audiovisual_review": "pending_full_watch",
+    "uganda_playback": "not_tested",
+    "review_handoff": "docs/review/README.md"
   }
 }
