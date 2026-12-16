@@ -1771,7 +1771,30 @@
         "Reviewed deployment and actual Google/account/session/private ownership/two-account/CAS acceptance.",
         "Repository has no lint script; attempted lint fails Missing script, not passed."
       ],
-      "status": "in_progress"
+      "status": "in_progress",
+      "superseding_decision": "Owner selected email links instead of Google; see AUTH-03. Historical Google acceptance retained, not claimed complete."
+    },
+    {
+      "id": "AUTH-03",
+      "description": "Owner-selected email-link alternative replaces Google as primary passwordless entry",
+      "priority": "P0",
+      "dependencies": [
+        "AUTH-02"
+      ],
+      "acceptance_criteria": [
+        "Primary email-link form without password or Google requirement; public local lessons remain accessible.",
+        "Existing accounts only; preserve UUID/ownership/RLS, no automatic enrolment or merging.",
+        "Verify deployed email delivery/callback, original records, refresh/return and sign-out before live completion."
+      ],
+      "status": "in_progress",
+      "evidence": [
+        "130unit/integration + typecheck/build PASS; targeted11browserPASS.",
+        "Mock SDK email contract verifies create_user=false, PKCE challenge, callback and no password.",
+        "docs/PASSWORDLESS_AUTH.md; Google deployment instructions superseded by owner decision."
+      ],
+      "remaining": [
+        "Reviewed email-only deployment; real owner email delivery/callback/session/original-data acceptance."
+      ]
     }
   ],
   "delivery_status": "prior_30_authored_deliverables_accepted_daily_system_enhancement_in_progress",

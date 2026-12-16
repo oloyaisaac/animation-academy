@@ -15,7 +15,7 @@ test("public lessons and local practice are accessible without sign-in and label
   await expect(page).not.toHaveURL(/login/);
 });
 
-test("Google entry and legacy account pages never require an app password", async ({
+test("Email-link entry and legacy account pages never require an app password", async ({
   page,
 }) => {
   for (const path of [
@@ -26,11 +26,13 @@ test("Google entry and legacy account pages never require an app password", asyn
   ]) {
     await page.goto(path);
     await expect(
-      page.getByRole("button", { name: "Continue with Google", exact: true }),
+      page.getByRole("button", {
+        name: "Email me a sign-in link",
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(page.locator('input[type="password"]')).toHaveCount(0);
   }
-  await page.getByText("Already have an account?", { exact: true }).click();
   const calls: unknown[] = [];
   await page.route("**/api/auth", async (r) => {
     calls.push(r.request().postDataJSON());
@@ -52,54 +54,36 @@ test("Google entry and legacy account pages never require an app password", asyn
   });
 });
 
-test("Google errors and interrupted requests remain recoverable, never claim sign-in", async ({
+test("Email-link errors and interrupted requests remain recoverable, never claim sign-in", async ({
   page,
 }) => {
   await page.route("**/api/auth", (r) =>
     r.fulfill({
       status: 400,
-      json: { error: "Google sign-in is unavailable. Please retry." },
+      json: { error: "Email sign-in is unavailable. Please retry." },
     }),
   );
   await page.goto("/login");
   await page
-    .getByRole("button", { name: "Continue with Google", exact: true })
+    .getByLabel("Email address")
+    .fill("controlled@academy-test.invalid");
+  await page
+    .getByRole("button", { name: "Email me a sign-in link", exact: true })
     .click();
   await expect(page.locator("p[role=alert]")).toContainText("unavailable");
   await expect(page).toHaveURL(/login/);
   await page.unroute("**/api/auth");
   await page.route("**/api/auth", (r) => r.abort());
   await page
-    .getByRole("button", { name: "Continue with Google", exact: true })
+    .getByRole("button", { name: "Email me a sign-in link", exact: true })
     .click();
   await expect(page.locator("p[role=alert]")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Continue with Google", exact: true }),
+    page.getByRole("button", { name: "Email me a sign-in link", exact: true }),
   ).toBeEnabled();
 });
 
-test("Google button follows server OAuth redirect (mock UI contract, not Google authorization)", async ({
-  page,
-}) => {
-  let action: unknown;
-  await page.route("**/api/auth", async (r) => {
-    action = r.request().postDataJSON();
-    await r.fulfill({
-      json: { url: "https://oauth-contract.invalid/authorize" },
-    });
-  });
-  await page.route("https://oauth-contract.invalid/**", (r) =>
-    r.fulfill({ body: "Mock provider redirect only" }),
-  );
-  await page.goto("/login");
-  await page
-    .getByRole("button", { name: "Continue with Google", exact: true })
-    .click();
-  await expect(page).toHaveURL("https://oauth-contract.invalid/authorize");
-  expect(action).toEqual({ action: "google" });
-});
-
-test("cancelled or missing OAuth codes never create a session or follow an external next URL", async ({
+test("cancelled or missing sign-in codes never create a session or follow an external next URL", async ({
   page,
 }) => {
   await page.goto(
