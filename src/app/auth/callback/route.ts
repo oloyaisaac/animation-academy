@@ -3,23 +3,16 @@ import { serverSupabase } from "@/lib/cloud/server";
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  if (code) {
-    const db = await serverSupabase();
-    const { error } = await db.auth.exchangeCodeForSession(code);
-    if (!error)
-      return NextResponse.redirect(
-        new URL(
-          url.searchParams.get("next") === "/reset-password"
-            ? "/reset-password"
-            : "/app",
-          url.origin,
-        ),
-      );
+  try {
+    if (code && !url.searchParams.has("error")) {
+      const db = await serverSupabase();
+      const { error } = await db.auth.exchangeCodeForSession(code);
+      if (!error) return NextResponse.redirect(new URL("/app", url.origin));
+    }
+  } catch {
+    /* Do not expose provider errors, codes or tokens. */
   }
   return NextResponse.redirect(
-    new URL(
-      "/login?error=The+email+link+is+invalid+or+expired.+Please+request+a+new+one.",
-      url.origin,
-    ),
+    new URL("/login?error=signin_failed", url.origin),
   );
 }

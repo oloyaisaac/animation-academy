@@ -1,70 +1,114 @@
 import { test, expect } from "@playwright/test";
 
-test("dark registration and recovery forms use server API and show confirmation (UI contract, not live email)", async ({
+test("public lessons and local practice are accessible without sign-in and labelled device-only", async ({
   page,
 }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("complementary", { name: "Local learning mode" }),
+  ).toContainText("not synced or backed up");
+  await page.getByRole("button", { name: "Start your first lesson" }).click();
+  await expect(
+    page.getByRole("region", { name: "Daily knowledge practice" }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page).not.toHaveURL(/login/);
+});
+
+test("Google entry and legacy account pages never require an app password", async ({
+  page,
+}) => {
+  for (const path of [
+    "/login",
+    "/register",
+    "/forgot-password",
+    "/reset-password",
+  ]) {
+    await page.goto(path);
+    await expect(
+      page.getByRole("button", { name: "Continue with Google", exact: true }),
+    ).toBeVisible();
+    await expect(page.locator('input[type="password"]')).toHaveCount(0);
+  }
+  await page.getByText("Already have an account?", { exact: true }).click();
   const calls: unknown[] = [];
-  await page.route("**/api/auth", async (route) => {
-    calls.push(route.request().postDataJSON());
-    await route.fulfill({
-      json: { message: "Check your email for the secure link." },
+  await page.route("**/api/auth", async (r) => {
+    calls.push(r.request().postDataJSON());
+    await r.fulfill({
+      json: {
+        message:
+          "If this existing account can receive sign-in links, check its email.",
+      },
     });
   });
-  await page.goto("/register");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page
     .getByLabel("Email address")
     .fill("controlled@academy-test.invalid");
-  await page
-    .getByLabel("Password", { exact: true })
-    .fill("original-test-password-2026");
-  await page.getByRole("checkbox").check();
-  await page
-    .getByRole("button", { name: "Create account", exact: true })
-    .click();
-  await expect(page.getByRole("status")).toContainText("Check your email");
-  expect(calls[0]).toMatchObject({
-    action: "register",
+  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await expect(page.getByRole("status")).toContainText("check its email");
+  expect(calls[0]).toEqual({
+    action: "magiclink",
     email: "controlled@academy-test.invalid",
   });
-  expect(
-    await page.evaluate(() => Object.values(localStorage).join("")),
-  ).not.toContain("original-test-password");
-  await page.goto("/forgot-password");
-  await page
-    .getByLabel("Email address")
-    .fill("controlled@academy-test.invalid");
-  await page.getByRole("button", { name: "Send recovery link" }).click();
-  await expect(page.getByRole("status")).toContainText("Check your email");
-  expect(calls[1]).toMatchObject({ action: "recover" });
 });
-test("login failures are clear and interrupted requests never claim sign-in", async ({
+
+test("Google errors and interrupted requests remain recoverable, never claim sign-in", async ({
   page,
 }) => {
-  await page.route("**/api/auth", (route) =>
-    route.fulfill({
+  await page.route("**/api/auth", (r) =>
+    r.fulfill({
       status: 400,
-      json: { error: "Invalid login credentials" },
+      json: { error: "Google sign-in is unavailable. Please retry." },
     }),
   );
   await page.goto("/login");
   await page
-    .getByLabel("Email address")
-    .fill("controlled@academy-test.invalid");
-  await page.getByLabel("Password", { exact: true }).fill("incorrect");
-  await page.getByRole("button", { name: "Log in", exact: true }).click();
-  await expect(page.locator("form [role=alert]")).toHaveText(
-    "Invalid login credentials",
-  );
-  await expect(page).toHaveURL(/\/login$/);
+    .getByRole("button", { name: "Continue with Google", exact: true })
+    .click();
+  await expect(page.locator("p[role=alert]")).toContainText("unavailable");
+  await expect(page).toHaveURL(/login/);
   await page.unroute("**/api/auth");
-  await page.route("**/api/auth", (route) => route.abort());
-  await page.getByRole("button", { name: "Log in", exact: true }).click();
-  await expect(page.locator("form [role=alert]")).toBeVisible();
+  await page.route("**/api/auth", (r) => r.abort());
+  await page
+    .getByRole("button", { name: "Continue with Google", exact: true })
+    .click();
+  await expect(page.locator("p[role=alert]")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Log in", exact: true }),
+    page.getByRole("button", { name: "Continue with Google", exact: true }),
   ).toBeEnabled();
 });
+
+test("Google button follows server OAuth redirect (mock UI contract, not Google authorization)", async ({
+  page,
+}) => {
+  let action: unknown;
+  await page.route("**/api/auth", async (r) => {
+    action = r.request().postDataJSON();
+    await r.fulfill({
+      json: { url: "https://oauth-contract.invalid/authorize" },
+    });
+  });
+  await page.route("https://oauth-contract.invalid/**", (r) =>
+    r.fulfill({ body: "Mock provider redirect only" }),
+  );
+  await page.goto("/login");
+  await page
+    .getByRole("button", { name: "Continue with Google", exact: true })
+    .click();
+  await expect(page).toHaveURL("https://oauth-contract.invalid/authorize");
+  expect(action).toEqual({ action: "google" });
+});
+
+test("cancelled or missing OAuth codes never create a session or follow an external next URL", async ({
+  page,
+}) => {
+  await page.goto(
+    "/auth/callback?error=access_denied&next=https://untrusted.invalid",
+  );
+  await expect(page).toHaveURL(/\/login\?error=signin_failed/);
+  await expect(page.locator("p[role=alert]")).toContainText("cancelled");
+});
+
 test("server protects cloud routes/files and rejects cross-origin writes without a session", async ({
   request,
   page,
@@ -92,24 +136,6 @@ test("server protects cloud routes/files and rejects cross-origin writes without
   await page.goto("/account");
   await expect(page).toHaveURL(/\/login$/);
 });
-test("password reset page validates new password and renders server failure (UI contract)", async ({
-  page,
-}) => {
-  await page.route("**/api/auth", (r) =>
-    r.fulfill({
-      status: 401,
-      json: { error: "Recovery session expired. Request a new link." },
-    }),
-  );
-  await page.goto("/reset-password");
-  await page.getByLabel("New password").fill("replacement-test-password-2026");
-  await page.getByRole("button", { name: "Update password" }).click();
-  await expect(page.locator("form [role=alert]")).toContainText(
-    "Recovery session expired",
-  );
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-});
-
 test("readiness endpoint requires same-origin authenticated session", async ({
   request,
   baseURL,

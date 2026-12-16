@@ -21,48 +21,72 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     assertWrite(request);
-    const { action, email, password, displayName, track } =
-      await request.json();
+    const { action, email, displayName, track } = await request.json();
     const db = await serverSupabase();
     const origin = new URL(request.headers.get("origin")!).origin;
-    if (
-      ["register", "login", "recover"].includes(action) &&
-      (typeof email !== "string" || email.length > 254)
-    )
-      throw new Error("Enter a valid email address");
-    if (
-      ["register", "reset"].includes(action) &&
-      (typeof password !== "string" ||
-        password.length < 12 ||
-        password.length > 128)
-    )
-      throw new Error("Use a password of 12 to 128 characters");
     let error;
     let message = "";
-    if (action === "register") {
-      ({ error } = await db.auth.signUp({
+    if (action === "google" || action === "linkGoogle") {
+      // Public provider capability metadata only; never fetch dashboard secrets.
+      let googleEnabled = false;
+      try {
+        const settings = await fetch(
+          `${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`,
+          {
+            headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY! },
+            cache: "no-store",
+            signal: AbortSignal.timeout(5000),
+          },
+        );
+        googleEnabled =
+          settings.ok && (await settings.json()).external?.google === true;
+      } catch {
+        /* Fail closed with a recoverable message, not a broken broker page. */
+      }
+      if (!googleEnabled)
+        throw new Error(
+          "Google sign-in is not available yet. Continue learning without signing in, or use an existing-account email link. The owner must enable Google in Supabase.",
+        );
+      const options = {
+        redirectTo: `${origin}/auth/callback`,
+        skipBrowserRedirect: true,
+        queryParams: { prompt: "select_account" },
+      };
+      if (action === "linkGoogle") await authenticated();
+      const result =
+        action === "linkGoogle"
+          ? await db.auth.linkIdentity({ provider: "google", options })
+          : await db.auth.signInWithOAuth({ provider: "google", options });
+      if (result.error || !result.data.url)
+        throw new Error(
+          "Google sign-in is unavailable. Please retry or contact the owner to check Google provider configuration.",
+        );
+      return Response.json(
+        { url: result.data.url },
+        { headers: { "Cache-Control": "no-store" } },
+      );
+    } else if (action === "magiclink") {
+      if (
+        typeof email !== "string" ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        email.length > 254
+      )
+        throw new Error("Enter a valid email address");
+      const result = await db.auth.signInWithOtp({
         email,
-        password,
-        options: { emailRedirectTo: `${origin}/auth/callback` },
-      }));
-      message = "Check your email to confirm your account before signing in.";
-    } else if (action === "login") {
-      ({ error } = await db.auth.signInWithPassword({ email, password }));
-      message = "Signed in.";
-    } else if (action === "recover") {
-      ({ error } = await db.auth.resetPasswordForEmail(email, {
-        redirectTo: `${origin}/auth/callback?next=/reset-password`,
-      }));
+        options: {
+          shouldCreateUser: false,
+          emailRedirectTo: `${origin}/auth/callback`,
+        },
+      });
+      // Same response for unknown accounts and delivery errors: never enumerate owners.
+      void result;
       message =
-        "If an account exists, check its email for a password reset link.";
+        "If this existing account can receive sign-in links, check its email. Open the link in this browser. You do not need a new password.";
     } else if (action === "logout") {
       ({ error } = await db.auth.signOut());
       (await cookies()).delete(READINESS_COOKIE);
       message = "Signed out.";
-    } else if (action === "reset") {
-      await authenticated();
-      ({ error } = await db.auth.updateUser({ password }));
-      message = "Password updated.";
     } else if (action === "learner") {
       const { db, user } = await authenticated();
       if (
