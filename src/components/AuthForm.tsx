@@ -2,129 +2,103 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 export type AuthMode = "login" | "register" | "recover" | "reset";
-export default function AuthForm({ mode }: { mode: AuthMode }) {
+export default function AuthForm({ mode: _mode }: { mode: AuthMode }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    const error = new URLSearchParams(window.location.search).get("error");
-    if (error) {
-      setMessage(error.slice(0, 300));
+    if (new URLSearchParams(window.location.search).has("error")) {
+      setMessage(
+        "Sign-in was cancelled, expired or unavailable. Please try again in this browser.",
+      );
       setFailed(true);
     }
   }, []);
-  const titles = {
-    login: "Welcome back to your creative space.",
-    register: "Start your private creative journey.",
-    recover: "Find your way back.",
-    reset: "Choose a new password.",
-  };
+  async function signIn(action: "google" | "magiclink", email?: string) {
+    setBusy(true);
+    setMessage("");
+    setFailed(false);
+    try {
+      const res = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, email }),
+      });
+      const data = await res.json();
+      if (!res.ok)
+        throw new Error(data.error || "Sign-in unavailable. Please retry.");
+      if (action === "google") {
+        if (!data.url) throw new Error("Google sign-in is not configured yet.");
+        window.location.assign(data.url);
+      } else setMessage(data.message);
+    } catch (e) {
+      setFailed(true);
+      setMessage(
+        e instanceof Error
+          ? e.message
+          : "Connection unavailable. Please retry.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
     <main className="private-gate">
       <section className="private-gate-card">
-        <span className="eyebrow">ANIMATION ACADEMY · SECURE ACCOUNT</span>
-        <h1>{titles[mode]}</h1>
+        <span className="eyebrow">ANIMATION ACADEMY</span>
+        <h1>Your creative space.</h1>
         <p>
-          {mode === "register"
-            ? "An adult creates the account. Add a younger learner by nickname—no separate child email is needed."
-            : mode === "recover"
-              ? "We’ll send a recovery link if the account exists."
-              : "Your learner work belongs to your authenticated account."}
+          Learn without an account. Sign in as the adult owner to sync progress
+          across devices and access private projects and files.
         </p>
-        <form
-          className="account-form"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setBusy(true);
-            setMessage("");
-            setFailed(false);
-            const form = new FormData(e.currentTarget);
-            try {
-              const res = await fetch("/api/auth", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  action: mode,
-                  email: form.get("email"),
-                  password: form.get("password"),
-                }),
-              });
-              const data = await res.json();
-              if (!res.ok)
-                throw new Error(data.error || "Account request failed");
-              setMessage(data.message);
-              if (mode === "login" || mode === "reset")
-                window.location.assign("/app");
-            } catch (e) {
-              setFailed(true);
-              setMessage(
-                e instanceof Error ? e.message : "Network error. Please retry.",
-              );
-            } finally {
-              setBusy(false);
-            }
-          }}
+        <button
+          className="btn primary"
+          disabled={busy}
+          onClick={() => void signIn("google")}
         >
-          {mode !== "reset" && (
+          {busy ? "Please wait…" : "Continue with Google"}
+        </button>
+        {message && <p role={failed ? "alert" : "status"}>{message}</p>}
+        <nav className="auth-links">
+          <Link href="/">Continue learning without signing in</Link>
+        </nav>
+        <details>
+          <summary>Already have an account?</summary>
+          <p>
+            Use the same verified Google email as your existing account. If
+            unsure, use an email sign-in link first, then connect Google in
+            Account settings. Never create a replacement account to recover
+            missing work.
+          </p>
+          <form
+            className="account-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void signIn(
+                "magiclink",
+                String(new FormData(e.currentTarget).get("email")),
+              );
+            }}
+          >
             <label>
               Email address
               <input
                 name="email"
                 type="email"
                 autoComplete="email"
-                required
                 maxLength={254}
-              />
-            </label>
-          )}
-          {mode !== "recover" && (
-            <label>
-              {mode === "reset" ? "New password" : "Password"}
-              <input
-                name="password"
-                type="password"
-                autoComplete={
-                  mode === "login" ? "current-password" : "new-password"
-                }
                 required
-                minLength={mode === "login" ? 1 : 12}
-                maxLength={128}
               />
             </label>
-          )}
-          {mode === "register" && (
-            <label>
-              <input type="checkbox" required /> I am the adult account owner
-              and will supervise the younger learner.
-            </label>
-          )}
-          <button className="btn primary" disabled={busy}>
-            {busy
-              ? "Please wait…"
-              : {
-                  login: "Log in",
-                  register: "Create account",
-                  recover: "Send recovery link",
-                  reset: "Update password",
-                }[mode]}
-          </button>
-          {message && (
-            <p
-              role={failed ? "alert" : "status"}
-              className={failed ? "error" : "notice"}
-            >
-              {message}
-            </p>
-          )}
-        </form>
-        <nav className="auth-links">
-          <Link href="/login">Log in</Link>
-          <Link href="/register">Create account</Link>
-          <Link href="/forgot-password">Forgot password?</Link>
-        </nav>
+            <button className="btn outline" disabled={busy}>
+              Email me a sign-in link
+            </button>
+          </form>
+        </details>
         <p className="caption">
-          Cloud activation is security-gated. Existing local records are never
-          imported or deleted automatically.
+          No Animation Academy password needed. Browser-local work stays on this
+          device and is never imported into an account automatically. Younger
+          learners use the adult-managed account.
         </p>
       </section>
     </main>
