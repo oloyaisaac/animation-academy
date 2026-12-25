@@ -2884,6 +2884,12 @@
         "poor": "\u201cNia remembers years of worry\u201d fills half a page, then a speaker explains the already-visible empty cup.",
         "improved": "Show Nia hiding the cup, pausing at the seed and choosing to ask for help; retain only dialogue that changes the encounter.",
         "why": "Visible choices can be boarded and timed; invisible exposition and repeated information waste a short runtime."
+      },
+      {
+        "title": "Transcript case: Turn an idea into a shot-ready script",
+        "poor": "A learner asks for a 3D cartoon about a boy getting ready for school and starts generating pictures without deciding characters, scenes or dialogue.",
+        "improved": "Describe the idea and answer planning questions: two characters (Ben and his mom), their looks, and the animation style. Make a script, then list each shot's action, text-to-image prompt, image-to-video prompt and exact narration or dialogue.",
+        "why": "Emmanuel Crown's supplied transcript demonstrates using Animation Script Builder in ChatGPT for these building blocks; Jack also recommends planning performance, camera angles, lighting and sound before generation (3:12-3:42). The learner still reviews the script."
       }
     ],
     "vocabulary": [
@@ -4624,6 +4630,12 @@
         "poor": "\u201cAmazing cinematic masterpiece, close-up full city, one courier and three main couriers\u201d contains conflicting instructions.",
         "improved": "One oval courier offers a leaf parcel at the depot; wide eye-level view, clear hand silhouette, soft evening light.",
         "why": "Concrete priorities are easier to evaluate than praise words and contradictions."
+      },
+      {
+        "title": "Transcript case: Separate still-image and motion prompts",
+        "poor": "A learner copies one vague prompt into both an image tool and a video tool, expecting it to define both a still composition and movement.",
+        "improved": "For each shot, keep a still-image brief (subject, framing, lighting, aspect ratio) and a separate motion brief (start state, action and camera move). Emmanuel Crown uses a regular GPT-4o chat in the demo, carries over character descriptions and asks for shot images at 3:2; Jack uses Claude prompts in OpenArt and compares two 16:9, 2K image generations (4:12-5:05).",
+        "why": "The transcript describes GPT-4o as a workaround because the custom GPT used an older image model at the time; that is not a claim about current availability. Both presenters treat prompts as editable briefs, not guarantees."
       }
     ],
     "vocabulary": [
@@ -5320,6 +5332,12 @@
         "poor": "Every image uses a different pretty face, while all are labelled the same courier.",
         "improved": "Use a single reviewed design and reject or repair changes to its defining silhouette, proportion and costume rules.",
         "why": "Identity is an inspectable production agreement, not a repeated name."
+      },
+      {
+        "title": "Transcript case: Reuse and refresh approved character references",
+        "poor": "A character's clothing or face changes across a long sequence, but the learner compares each new result only with the previous image.",
+        "improved": "Save approved front views (white background) and descriptions for each character, keep one chat for shot generation, and re-upload the approved image when consistency drifts. Emmanuel Crown mentions later scenes 8-10; Jack reuses approved characters, dragons, a location and the amulet as references (6:47-7:28).",
+        "why": "References are a continuity tool, not a guarantee. Compare each output with the same approved master and reject unintended redesigns; a paper reference pack is an equally valid no-account exercise."
       }
     ],
     "vocabulary": [
@@ -6016,6 +6034,12 @@
         "poor": "A brief asks the courier to run, wave, speak and orbit the camera, then judges one attractive frame.",
         "improved": "Test only a parcel offer with a fixed camera and inspect the full action.",
         "why": "A small controlled motion test gives interpretable evidence about success and failure."
+      },
+      {
+        "title": "Transcript case: Use draft motion tests and an anchor reference",
+        "poor": "A generation confuses which dragon attacks; the learner repeatedly regenerates the full scene without clarifying the action or checking what changed.",
+        "improved": "Jack generated a still showing Pyra's dragon turning to fire at the hero, then supplied it as an anchor reference; the next generation corrected the confusion (9:03-10:32). He tests a 30-second scene in draft mode, then generates at 1080p once satisfied. Emmanuel Crown animates stills in Kling AI and suggests 1.6 for static shots and 2.0 for fast motion; Runway is another option in the demo.",
+        "why": "An anchor reference shows the intended action instead of only describing it. Use draft tests and a fixed comparison; model names and credit observations are from the supplied transcripts, not current guarantees."
       }
     ],
     "vocabulary": [
@@ -6364,6 +6388,12 @@
         "poor": "A spectacular clip is used even though the parcel switches hands at the cut.",
         "improved": "Choose a less dramatic but coherent range, or plan a repair that genuinely restores possession.",
         "why": "Editing serves the audience\u2019s understanding; effects do not excuse a broken action."
+      },
+      {
+        "title": "Transcript case: Select usable clips, not the most impressive generation",
+        "poor": "A learner keeps an awkward final shot or repeated motion because the rest of a generation looks polished.",
+        "improved": "Jack keeps the good scene but plans to trim the awkward final shot and cut into the next one (10:39-10:55). Mark usable in/out points, preserve the original, and compare each clip with its neighbours for identity, action and continuity.",
+        "why": "A single beautiful frame is not evidence of a usable clip. The final decision is based on how the moment fits the sequence; rejected material can still be saved as a versioned experiment."
       }
     ],
     "vocabulary": [
@@ -7060,6 +7090,12 @@
         "poor": "Both couriers speak in the same rhythm while the listener stares away from the parcel.",
         "improved": "Give one a question-driven pause and the other a visible seal-check before replying.",
         "why": "The exchange now responds to information and maintains attention."
+      },
+      {
+        "title": "Transcript case: Add dialogue and lip sync without losing the performance",
+        "poor": "A learner lets the video model invent speech and then tries to fix every mouth movement without a separate dialogue track.",
+        "improved": "Use the exact script dialogue; Emmanuel Crown generates narration and dialogue in ElevenLabs, then uploads it through Kling Lip Sync / Upload Local Dubbing (or uses a voice actor's file). Runway offers Actions / Lip Sync, while Act One can use a live or pre-recorded performance video to drive a character image or video.",
+        "why": "These are tools demonstrated in the supplied transcript, not a guarantee that lip sync will work on every shot. Keep dialogue separate, inspect mouth closures and listening poses, and use only voices or performances you have permission to use."
       }
     ],
     "vocabulary": [
@@ -7408,6 +7444,12 @@
         "poor": "The opening has elaborate transitions but the parcel\u2019s destination is never established.",
         "improved": "Assemble a complete plain-cut story first and add an establishing relationship where needed.",
         "why": "Transitions cannot replace the information the audience needs."
+      },
+      {
+        "title": "Transcript case: Separate music, cut for clarity and design the sound",
+        "poor": "A learner edits clips with music baked in; every cut causes the score to jump, and an animation error is left in because the rest of the shot looks good.",
+        "improved": "Jack separates audio in Fuzz-Puppy, mutes unwanted music, downloads the clean audio/video, then unlinks audio from video and fades it across cuts (12:17-14:16). He trims a jacket-zip animation error, combines retained score with new music, and adds quiet rain and wind. Emmanuel Crown assembles clips in CapCut and adds music and effects; Premiere Pro is another option.",
+        "why": "Keep dialogue clear and preserve the original files. The transcript describes a free audio-separation method and a hybrid score approach; tool availability and pricing are not verified here. A simple rough cut and permitted sound sources are enough to practice."
       }
     ],
     "vocabulary": [
@@ -8104,6 +8146,12 @@
         "poor": "Everyone edits final-final files and a new coat replaces the approved reference without warning.",
         "improved": "Use versioned inputs, explicit review status and a change-impact list.",
         "why": "The pipeline protects shared decisions and makes repair scope visible."
+      },
+      {
+        "title": "Transcript case: Build a repeatable AI animation pipeline",
+        "poor": "A team generates attractive assets without a handoff, then cannot tell which character reference, prompt or clip version was approved.",
+        "improved": "Use script > character and world references > shot list > still-image prompts > motion prompts > draft clips > review > final clips > audio and edit. Jack prepares reusable assets before animation and revises from anchor references; Emmanuel Crown reuses the same chat and re-uploads approved references for longer scripts.",
+        "why": "The supplied transcripts show two compatible approaches: Jack demonstrates 30-second scenes and anchor references; Emmanuel Crown demonstrates shot-by-shot stills and animation. Keep versions and review decisions visible so another person can repeat the workflow."
       }
     ],
     "vocabulary": [
