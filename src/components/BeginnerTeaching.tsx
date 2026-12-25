@@ -1,12 +1,24 @@
 import type { BeginnerLesson } from "../lib/curriculum/beginner";
 
 export function BeginnerTeaching({ pack }: { pack: BeginnerLesson }) {
+  const hasTranscriptCases = pack.worked.some((w) =>
+    w.title.startsWith("Transcript case:"),
+  );
   return (
     <section aria-label="Complete beginner study notes">
       <h2>Start here: what, why and where it is used</h2>
       {pack.introduction.map((p) => (
         <p key={p}>{p}</p>
       ))}
+      {hasTranscriptCases && (
+        <p className="notice">
+          <a href="#worked-examples">
+            AI animation transcript case included below
+          </a>
+          . These are worked examples from the supplied videos, not verified
+          current tool or pricing advice.
+        </p>
+      )}
       <p>
         <strong>Before you start:</strong> {pack.prerequisites}
       </p>
@@ -66,7 +78,7 @@ export function BeginnerTeaching({ pack }: { pack: BeginnerLesson }) {
           <li key={p}>{p}</li>
         ))}
       </ul>
-      <h2>Worked poor/improved examples</h2>
+      <h2 id="worked-examples">Worked poor/improved examples</h2>
       {pack.worked.map((w) => (
         <article key={w.title}>
           <h3>{w.title}</h3>
