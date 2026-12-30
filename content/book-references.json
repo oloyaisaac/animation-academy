@@ -1,0 +1,310 @@
+{
+  "format": 1,
+  "reviewed": "2026-12-30",
+  "policy": "Book citations only, no links. Publisher pages are region-locked, slow or paywalled, and a search result is not a readable chapter, so this Academy names the book, edition and the part worth reading instead of pretending to link a page it cannot verify. Nothing here is scanned, hosted, quoted at length or distributed. Borrow locally, buy, or use a library; page numbers and chapter titles differ between editions, so use the topic names given.",
+  "books": [
+    {
+      "id": "animators-survival-kit",
+      "title": "The Animator's Survival Kit",
+      "authors": "Richard Williams",
+      "publisher": "Faber & Faber (expanded edition)",
+      "why": "The clearest published walkthrough of spacing, timing, weight and walks for hand-drawn animation, with drawn charts that match the exercises in this course.",
+      "lookAt": [
+        "the spacing and timing charts near the start",
+        "the walk and run cycle sections",
+        "the chapter on dialogue and mouth charts"
+      ],
+      "caution": "Long, opinionated and geared to professional production; skip ahead rather than reading cover to cover. Page numbers differ between the original and expanded editions."
+    },
+    {
+      "id": "illusion-of-life",
+      "title": "The Illusion of Life: Disney Animation",
+      "authors": "Frank Thomas and Ollie Johnston",
+      "publisher": "Disney Editions (revised edition)",
+      "why": "The source most later courses paraphrase for the principles of animation, plus a long account of how story, character and appeal were argued about in a working studio.",
+      "lookAt": [
+        "the chapters built around the individual principles",
+        "the sections on appeal and caricature in character design",
+        "the story department material"
+      ],
+      "caution": "A studio history as much as a manual, and it reproduces Disney artwork you may not reuse. Read the reasoning; do not copy the drawings into your own work."
+    },
+    {
+      "id": "framed-ink",
+      "title": "Framed Ink: Drawing and Composition for Visual Storytellers",
+      "authors": "Marcos Mateu-Mestre",
+      "publisher": "Design Studio Press",
+      "why": "Almost entirely diagrams: value, silhouette, staging and composition explained as decisions you can copy on paper the same afternoon.",
+      "lookAt": [
+        "the value and chiaroscuro plates",
+        "the staging and silhouette sequences",
+        "the multi-panel clarity examples"
+      ],
+      "caution": "Its example panels are the author's own artwork; use the compositional logic, not the imagery."
+    },
+    {
+      "id": "understanding-comics",
+      "title": "Understanding Comics: The Invisible Art",
+      "authors": "Scott McCloud",
+      "publisher": "William Morrow",
+      "why": "Explains panels, closure and how a reader infers time between images, which is the same problem a storyboard and an animatic solve.",
+      "lookAt": [
+        "the chapter on closure between panels",
+        "the discussion of how time is shown in a static frame"
+      ],
+      "caution": "It is about comics, not animation: adapt the reading of sequence, not the page layout."
+    },
+    {
+      "id": "in-the-blink-of-an-eye",
+      "title": "In the Blink of an Eye: A Perspective on Film Editing",
+      "authors": "Walter Murch",
+      "publisher": "Silman-James Press (second edition)",
+      "why": "A short book on why cuts work, including the idea that an edit should land where the audience would blink: useful when a rough cut feels wrong but no single shot does.",
+      "lookAt": [
+        "the six criteria for a cut",
+        "the discussion of emotion outranking continuity"
+      ],
+      "caution": "Written for live-action editing; the rhythm advice transfers, the specific workflow does not."
+    },
+    {
+      "id": "the-visual-story",
+      "title": "The Visual Story: Creating the Visual Structure of Film, TV, and Digital Media",
+      "authors": "Bruce Block",
+      "publisher": "Routledge (third edition)",
+      "why": "Turns composition into a system of contrast and affinity across space, line, shape, tone, colour and movement, which is what a staging or lighting plan is really doing.",
+      "lookAt": [
+        "the contrast and affinity chapter",
+        "the chapters on space and tone",
+        "the section on movement and rhythm"
+      ],
+      "caution": "Dense and theoretical; read one contrast pair at a time and test it in a thumbnail."
+    },
+    {
+      "id": "directing-the-story",
+      "title": "Directing the Story: Professional Storyboarding Techniques for Live Action and Animation",
+      "authors": "Francis Glebas",
+      "publisher": "Focal Press",
+      "why": "Connects story intention to specific board choices: what the audience must know, when they know it, and what the camera is doing while they learn it.",
+      "lookAt": [
+        "the sections linking story beats to shot choices",
+        "the storyboard rhythm examples"
+      ],
+      "caution": "Uses commercial film examples; extract the questions the book asks, not its scene solutions."
+    },
+    {
+      "id": "acting-for-animators",
+      "title": "Acting for Animators",
+      "authors": "Ed Hooks",
+      "publisher": "Routledge (fourth edition)",
+      "why": "Explains acting as pursuing an objective through action and reaction, which is exactly what the acting and dialogue lessons ask for without any drawing talent.",
+      "lookAt": [
+        "the chapters on objective, obstacle and action",
+        "the material on listening and reaction",
+        "the case studies at the end of chapters"
+      ],
+      "caution": "Its classroom exercises assume a group; adapt them to a two-person household or a solo recording."
+    }
+  ],
+  "lessons": {
+    "day-1": [
+      {
+        "book": "animators-survival-kit",
+        "note": "The early spacing and timing charts are the paper version of today's exercise: mark positions, then count the drawings between them."
+      }
+    ],
+    "day-2": [
+      {
+        "book": "animators-survival-kit",
+        "note": "Read the bounce section for the contact, squash and recovery order; keep your own ball and timings rather than copying its numbers."
+      },
+      {
+        "book": "illusion-of-life",
+        "note": "The chapters on squash and stretch explain why the shape change is a weight cue, not a decoration."
+      }
+    ],
+    "foundation-weight": [
+      {
+        "book": "animators-survival-kit",
+        "note": "Its weight and impact examples show how spacing tightens as an object falls; compare the chart with your own numbered strip."
+      }
+    ],
+    "foundation-pendulum": [
+      {
+        "book": "animators-survival-kit",
+        "note": "Look for any swinging or overlapping example and copy the tick spacing at the ends of the arc into your own chart."
+      }
+    ],
+    "foundation-jump": [
+      {
+        "book": "animators-survival-kit",
+        "note": "The jump and take-off material names the same anticipation, flight and absorb phases you are drawing today."
+      }
+    ],
+    "foundation-overlap": [
+      {
+        "book": "animators-survival-kit",
+        "note": "Read the overlap and drag charts: a loose part arrives later than the body, which is what your paper ribbon must show."
+      },
+      {
+        "book": "illusion-of-life",
+        "note": "The follow-through discussion explains why stopping everything at once reads as stiff, mechanical motion."
+      }
+    ],
+    "foundation-staging": [
+      {
+        "book": "framed-ink",
+        "note": "The value and silhouette plates are staging exercises: squint, remove shapes, and keep one idea readable."
+      },
+      {
+        "book": "the-visual-story",
+        "note": "Use one contrast pair (for example dark against light) to justify what you changed between your two staging thumbnails."
+      }
+    ],
+    "foundation-walk": [
+      {
+        "book": "animators-survival-kit",
+        "note": "The walk cycle section is the reference for contact, down, passing and up; work on paper and compare pose order, not style."
+      }
+    ],
+    "day-5": [
+      {
+        "book": "directing-the-story",
+        "note": "The early chapters ask what the audience needs to know and when; use that to test whether your story needs a goal, not a bigger setting."
+      }
+    ],
+    "day-6": [
+      {
+        "book": "understanding-comics",
+        "note": "The chapter on closure shows how a reader fills gaps between images, which is how a script's implied action becomes playable."
+      }
+    ],
+    "day-7": [
+      {
+        "book": "illusion-of-life",
+        "note": "The appeal and caricature discussion explains why a design needs a point of view, not just a silhouette."
+      }
+    ],
+    "day-8": [
+      {
+        "book": "illusion-of-life",
+        "note": "Its production chapters show what a studio actually recorded about characters; keep your own bible smaller but equally specific."
+      }
+    ],
+    "day-9": [
+      {
+        "book": "directing-the-story",
+        "note": "The board-to-shot examples show what information a panel must carry before someone else can draw the next one."
+      },
+      {
+        "book": "understanding-comics",
+        "note": "Panel-to-panel reading is the same skill an animatic tests: does the sequence make sense without narration?"
+      }
+    ],
+    "day-10": [
+      {
+        "book": "understanding-comics",
+        "note": "Time between panels is the animatic question; the book gives vocabulary for what your timing is doing to a reader."
+      }
+    ],
+    "day-12": [
+      {
+        "book": "framed-ink",
+        "note": "Its environment and value plates show how a location supports an action instead of decorating it."
+      }
+    ],
+    "day-17": [
+      {
+        "book": "acting-for-animators",
+        "note": "Objective, obstacle and action are the vocabulary for an acting pose; write one objective before you draw the expression."
+      }
+    ],
+    "day-18": [
+      {
+        "book": "acting-for-animators",
+        "note": "The listening and reaction material explains why a conversation is not two mouths alternating at the same speed."
+      },
+      {
+        "book": "animators-survival-kit",
+        "note": "Its dialogue and mouth-chart pages cover grouping shapes by sound rather than spelling each letter."
+      }
+    ],
+    "day-19": [
+      {
+        "book": "in-the-blink-of-an-eye",
+        "note": "Read the six criteria for a cut and use them to explain one edit you kept and one you removed."
+      }
+    ],
+    "day-20": [
+      {
+        "book": "in-the-blink-of-an-eye",
+        "note": "Its argument that emotion outranks continuity is a useful check before you polish a delivery file that tells no story."
+      }
+    ],
+    "character-construction": [
+      {
+        "book": "illusion-of-life",
+        "note": "The construction and model-sheet discussion shows what a usable design has to settle before costume and expression."
+      }
+    ],
+    "emotion-language": [
+      {
+        "book": "acting-for-animators",
+        "note": "Emotion as a response to a situation is the book's core claim; test one of your poses against it."
+      }
+    ],
+    "boards-camera": [
+      {
+        "book": "directing-the-story",
+        "note": "Its camera-and-story link explains why a shot choice is an information decision before it is a picture."
+      }
+    ],
+    "boards-animatic": [
+      {
+        "book": "understanding-comics",
+        "note": "Reading time between images is the animatic's raw material; use the book's vocabulary in your timing notes."
+      }
+    ],
+    "environment-light": [
+      {
+        "book": "framed-ink",
+        "note": "The chiaroscuro plates are lighting plans in values; copy the logic of one direction per scene."
+      }
+    ],
+    "editing-assembly": [
+      {
+        "book": "in-the-blink-of-an-eye",
+        "note": "The blink argument explains why a technically continuous rough cut can still feel wrong."
+      }
+    ],
+    "editing-finish": [
+      {
+        "book": "in-the-blink-of-an-eye",
+        "note": "Use its criteria to separate finishing decisions (picture, sound, captions) from taste preferences."
+      }
+    ],
+    "movement-cycles": [
+      {
+        "book": "animators-survival-kit",
+        "note": "Compare its walk, run and jump charts; the difference is support and timing, not playback speed."
+      }
+    ],
+    "cartoon-action": [
+      {
+        "book": "animators-survival-kit",
+        "note": "Its exaggeration examples show how far shape can stretch before the action stops reading."
+      }
+    ],
+    "emotion-timing": [
+      {
+        "book": "acting-for-animators",
+        "note": "Reaction needs time to register; the book's beat discussion explains why shortening a hold can remove the meaning."
+      }
+    ],
+    "short-capstone": [
+      {
+        "book": "the-visual-story",
+        "note": "Use one contrast pair from the book to state what your capstone's visual structure is doing across the whole short."
+      }
+    ]
+  }
+}

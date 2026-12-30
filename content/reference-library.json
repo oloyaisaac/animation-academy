@@ -1,0 +1,327 @@
+{
+  "format": 1,
+  "updated": "2026-12-30",
+  "policy": "Only public pages that were actually retrieved are listed. Each record states what the page contains and what this check did not establish. No page is listed to imply pricing, regional availability, installation success, streaming playback or a rights grant.",
+  "links": [
+    {
+      "id": "krita-animation-manual",
+      "kind": "Official manual",
+      "title": "Animation with Krita",
+      "publisher": "Krita documentation contributors",
+      "url": "https://docs.krita.org/en/user_manual/animation.html",
+      "verified": "2026-12-30",
+      "what": "Workflow page: keyframes, timeline/onion-skin/storyboard dockers, animatic in a video editor, 12 FPS and 800x450 small-test advice, RAM limits and incremental backups, then a walk-cycle introduction.",
+      "scope": "Page retrieved and read on 2026-12-30 (Krita Manual 5.3.0). No installation, hardware, regional download or playback test was performed."
+    },
+    {
+      "id": "krita-timeline",
+      "kind": "Official manual",
+      "title": "Animation Timeline Docker",
+      "publisher": "Krita documentation contributors",
+      "url": "https://docs.krita.org/en/reference_manual/dockers/animation_timeline.html",
+      "verified": "2026-12-30",
+      "what": "Describes the frame table as a dope sheet: rows are animated layers, columns are frame times, with holds, keyframes, clone frames and transport controls.",
+      "scope": "Page retrieved and read on 2026-12-30. Screenshots and control names may differ in your installed version; not tested on a device."
+    },
+    {
+      "id": "krita-onion-skin",
+      "kind": "Official manual",
+      "title": "Onion Skin Docker",
+      "publisher": "Krita documentation contributors",
+      "url": "https://docs.krita.org/en/reference_manual/dockers/onion_skin.html",
+      "verified": "2026-12-14",
+      "what": "Explains comparing previous and next drawings with independent tinting, and why an opaque background layer can hide the onion skin.",
+      "scope": "Complete page recorded as retrieved on 2026-12-14 in this repository's resource record; not re-fetched on 2026-12-30. UI behaviour may vary by version."
+    },
+    {
+      "id": "krita-storyboard",
+      "kind": "Official manual",
+      "title": "Storyboard Docker",
+      "publisher": "Krita documentation contributors",
+      "url": "https://docs.krita.org/en/reference_manual/dockers/storyboard_docker.html",
+      "verified": "2026-12-30",
+      "what": "Documents storyboard scenes with editable names, duration in seconds and frames, comments, reordering, preview and SVG/PDF export.",
+      "scope": "Page retrieved and read on 2026-12-30. Export behaviour depends on the installed version; export itself was not tested here."
+    },
+    {
+      "id": "krita-curves",
+      "kind": "Official manual",
+      "title": "Animation Curves Docker",
+      "publisher": "Krita documentation contributors",
+      "url": "https://docs.krita.org/en/reference_manual/dockers/animation_curves.html",
+      "verified": "2026-12-30",
+      "what": "Explains animating numeric properties such as opacity or a transform mask, with scalar keys, interpolation modes, tangent handles and bezier easing.",
+      "scope": "Page retrieved and read on 2026-12-30. The page itself warns the docker can be demanding on slower machines; no performance test was made here."
+    },
+    {
+      "id": "blender-animation-reference",
+      "kind": "Official manual",
+      "title": "Animation & Rigging reference index",
+      "publisher": "Blender Manual contributors",
+      "url": "https://docs.blender.org/manual/en/latest/animation/index.html",
+      "verified": "2026-12-14",
+      "what": "An index that separates keyframes and playback from later armatures, constraints and drivers.",
+      "scope": "Index recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. Linked chapters inside the manual were not all independently checked."
+    },
+    {
+      "id": "blender-keyframe-reference",
+      "kind": "Official manual",
+      "title": "Keyframes: Introduction",
+      "publisher": "Blender Manual contributors",
+      "url": "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html",
+      "verified": "2026-12-14",
+      "what": "A key stores a value at a time; interpolation controls values between keys and extrapolation controls values outside them.",
+      "scope": "Complete page recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. Advanced handle modes are outside this introduction."
+    },
+    {
+      "id": "blender-graph-editor",
+      "kind": "Official manual",
+      "title": "Graph Editor: F-Curves introduction",
+      "publisher": "Blender Manual contributors",
+      "url": "https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/introduction.html",
+      "verified": "2026-12-30",
+      "what": "Shows a property's value over time as a curve between a few keys, so easing is edited as shape rather than guessed frame by frame.",
+      "scope": "Page retrieved and read on 2026-12-30 (Blender 5.3 Manual). Reading a curve editor is not the same as animating in it."
+    },
+    {
+      "id": "blender-video-editing",
+      "kind": "Official manual",
+      "title": "Video Editing (Video Sequencer)",
+      "publisher": "Blender Manual contributors",
+      "url": "https://docs.blender.org/manual/en/latest/video_editing/index.html",
+      "verified": "2026-12-30",
+      "what": "Introduction to assembling clips on channels, adding fades and transitions, and synchronising audio, plus where project setup and rendering are documented.",
+      "scope": "Page retrieved and read on 2026-12-30. Codec/export support depends on the installed build and was not tested here."
+    },
+    {
+      "id": "blender-license",
+      "kind": "Licence page",
+      "title": "About the Blender licence",
+      "publisher": "Blender Foundation",
+      "url": "https://www.blender.org/about/license/",
+      "verified": "2026-12-14",
+      "what": "States that Blender is free/open source and that artwork you create with it can be used commercially.",
+      "scope": "Page recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. It does not license third-party assets, add-ons or downloaded training files."
+    },
+    {
+      "id": "blender-requirements",
+      "kind": "Official requirements",
+      "title": "Blender system requirements",
+      "publisher": "Blender Foundation",
+      "url": "https://www.blender.org/download/requirements/",
+      "verified": "2026-12-14",
+      "what": "Lists current minimum CPU, RAM, graphics and operating-system requirements, with a separate compatibility note for older releases.",
+      "scope": "Page recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. Published requirements do not prove your specific device works."
+    },
+    {
+      "id": "kdenlive-quick-start",
+      "kind": "Official manual",
+      "title": "Kdenlive Quick Start",
+      "publisher": "Kdenlive documentation contributors",
+      "url": "https://docs.kdenlive.org/en/getting_started/quickstart.html",
+      "verified": "2026-12-14",
+      "what": "Covers project bins, timeline tracks, trimming, saving a project and rendering a playable file.",
+      "scope": "Tutorial chunks through rendering recorded as read on 2026-12-14; not re-fetched on 2026-12-30. Older screenshots appear on the page; installer and regional access are outside this check."
+    },
+    {
+      "id": "kdenlive-installation",
+      "kind": "Official manual",
+      "title": "Installing Kdenlive",
+      "publisher": "Kdenlive documentation contributors",
+      "url": "https://docs.kdenlive.org/en/getting_started/installation.html",
+      "verified": "2026-12-14",
+      "what": "Official installation routes for the editor, including platform-specific options and packaging notes.",
+      "scope": "Page recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. No installer was downloaded or run here."
+    },
+    {
+      "id": "audacity-recording-basics",
+      "kind": "Official help",
+      "title": "Recording your voice with a microphone",
+      "publisher": "Audacity support",
+      "url": "https://support.audacityteam.org/basics/recording-your-voice-and-microphone",
+      "verified": "2026-12-14",
+      "what": "Explains choosing an input device, checking that audio is arriving and making a short test recording before a full take.",
+      "scope": "Official public guide recorded as retrieved and read on 2026-12-14; not re-fetched on 2026-12-30. No microphone or sound device was tested here."
+    },
+    {
+      "id": "audacity-set-levels",
+      "kind": "Official help",
+      "title": "Setting recording and playback levels",
+      "publisher": "Audacity support",
+      "url": "https://support.audacityteam.org/basics/recording-your-voice-and-microphone/setting-recording-levels-and-playback-levels",
+      "verified": "2026-12-14",
+      "what": "Explains recording gain versus playback volume and how to watch a level meter to avoid clipping or an unusably quiet take.",
+      "scope": "Official public guide recorded as retrieved and read on 2026-12-14; not re-fetched on 2026-12-30. Exact sliders differ between versions and devices."
+    },
+    {
+      "id": "pixar-hub",
+      "kind": "Educational unit",
+      "title": "Pixar in a Box (unit directory)",
+      "publisher": "Khan Academy with Pixar Animation Studios",
+      "url": "https://www.khanacademy.org/computing/pixar",
+      "verified": "2026-12-30",
+      "what": "A free unit directory: the art of storytelling, character, story structure, visual language, environment modelling, sets and staging, virtual cameras, rigging, animation and rendering, plus an orientation lesson.",
+      "scope": "Directory page retrieved and read on 2026-12-30. Individual videos and activities inside the units were not all opened; no account was created and playback was not tested."
+    },
+    {
+      "id": "pixar-story",
+      "kind": "Educational unit",
+      "title": "Pixar in a Box: the art of storytelling",
+      "publisher": "Khan Academy with Pixar Animation Studios",
+      "url": "https://www.khanacademy.org/computing/pixar/storytelling",
+      "verified": "2026-12-30",
+      "what": "Lesson and activity sequence on memory, favourite films, 'what if' premises, character and world, story spine, theme and three acts.",
+      "scope": "Unit contents listed from the directory page retrieved on 2026-12-30; individual activities were not completed. Reading activities are not an assessment."
+    },
+    {
+      "id": "pixar-animate",
+      "kind": "Educational unit",
+      "title": "Pixar in a Box: Animation",
+      "publisher": "Khan Academy with Pixar Animation Studios",
+      "url": "https://www.khanacademy.org/computing/pixar/animate",
+      "verified": "2026-12-30",
+      "what": "Unit page describing straight-ahead animation, linear interpolation, bezier curves and squash and stretch through a bouncing-ball exercise, plus a separate mathematics-of-curves lesson.",
+      "scope": "Unit page retrieved and read on 2026-12-30. The interactive tools, videos and practice questions inside it were not run; some practice items may need an account."
+    },
+    {
+      "id": "khan-story-spine",
+      "kind": "Educational video",
+      "title": "Story spine",
+      "publisher": "Khan Academy with Pixar Animation Studios",
+      "url": "https://www.khanacademy.org/partner-content/hass-storytelling/storytelling-pixar-in-a-box/ah-piab-story-structure/v/video1a-fine",
+      "verified": "2026-12-14",
+      "what": "A short video on the story-spine sentence frame that turns a situation into a cause-and-effect chain.",
+      "scope": "Page recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. Playback, captions and regional access were not tested here."
+    },
+    {
+      "id": "khan-character-wants",
+      "kind": "Educational video",
+      "title": "Wants vs. needs",
+      "publisher": "Khan Academy with Pixar Animation Studios",
+      "url": "https://www.khanacademy.org/partner-content/hass-storytelling/storytelling-pixar-in-a-box/ah-piab-character/v/2-character",
+      "verified": "2026-12-14",
+      "what": "A short character-unit video separating what a character wants from what they need, with the gap driving the story.",
+      "scope": "Page recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. Playback and regional access were not tested here."
+    },
+    {
+      "id": "openstax-acceleration",
+      "kind": "Textbook chapter",
+      "title": "2.4 Acceleration - College Physics 2e",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-4-acceleration",
+      "verified": "2026-12-14",
+      "what": "A legally hosted textbook section defining acceleration as a change in velocity, including a change of direction.",
+      "scope": "Chapter recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. Later examples and linked chapters were not fully reviewed; print and redistribution terms are separate."
+    },
+    {
+      "id": "openstax-sound",
+      "kind": "Textbook chapter",
+      "title": "17.1 Sound - College Physics 2e",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-1-sound",
+      "verified": "2026-12-30",
+      "what": "Explains sound as a pressure wave: compression and rarefaction, why amplitude falls with distance, and how the ear responds.",
+      "scope": "Page retrieved and read on 2026-12-30. It is a physics chapter, not a mixing or loudness-standards guide; the maths is optional for younger learners."
+    },
+    {
+      "id": "copyright-basics",
+      "kind": "Rights guidance",
+      "title": "What is Copyright?",
+      "publisher": "U.S. Copyright Office",
+      "url": "https://www.copyright.gov/what-is-copyright/",
+      "verified": "2026-12-30",
+      "what": "Plain-language explanation of originality and fixation, who owns a work, the exclusive rights, duration, registration, public domain and where exceptions such as fair use sit.",
+      "scope": "Page retrieved and read on 2026-12-30. It explains United States federal law only; local law and legal advice are outside its scope and outside this Academy's claims."
+    },
+    {
+      "id": "copyright-fair-use",
+      "kind": "Rights guidance",
+      "title": "U.S. Copyright Office Fair Use Index",
+      "publisher": "U.S. Copyright Office",
+      "url": "https://www.copyright.gov/fair-use/",
+      "verified": "2026-12-30",
+      "what": "Describes the four fair-use factors and indexes court decisions, while stating that fair use is decided case by case and is not a fixed percentage of a work.",
+      "scope": "Page retrieved and read on 2026-12-30. It is not legal advice, not a permission and not an international rule; individual case summaries were not reviewed."
+    },
+    {
+      "id": "creative-commons-licenses",
+      "kind": "Licence page",
+      "title": "Creative Commons licences list",
+      "publisher": "Creative Commons",
+      "url": "https://creativecommons.org/licenses/",
+      "verified": "2026-12-30",
+      "what": "Index of the CC 4.0 and earlier licence deeds and legal codes, including the attribution, non-commercial, no-derivatives and share-alike variants.",
+      "scope": "Licence index retrieved and read on 2026-12-30. Each deed's conditions still have to be read for the specific work you use; a licence link is not permission for a different asset."
+    },
+    {
+      "id": "wipo-copyright",
+      "kind": "Rights guidance",
+      "title": "Copyright (WIPO)",
+      "publisher": "World Intellectual Property Organization",
+      "url": "https://www.wipo.int/en/web/copyright/",
+      "verified": "2026-12-30",
+      "what": "International overview of copyright: protected works, economic and moral rights, automatic protection under the Berne Convention and voluntary registration systems.",
+      "scope": "Page retrieved and read on 2026-12-30, after the site moved from /copyright/en/ to /en/web/copyright/. National law, collective management details and legal advice are outside this check."
+    },
+    {
+      "id": "spring-production-reference",
+      "kind": "Production example",
+      "title": "Spring - official production overview",
+      "publisher": "Blender Studio, written and directed by Andy Goralczyk",
+      "url": "https://studio.blender.org/projects/spring/",
+      "verified": "2026-12-14",
+      "what": "A published overview of an animated short showing the kinds of production records a team keeps: concept art, model sheets, storyboard previews and production articles.",
+      "scope": "Overview recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. Full-film playback, training files and subscription entitlements were not verified, and no assets should be reused without checking their own terms."
+    },
+    {
+      "id": "flow-get-started",
+      "kind": "Official help",
+      "title": "Get started with Google Flow",
+      "publisher": "Google Flow Help",
+      "url": "https://support.google.com/flow/answer/16353333?hl=en",
+      "verified": "2026-12-30",
+      "what": "Eligibility page: verified age of 18 or over, supported regions, Chromium-based desktop browser, subscription tiers and 50 daily credits without a subscription.",
+      "scope": "Page retrieved and read on 2026-12-30. Terms, regions, credits and features change without notice; re-check the live page at use time and never create an account with false age details."
+    },
+    {
+      "id": "flow-credits",
+      "kind": "Official help",
+      "title": "Manage your Google Flow credits",
+      "publisher": "Google Flow Help",
+      "url": "https://support.google.com/flow/answer/16526234?hl=en",
+      "verified": "2026-12-30",
+      "what": "Explains daily credit refresh, peak-hour limits for non-subscribers and a per-generation cost table by model and resolution, with the warning that limits can change.",
+      "scope": "Page retrieved and read on 2026-12-30. No prices or credit figures are repeated as promises in this Academy; treat everything here as dated and check the live page."
+    },
+    {
+      "id": "gemini-regions",
+      "kind": "Official documentation",
+      "title": "Gemini API available regions",
+      "publisher": "Google AI for Developers",
+      "url": "https://ai.google.dev/gemini-api/docs/available-regions",
+      "verified": "2026-12-14",
+      "what": "Lists the countries and territories where the Gemini API is documented as available, with a note that availability does not override age or client restrictions.",
+      "scope": "Page recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. A listed region is not proof that your account, plan or device can use the service."
+    },
+    {
+      "id": "openai-minor-guidance",
+      "kind": "Official documentation",
+      "title": "Under-18 API guidance",
+      "publisher": "OpenAI developer documentation",
+      "url": "https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance",
+      "verified": "2026-12-14",
+      "what": "Guidance requiring extra safeguards when a product may be used by minors, including age-appropriate content controls and limits on children's personal data.",
+      "scope": "Page recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. This Academy uses it as a caution source only; no under-18 assistant access is offered."
+    },
+    {
+      "id": "krita-license",
+      "kind": "Licence page",
+      "title": "Krita licence",
+      "publisher": "Krita Foundation",
+      "url": "https://krita.org/en/about/license/",
+      "verified": "2026-12-14",
+      "what": "States that Krita is free software under the GPL, that work you make with it can be sold, and that local use needs no account.",
+      "scope": "Page recorded as retrieved on 2026-12-14; not re-fetched on 2026-12-30. It does not clear third-party brushes, fonts or reference images, or store-account age terms."
+    }
+  ]
+}

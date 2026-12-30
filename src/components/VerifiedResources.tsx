@@ -2,6 +2,18 @@
 import { useState } from "react";
 import type { Lesson } from "@/lib/curriculum";
 import { resourcesForLessons, type LearningResource } from "@/lib/resources";
+import {
+  lessonsWithReferences,
+  referenceChecked,
+  referenceLinks,
+  referencesFor,
+} from "@/lib/curriculum/references";
+
+/** How many authored lessons attach each further-reading page. */
+const referenceUsage = new Map<string, number>();
+for (const lessonId of lessonsWithReferences())
+  for (const { link } of referencesFor(lessonId))
+    referenceUsage.set(link.id, (referenceUsage.get(link.id) ?? 0) + 1);
 export default function VerifiedResources({
   lessons,
   search,
@@ -143,6 +155,56 @@ export default function VerifiedResources({
       {!resources.length && (
         <p>No documentation matches the selected filters.</p>
       )}
+      <details className="lesson-references">
+        <summary>
+          Further-reading directory: {referenceLinks.length} checked pages used
+          inside the lessons
+        </summary>
+        <p>
+          Each lesson links two or three of these pages beside its own
+          explanation, with a note saying what that page clarifies there. This
+          directory is only an index. A page may move or change after its
+          checked date ({referenceChecked}); listing it proves no installation,
+          account access, price or reuse permission.
+        </p>
+        <p role="status">
+          {
+            referenceLinks.filter((link) =>
+              [link.title, link.publisher, link.what, link.kind]
+                .join(" ")
+                .toLowerCase()
+                .includes(search.toLowerCase()),
+            ).length
+          }{" "}
+          pages shown.
+        </p>
+        {referenceLinks
+          .filter((link) =>
+            [link.title, link.publisher, link.what, link.kind]
+              .join(" ")
+              .toLowerCase()
+              .includes(search.toLowerCase()),
+          )
+          .map((link) => (
+            <article key={link.id}>
+              <h4>
+                <a href={link.url} target="_blank" rel="noreferrer">
+                  {link.title}
+                </a>
+              </h4>
+              <p>
+                {link.publisher} · {link.kind} · checked {link.verified} ·
+                attached to {referenceUsage.get(link.id) ?? 0} lessons
+              </p>
+              <p>
+                <strong>What it contains:</strong> {link.what}
+              </p>
+              <p className="caption">
+                <strong>Check scope:</strong> {link.scope}
+              </p>
+            </article>
+          ))}
+      </details>
     </section>
   );
 }

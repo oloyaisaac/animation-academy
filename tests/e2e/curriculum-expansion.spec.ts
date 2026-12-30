@@ -25,13 +25,14 @@ test("foundation navigation, original visuals and verified links on mobile", asy
       page.getByRole("img", { name: w.visual.caption }),
     ).toBeVisible();
     await expect(page.getByText(w.adult, { exact: true })).toBeVisible();
-    const reading = page
-      .locator("a.resource-link")
-      .filter({ hasText: "Additional reading" });
-    await expect(reading).toHaveAttribute(
-      "href",
-      /^https:\/\/(docs.krita.org|docs.blender.org)\//,
-    );
+    // The old generic "Additional reading" link is retired: this day now lists its
+    // own reference checks and book citations instead.
+    await expect(
+      page.locator("a.resource-link").filter({ hasText: "Additional reading" }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("region", { name: "Further reading for this lesson" }),
+    ).toBeVisible();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth + 1,

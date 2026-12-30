@@ -1,3 +1,35 @@
+## Finish-them batch — figures, books, craft routes, packs, progression, video ledger (2026-12-30)
+
+Implemented the eight gaps raised after the further-reading layer, rather than only describing them.
+
+- **Video link ledger (machine, not human).** `content/video-health.json` records all 27 source ids with the oEmbed-resolved title and author. 25 were re-confirmed on 2026-12-30; the two synthetic Khan ids keep their earlier record and say so. Each video in the reader now prints what the check did and did not prove: *"That is not a playback test, a full watch or a regional availability check."* `src/lib/video-reports.ts` adds a learner problem form (6 categories) stored in this browser only, with copy-as-text; it is explicitly a note, not a moderation queue.
+- **Original worked figures.** 9 authored SVGs (`ball-spacing`, `arc-easing`, `jump-arc`, `overlap-lag`, `walk-cycle`, `staging-values`, `shot-sizes`, `light-direction`, `mouth-chart`) drawn as geometry, mapped to 21 study days. No film frame, book page or tutorial still is traced, embedded or referenced by URL.
+- **Book citations without links.** 8 titles with publisher, "why it is worth reading", topics to look at, a per-book caution (editions, page numbers, region) and a per-lesson note; 33 days. `content/book-references.json` contains no URL at all and a test enforces that.
+- **Stage 6–9 AI posture decided, with a route.** Decision recorded in `content/craft-routes.json`: tools stay optional and adult-operated, and every stage 6–9 day (8 core + 24 studies) carries a craft-first route that reaches the same criteria with paper, pencil and a camera. Each route has principles, steps, checks, an adult version and a younger version.
+- **Legacy generic "additional reading" link retired from the UI.** The data field stays for stored-curriculum round-trip compatibility (the frozen DB export and seed must keep matching), but the reader no longer surfaces one anonymous docs URL per day; it shows the day's own dated references and book citations instead. Three tests updated accordingly.
+- **Printable/offline stage packs.** `npm run packs:build` generates one self-contained HTML page per stage (no script, no embed, no external asset) with teaching, exercises, figures, book citations and verified addresses; print or save as PDF. Generated files are ignored by Git and built by `prebuild`/`predev`/`pretest`. Gated model answers are deliberately excluded.
+- **Rubric progression.** `src/lib/skill-progression.ts` + `SkillProgression` panel read only saved household reviews: version history, latest outcome, criteria passed, most repeated failures, next recorded action and stage coverage — with an explicit "not independent certification" statement and an empty state until real evidence exists.
+- **Owner-run signed-in acceptance** procedure in `docs/review/AUTH_ACCEPTANCE.md`, marked **NOT RUN**, with what the local SQL/unit/browser evidence does and does not prove.
+
+Verification: `npm run typecheck` PASS, `npm run build` PASS, `npm test` **155/155 PASS**, full Playwright **65/67 PASS** with the same two pre-existing `tests/e2e/auth.spec.ts` environment failures (missing Supabase configuration), and three new/updated specs covering figures, book citations, link-check notes, craft routes, local video reports, rubric progression and pack serving.
+
+Not claimed: any human full watch of any video, any Uganda/regional playback test, any signed-in cross-device acceptance, any independent review of the figures' or books' pedagogy. oEmbed proves existence, title and author only.
+
+## Lesson further reading — verified link layer (2026-12-30)
+
+Requested increment: add clarifying links inside the lessons. Implemented as a new **optional further-reading layer**, not new curriculum, assessment or permission.
+
+- `content/reference-library.json`: 32 checked sources from 15 hosts (Krita, Blender manual/licence/requirements, Kdenlive, Audacity support, Pixar in a Box, OpenStax, U.S. Copyright Office, Creative Commons, WIPO, Blender Studio, Google Flow help, Gemini regions, OpenAI under-18 guidance, Krita licence). Each record states what the page contains and what the check did **not** establish.
+- `content/lesson-references.json`: 167 attachments covering **all 80 study packs** (30 core + 50 advanced), two to four per pack, each with a lesson-specific note saying how that page clarifies that day.
+- Rendered in the daily reader, on each advanced learning day (the study's own links, not the parent's), and as a searchable "Further-reading directory" in the resource library.
+- 16 sources were retrieved on 2026-12-30 for this increment; 16 were already recorded as retrieved on 2026-12-14 and keep that date instead of being re-dated.
+- `docs/review/further-reading-ledger.csv` (32 rows, all human-review columns PENDING) and `docs/LESSON_REFERENCES.md` (policy, add/repair procedure, known gaps) added.
+- Opening a link never completes a lesson; the paper demonstration still stands alone; no price, region, installation, playback or rights permission is claimed from a link.
+
+Verification: new `tests/lesson-references.test.ts` (6 tests: library integrity, 80/80 coverage, note quality/uniqueness, defensive lookups, and negative validation cases) plus two new browser tests (advanced-day links, resource-library directory). Full local suite **145/145 unit/integration PASS**, `npm run typecheck` PASS, `npm run build` PASS, targeted mobile novice tests PASS in dark mode with no horizontal overflow.
+
+Not claimed: human re-check of any source, full audiovisual review, regional playback, hosted signed-in acceptance. No new lesson content, no database/schema change, no learner record touched.
+
 ## Final full-browser regression and merge reconciliation
 
 Full Playwright suite against the production-mode latest functional build on port3009: **59/59 PASS in6.5minutes**, exit0. No assertion changes or runtime modifications in this run. Includes desktop/mobile dark surfaces, browser-local persistence/profile isolation, exercise/scenario gating, actual local media playback, evidence/history, auth-route protection, mocked cloud transport/failure/conflict paths. This is not a fresh signed-in hosted production session, third-party audiovisual review or Uganda playback test.

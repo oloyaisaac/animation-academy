@@ -1,0 +1,835 @@
+{
+  "format": 1,
+  "verified": "2026-12-30",
+  "note": "Each lesson links two or three optional outside pages and states how each one clarifies that lesson. A link is further reading, never a completion requirement and never evidence of mastery.",
+  "lessons": {
+    "day-1": [
+      {
+        "id": "krita-timeline",
+        "note": "The frame table is a dope sheet: one column per frame time, with holds drawn as lines. Compare that model with your eight numbered cards."
+      },
+      {
+        "id": "pixar-animate",
+        "note": "Optional computer alternative: the same straight-ahead versus planned comparison, animated with a ball instead of a dot. Watch the spacing, not the polish."
+      }
+    ],
+    "day-2": [
+      {
+        "id": "pixar-animate",
+        "note": "A second look at squash and stretch plus interpolation as a curve. Compare the impact spacing with your own strip; do not copy their timing."
+      },
+      {
+        "id": "openstax-acceleration",
+        "note": "Read only the opening definitions: speeding up and slowing down are changes in velocity, which is what widening and tightening gaps in your bounce must show."
+      }
+    ],
+    "foundation-weight": [
+      {
+        "id": "openstax-acceleration",
+        "note": "Use the definition to say precisely why heavy objects do not get 'more gravity': what changes on screen is spacing, contact and settle, not the value of g."
+      },
+      {
+        "id": "pixar-animate",
+        "note": "The unit's ball exercise shows the same impact idea with keys and curves; skim it to confirm your study changes shape and spacing, not only speed."
+      }
+    ],
+    "foundation-pendulum": [
+      {
+        "id": "blender-graph-editor",
+        "note": "Two keys plus a curve is exactly your swing: the handles at each end are slow-in and slow-out drawn as a graph. Useful even if you never open Blender."
+      },
+      {
+        "id": "krita-curves",
+        "note": "If you test the swing with a rotating transform instead of drawings, this page documents the interpolation modes you would use, including constant holds."
+      }
+    ],
+    "foundation-jump": [
+      {
+        "id": "pixar-animate",
+        "note": "Ball lessons compress anticipation, contact and settle into a few keys; borrow the idea of reading a chart, not the exercise's timing, for your jump."
+      },
+      {
+        "id": "openstax-acceleration",
+        "note": "Only the definition is needed: the rise and fall of a jump accelerate in opposite directions, so the gaps are not mirror images."
+      }
+    ],
+    "foundation-overlap": [
+      {
+        "id": "krita-onion-skin",
+        "note": "Onion skin exists to compare neighbouring drawings; use that previous/next habit to check whether your loose part arrives late."
+      },
+      {
+        "id": "blender-animation-reference",
+        "note": "The index separates body animation from delayed parts such as cloth and constraints. Read section titles only to see where overlap lives in a 3D pipeline."
+      }
+    ],
+    "foundation-staging": [
+      {
+        "id": "pixar-hub",
+        "note": "Open the sets-and-staging and virtual-camera units from this directory to see why staging is decided before a shot is animated."
+      },
+      {
+        "id": "krita-storyboard",
+        "note": "Scene names, durations and comments in this docker record what a viewer must notice, which is the same job as your staging chart."
+      }
+    ],
+    "foundation-walk": [
+      {
+        "id": "krita-animation-manual",
+        "note": "Scroll to 'Introduction to animation: How to make a walk cycle' for mirrored contacts and a planted-foot check; work on paper rather than copying drawings."
+      },
+      {
+        "id": "krita-timeline",
+        "note": "Holds and the loop seam are visible in a frame table; use that model to make sure your last contact is not an accidental duplicate frame."
+      }
+    ],
+    "day-3": [
+      {
+        "id": "spring-production-reference",
+        "note": "A real short's published records show one pipeline's decisions. Use it as a case study of technique choices, not a style to imitate."
+      },
+      {
+        "id": "pixar-hub",
+        "note": "The unit directory puts drawing exercises beside modelling, rigging and rendering tasks: the style-versus-technique distinction in practice."
+      }
+    ],
+    "day-4": [
+      {
+        "id": "spring-production-reference",
+        "note": "Look for the kinds of documents a production keeps (design, boards, logs) and name one decision you can repeat on your own original scene."
+      },
+      {
+        "id": "blender-animation-reference",
+        "note": "The manual's section titles map production departments; they help you say which decision you are analysing instead of praising a result."
+      }
+    ],
+    "day-5": [
+      {
+        "id": "khan-character-wants",
+        "note": "Pixar's wants-versus-needs video is a short second example of the goal, obstacle and choice triangle in today's lesson."
+      },
+      {
+        "id": "pixar-story",
+        "note": "The storytelling activities turn a memory or a 'what if' into stakes; use one as a paper warm-up when your three outlines feel flat."
+      }
+    ],
+    "day-6": [
+      {
+        "id": "pixar-story",
+        "note": "Beats, theme and three acts are named in this unit; use them to label your script before writing dialogue, not to replace your own structure."
+      },
+      {
+        "id": "khan-story-spine",
+        "note": "The story spine is a sentence frame for cause and effect; read your script against it to find a missing 'because of that'."
+      }
+    ],
+    "day-7": [
+      {
+        "id": "khan-character-wants",
+        "note": "Internal versus external traits, wants versus needs: use that split to justify a silhouette and expression choice with a reason, not a mood."
+      },
+      {
+        "id": "spring-production-reference",
+        "note": "See what a production actually records about a character before calling a design sheet complete; keep yours smaller but equally specific."
+      }
+    ],
+    "day-8": [
+      {
+        "id": "spring-production-reference",
+        "note": "This overview shows the categories of records a character bible replaces for a small team. Copy the categories, never the assets."
+      },
+      {
+        "id": "khan-character-wants",
+        "note": "A bible needs behaviour as well as appearance; the stakes and needs questions here quickly expose an empty behaviour section."
+      }
+    ],
+    "day-9": [
+      {
+        "id": "krita-storyboard",
+        "note": "Scenes with durations, comments and reordering: the same information a paper board must carry before another person can use it."
+      },
+      {
+        "id": "pixar-hub",
+        "note": "The virtual-camera and sets-and-staging units explain why camera placement belongs with the board; open them from this directory."
+      }
+    ],
+    "day-10": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Bins, tracks, trimming and rendering are the animatic mechanics; note the page's separation between a saved project and a playable export."
+      },
+      {
+        "id": "krita-storyboard",
+        "note": "Scene durations set in a storyboard are the numbers you carry straight into a timeline; they are your first timing decision."
+      }
+    ],
+    "day-11": [
+      {
+        "id": "flow-get-started",
+        "note": "Official eligibility page: age verification, supported regions, browser and daily credits. Read it before an adult opens any generation session."
+      },
+      {
+        "id": "gemini-regions",
+        "note": "Region availability, with an explicit warning that it does not override age or client restrictions; use it to explain why 'it worked for someone else' proves nothing."
+      }
+    ],
+    "day-12": [
+      {
+        "id": "pixar-hub",
+        "note": "The environment-modelling unit, reachable here, shows what artists decide about a location before it can support an action."
+      },
+      {
+        "id": "spring-production-reference",
+        "note": "Notice that a production tracks an environment as a separate asset with its own decisions, not as decoration behind a character."
+      }
+    ],
+    "day-13": [
+      {
+        "id": "flow-get-started",
+        "note": "Read the official consistency wording, then keep writing your own invariants; a tool page describes an offer, not a guarantee for your shot."
+      },
+      {
+        "id": "gemini-regions",
+        "note": "Eligibility and availability belong in an honest test plan: record only what you could actually run, and what you could not."
+      }
+    ],
+    "day-14": [
+      {
+        "id": "flow-credits",
+        "note": "Credit costs and refresh rules decide how many variants an adult can really generate; plan the review batch from the live page, never from a note."
+      },
+      {
+        "id": "flow-get-started",
+        "note": "The eligibility page keeps a twenty-variation plan realistic: check region, age and credits before promising a batch to a partner."
+      }
+    ],
+    "day-15": [
+      {
+        "id": "pixar-animate",
+        "note": "One action, one camera: compare the unit's single-ball exercise with your brief, which must state start, action, end and what stays still."
+      },
+      {
+        "id": "flow-get-started",
+        "note": "The official page states what the tool offers and who may use it; a brief should demand only controls the page actually documents."
+      }
+    ],
+    "day-16": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Selection is an editing decision; the trimming section shows how choosing a usable take is separate from producing one."
+      },
+      {
+        "id": "flow-credits",
+        "note": "Generating more clips costs credits; use the live cost table to argue for selecting a good clip rather than producing another."
+      }
+    ],
+    "day-17": [
+      {
+        "id": "khan-character-wants",
+        "note": "Acting starts with an intention. Wants versus needs is a compact way to write what your character is trying to get from the other one."
+      },
+      {
+        "id": "pixar-story",
+        "note": "The character and world activity gives a paper route to a performance intention when your drawn expressions are still simple."
+      }
+    ],
+    "day-18": [
+      {
+        "id": "audacity-recording-basics",
+        "note": "Device choice and a short test recording come before performance notes; a clear take is the raw material for dialogue timing."
+      },
+      {
+        "id": "audacity-set-levels",
+        "note": "Recording level is not playback volume; watch the meter so a good performance is not ruined by clipping or a whispering take."
+      }
+    ],
+    "day-19": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "The track and trim sections describe rough-cut mechanics; keep decisions in the saved project and export only for review."
+      },
+      {
+        "id": "blender-video-editing",
+        "note": "An alternative editor's overview: channels, fades and audio sync. Read it to compare vocabulary, not to switch tools mid-project."
+      }
+    ],
+    "day-20": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Rendering is described as a separate step from saving; that is exactly the delivery-versus-project distinction today's lesson tests."
+      },
+      {
+        "id": "blender-video-editing",
+        "note": "Setup and rendering sections show the same export chain in another tool; useful for naming what your deliverable must include."
+      }
+    ],
+    "day-21": [
+      {
+        "id": "spring-production-reference",
+        "note": "A published production overview is a map of handoffs; identify one check a small team could copy without copying their files."
+      },
+      {
+        "id": "blender-animation-reference",
+        "note": "The department-by-department index is a reminder that a pipeline is a chain of named inputs and checks, not a folder of finished shots."
+      }
+    ],
+    "day-22": [
+      {
+        "id": "krita-animation-manual",
+        "note": "Workflow, memory limits, backups and a first walk cycle; read the limits section before planning your first Krita test."
+      },
+      {
+        "id": "blender-keyframe-reference",
+        "note": "Two keys, interpolation and extrapolation: the smallest honest first Blender test, and a check on what 'keyframe' means outside Krita."
+      },
+      {
+        "id": "blender-requirements",
+        "note": "Check current requirements before installing anything; published minimums do not prove your specific machine is comfortable."
+      }
+    ],
+    "day-23": [
+      {
+        "id": "copyright-basics",
+        "note": "Ownership, originality, fixation and registration explained plainly: use it to write a rights ledger entry in specific, checkable terms."
+      },
+      {
+        "id": "creative-commons-licenses",
+        "note": "If you use someone else's work, the licence variant decides attribution, derivatives and commercial use; read the deed for that exact asset."
+      }
+    ],
+    "day-24": [
+      {
+        "id": "copyright-fair-use",
+        "note": "Four factors, decided case by case, with no safe percentage. Use it to reject a confident 'educational use is always fine' claim."
+      },
+      {
+        "id": "wipo-copyright",
+        "note": "An international overview: protection is automatic in Berne Convention countries, and moral rights exist alongside economic ones."
+      },
+      {
+        "id": "copyright-basics",
+        "note": "Registration, public domain and duration in plain language; check the rules where you publish, not only where you live."
+      }
+    ],
+    "causal-concepts": [
+      {
+        "id": "khan-character-wants",
+        "note": "A concept is a goal plus opposition; the wants-versus-needs gap gives three drafts genuinely different engines instead of renamed plots."
+      },
+      {
+        "id": "pixar-story",
+        "note": "The storytelling activities produce premises from memory and 'what if'; generate three and compare before polishing one."
+      }
+    ],
+    "world-rules": [
+      {
+        "id": "pixar-hub",
+        "note": "The sets and environment units show how a production fixes the rules of a place; translate that into five enforceable rules for yours."
+      },
+      {
+        "id": "khan-story-spine",
+        "note": "A rule matters only if it changes an action; the story spine tests whether your rule actually causes a beat."
+      }
+    ],
+    "scene-turns": [
+      {
+        "id": "pixar-story",
+        "note": "Theme and act structure are the unit's words for a scene that changes something; use them to check your turn, not to pad it."
+      },
+      {
+        "id": "khan-story-spine",
+        "note": "Read your scene against 'because of that': if the turn could be removed and nothing changes, the scene has no causal job."
+      }
+    ],
+    "structure-scale": [
+      {
+        "id": "khan-story-spine",
+        "note": "A short and a feature use the same spine at different scale; compare how many 'because of that' steps each can honestly carry."
+      },
+      {
+        "id": "pixar-story",
+        "note": "Three-act structure is described here as a pacing tool; use it to argue why a three-beat short should stay short."
+      }
+    ],
+    "pilot-draft": [
+      {
+        "id": "pixar-story",
+        "note": "A rough pilot needs an ending; the act activities are a paper way to test whether your draft actually resolves."
+      },
+      {
+        "id": "krita-storyboard",
+        "note": "Scene durations and ordering show that a rough draft is a sequence of timed decisions, not only dialogue on a page."
+      }
+    ],
+    "character-construction": [
+      {
+        "id": "khan-character-wants",
+        "note": "Internal and external traits are separate design problems; use the split to test whether costume attaches to your construction system."
+      },
+      {
+        "id": "spring-production-reference",
+        "note": "Production records show model sheets and turnarounds behind a character; note the categories you can reproduce on paper."
+      }
+    ],
+    "emotion-language": [
+      {
+        "id": "khan-character-wants",
+        "note": "Emotion is a response to a situation: wants, needs and stakes give the situation a reason, which is what a mouth symbol cannot supply."
+      },
+      {
+        "id": "pixar-animate",
+        "note": "The ball exercise delivers emotion through timing and shape alone; use it to prove a pose reads without a face."
+      }
+    ],
+    "character-performance": [
+      {
+        "id": "pixar-animate",
+        "note": "Timing and spacing carry intention before detail; the ball unit isolates that in a way a full character hides."
+      },
+      {
+        "id": "spring-production-reference",
+        "note": "An acting sheet is a handoff; compare the record categories a production publishes with what another animator would need from you."
+      }
+    ],
+    "boards-camera": [
+      {
+        "id": "pixar-hub",
+        "note": "The virtual-camera unit, opened from this directory, explains camera choice as an information decision rather than decoration."
+      },
+      {
+        "id": "krita-storyboard",
+        "note": "Panels with stated durations and comments show a shot's job; write the camera intention in the panel, not in your head."
+      }
+    ],
+    "boards-animatic": [
+      {
+        "id": "krita-storyboard",
+        "note": "Scene durations are the animatic's first numbers; export or transcribe them before opening a timeline."
+      },
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Bins, tracks and trimming are the animatic mechanics; keep the timed boards and the project separate from the review export."
+      }
+    ],
+    "image-production": [
+      {
+        "id": "flow-get-started",
+        "note": "An asset pack for a real workflow has to respect eligibility, credits and current terms; read the official page before planning the pack."
+      },
+      {
+        "id": "creative-commons-licenses",
+        "note": "If an asset includes someone else's texture or reference, the licence variant decides reuse; keep the deed with the file."
+      }
+    ],
+    "image-refinement": [
+      {
+        "id": "flow-get-started",
+        "note": "Refinement only counts against a stated brief; the official page names what the tool currently offers so you do not invent controls."
+      },
+      {
+        "id": "copyright-basics",
+        "note": "Refining borrowed material does not transfer ownership; this explains what originality and derivative works mean."
+      }
+    ],
+    "environment-space": [
+      {
+        "id": "pixar-hub",
+        "note": "Environment modelling and sets-and-staging units both start from spatial planning, which is what your floor plan and scale guides are."
+      },
+      {
+        "id": "krita-animation-manual",
+        "note": "Low-resolution small tests and planned clips: the same economy applies to a background you will reuse across shots."
+      }
+    ],
+    "environment-light": [
+      {
+        "id": "pixar-hub",
+        "note": "Lighting and rendering sit at the end of the unit directory; read what those departments decide before writing a lighting plan."
+      },
+      {
+        "id": "spring-production-reference",
+        "note": "A production keeps lighting decisions as records per shot; copy that habit for each story condition in your location."
+      }
+    ],
+    "world-continuity": [
+      {
+        "id": "spring-production-reference",
+        "note": "Continuity is a records problem before it is an art problem; see what a production publishes as its source of truth."
+      },
+      {
+        "id": "pixar-hub",
+        "note": "Sets and environment units show fixed geography; the episode state that changes is your addition and must be written down."
+      }
+    ],
+    "identity-master": [
+      {
+        "id": "flow-get-started",
+        "note": "A controlled variation plan depends on what the tool actually exposes; the official page is the only honest source for that."
+      },
+      {
+        "id": "gemini-regions",
+        "note": "Record what you could not run. A comparison standard that silently changes tool, region or plan is not a controlled test."
+      }
+    ],
+    "identity-review": [
+      {
+        "id": "flow-get-started",
+        "note": "An evidence ledger must cite what actually happened, including eligibility and limits; this page is the citable source for those facts."
+      },
+      {
+        "id": "openai-minor-guidance",
+        "note": "Extra safeguards apply when minors may use a generative product; use it to justify why your review stays adult-supervised."
+      }
+    ],
+    "image-diagnosis": [
+      {
+        "id": "flow-get-started",
+        "note": "Classify a defect before regenerating: the official page states which features exist, so a 'wrong camera' is not blamed on an undocumented control."
+      },
+      {
+        "id": "copyright-basics",
+        "note": "A rights defect is not a visual defect; this explains what ownership covers so you can label the problem correctly."
+      }
+    ],
+    "movement-mechanics": [
+      {
+        "id": "pixar-animate",
+        "note": "Support changes and timing are easier to read in a ball exercise than in a full figure; use it to check your weight-transfer claim."
+      },
+      {
+        "id": "openstax-acceleration",
+        "note": "Keep the vocabulary exact: a change of direction is acceleration, which is why a turn is not 'just slower'."
+      }
+    ],
+    "movement-cycles": [
+      {
+        "id": "krita-animation-manual",
+        "note": "The walk-cycle introduction is a worked contact/passing sequence; compare its key poses with your run and jump charts."
+      },
+      {
+        "id": "krita-timeline",
+        "note": "Holds and the loop seam are visible in a frame table; use it to check that your cycle repeats without a hitch."
+      }
+    ],
+    "cartoon-action": [
+      {
+        "id": "pixar-animate",
+        "note": "Exaggerated action still obeys timing and spacing; the ball unit shows how far you can push shape before it stops reading."
+      },
+      {
+        "id": "openstax-acceleration",
+        "note": "Use the definition only: impossible cartoon physics still needs a stated direction change to look deliberate rather than accidental."
+      }
+    ],
+    "emotion-timing": [
+      {
+        "id": "krita-timeline",
+        "note": "A hold is a decision, and the frame table makes its length visible; that is where a reaction's meaning is settled."
+      },
+      {
+        "id": "pixar-animate",
+        "note": "The ball exercise puts timing before detail; apply that order when you place a reaction beat."
+      }
+    ],
+    "motion-direction": [
+      {
+        "id": "flow-get-started",
+        "note": "A motion brief should ask only for documented controls; check the official page before promising one action and a fixed camera."
+      },
+      {
+        "id": "pixar-animate",
+        "note": "One action at a time is the rule in the ball unit too; that is what makes a shot judgeable."
+      }
+    ],
+    "video-plan": [
+      {
+        "id": "gemini-regions",
+        "note": "Plan from verified availability, not from a tutorial's location; this is the documented source for regions."
+      },
+      {
+        "id": "flow-credits",
+        "note": "Cost per generation and daily refresh decide how many tests a plan can afford; read the live table."
+      }
+    ],
+    "temporal-diagnosis": [
+      {
+        "id": "krita-onion-skin",
+        "note": "Flicker and drift are easier to see by comparing neighbours than by watching once at speed; onion skin is that comparison in tool form."
+      },
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Scrubbing and trimming a timeline exposes duplicated frames and one-frame gaps that full-speed playback hides."
+      }
+    ],
+    "cartoon-chase": [
+      {
+        "id": "pixar-animate",
+        "note": "A chase is timing and spacing plus geography; the ball unit's arcs are the mechanical half of the joke."
+      },
+      {
+        "id": "khan-story-spine",
+        "note": "A comic reversal needs a cause the audience can follow; test the chase against 'because of that'."
+      }
+    ],
+    "motion-multishot": [
+      {
+        "id": "pixar-hub",
+        "note": "Virtual-camera and sets units show how position, prop state and geography stay consistent across shots."
+      },
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Tracks and trimming are where matching action across cuts is judged; keep both shots' versions intact for comparison."
+      }
+    ],
+    "video-selection": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "A clip manifest and a defensible selection are editing records; the quick start shows the project structure that holds them."
+      },
+      {
+        "id": "blender-video-editing",
+        "note": "Channels and clip ordering make duplicates and gaps visible; borrow the vocabulary even if you cut elsewhere."
+      }
+    ],
+    "voice-profiles": [
+      {
+        "id": "audacity-recording-basics",
+        "note": "A voice identity is performed and recorded; start with a device test so a character's rhythm is not confused with bad audio."
+      },
+      {
+        "id": "audacity-set-levels",
+        "note": "Different characters need comparable recording levels; the meter is the objective check, not memory of the last take."
+      }
+    ],
+    "voice-recording": [
+      {
+        "id": "audacity-set-levels",
+        "note": "Gain, clipping and playback volume explained; set levels before the performance so a good take stays usable."
+      },
+      {
+        "id": "audacity-recording-basics",
+        "note": "Device selection and a short test recording are the cheap checks that prevent re-recording an entire scene."
+      }
+    ],
+    "lip-sync-chart": [
+      {
+        "id": "audacity-set-levels",
+        "note": "A lip chart follows the heard performance; the meter and waveform view help you trust the audio you actually recorded."
+      },
+      {
+        "id": "krita-timeline",
+        "note": "Grouped mouth shapes exposed on a frame table is exactly the exposure sheet your chart describes."
+      }
+    ],
+    "lip-sync-repair": [
+      {
+        "id": "krita-onion-skin",
+        "note": "Compare neighbouring drawings against the selected audio version to find mouth shapes that drift."
+      },
+      {
+        "id": "audacity-recording-basics",
+        "note": "Confirm which take is the selected audio before repairing sync; re-recording can be cheaper than chasing a mislabelled file."
+      }
+    ],
+    "sound-palette": [
+      {
+        "id": "openstax-sound",
+        "note": "What a microphone captures is a pressure wave; distance and absorption explain why a room sounds different close up and far away."
+      },
+      {
+        "id": "audacity-recording-basics",
+        "note": "Recording your own effects starts with a device and level check; do not assume a downloaded sound is cleared for use."
+      }
+    ],
+    "sound-mix": [
+      {
+        "id": "openstax-sound",
+        "note": "Amplitude, distance and absorption give plain-language reasons for level choices when you defend a mix."
+      },
+      {
+        "id": "audacity-set-levels",
+        "note": "Recording level is not playback volume; use the distinction to describe exactly what you changed."
+      }
+    ],
+    "editing-assembly": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Bins, tracks and trimming are the rough-cut vocabulary; save the editable project so causality can be re-tested."
+      },
+      {
+        "id": "blender-video-editing",
+        "note": "A second editor's overview shows the same assembly decisions under different names; compare, then stay in one tool."
+      },
+      {
+        "id": "kdenlive-installation",
+        "note": "Before you plan an editing session, check the official installation routes; an editor you cannot install is not a plan."
+      }
+    ],
+    "editing-finish": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Rendering, tracks and project setup explain why finishing needs a declared baseline and a separate delivery export."
+      },
+      {
+        "id": "blender-video-editing",
+        "note": "Interchange and rendering sections show that finishing coordinates picture, sound and export settings, not only pretty frames."
+      }
+    ],
+    "delivery-reframe": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Project settings and export are separate decisions; read them before re-framing, because a crop is not a new composition."
+      },
+      {
+        "id": "blender-video-editing",
+        "note": "Channels and resolution setup show that vertical delivery is a project-level decision, not an afterthought."
+      }
+    ],
+    "delivery-package": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "The project-versus-render distinction defines what your package must contain: sources, project, export and notes."
+      },
+      {
+        "id": "creative-commons-licenses",
+        "note": "A package that includes other people's assets needs those licences attached; check the deed for each one."
+      }
+    ],
+    "feature-post": [
+      {
+        "id": "blender-video-editing",
+        "note": "Long-form assembly raises the same questions at scale: channels, interchange and rendering settings."
+      },
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Timeline and rendering mechanics are the baseline; continuity across many scenes is the added risk you must document."
+      }
+    ],
+    "pipeline-handoffs": [
+      {
+        "id": "spring-production-reference",
+        "note": "A public production overview is an illustrated handoff list; identify one check you can copy with your own files."
+      },
+      {
+        "id": "blender-animation-reference",
+        "note": "The index separates modelling, rigging and animation; naming the department is the first step of a reproducible handoff."
+      }
+    ],
+    "pipeline-restore": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "Saving a project and rendering an export are two different backups; a restore rehearsal needs both."
+      },
+      {
+        "id": "blender-requirements",
+        "note": "A schedule depends on the machine you actually have; check documented requirements instead of assuming."
+      }
+    ],
+    "feature-development": [
+      {
+        "id": "pixar-story",
+        "note": "Development is a story argument before it is a production plan; the storytelling unit shows the questions to answer first."
+      },
+      {
+        "id": "khan-story-spine",
+        "note": "Test the feature argument against cause and effect: a longer story needs more 'because of that', not more description."
+      }
+    ],
+    "feature-preproduction": [
+      {
+        "id": "spring-production-reference",
+        "note": "Pre-production aligns design, boards and feasibility; this overview shows the record categories a real team keeps."
+      },
+      {
+        "id": "pixar-hub",
+        "note": "Sets, virtual cameras and rigging units show the dependencies that must be settled before animation batches."
+      }
+    ],
+    "feature-production": [
+      {
+        "id": "spring-production-reference",
+        "note": "Bounded shots with reviewed milestones are visible in how productions publish work; note the review categories."
+      },
+      {
+        "id": "blender-animation-reference",
+        "note": "Scene and shot work is a chain of keyframes, rigs and rendering; read the section map to audit your milestone claims."
+      }
+    ],
+    "feature-pathway": [
+      {
+        "id": "pixar-hub",
+        "note": "A feature is a different scale of the same pipeline; the unit directory shows which disciplines must exist before long-form work."
+      },
+      {
+        "id": "spring-production-reference",
+        "note": "Use the production overview as evidence of what a finished short required, not as evidence that your feature pathway is complete."
+      }
+    ],
+    "krita-progression": [
+      {
+        "id": "krita-animation-manual",
+        "note": "The layer, timeline and walk-cycle sections give a natural ladder: draw, name, animate, review."
+      },
+      {
+        "id": "krita-timeline",
+        "note": "Holds, clone frames and the active keyframe explain the frame-table mistakes a first scene usually contains."
+      },
+      {
+        "id": "krita-license",
+        "note": "GPL, commercial artwork and no account needed: know what the licence does and does not cover before publishing work made in it."
+      }
+    ],
+    "blender-progression": [
+      {
+        "id": "blender-animation-reference",
+        "note": "The index separates keyframes from armatures, constraints and drivers; that order is your practice ladder."
+      },
+      {
+        "id": "blender-keyframe-reference",
+        "note": "Start with one property and two keys; this introduction is the honest first Blender animation test."
+      },
+      {
+        "id": "blender-license",
+        "note": "Blender's licence permits commercial artwork but says nothing about third-party assets or add-ons you import."
+      }
+    ],
+    "business-rights": [
+      {
+        "id": "copyright-basics",
+        "note": "Ownership, fixation and registration in plain language; use it to write a rights ledger entry another person could check."
+      },
+      {
+        "id": "wipo-copyright",
+        "note": "Economic and moral rights differ; an agreement that only mentions money may still leave attribution and integrity issues."
+      },
+      {
+        "id": "creative-commons-licenses",
+        "note": "A collaborator's asset carries its own licence; record the variant, not just the creator's name."
+      }
+    ],
+    "business-release": [
+      {
+        "id": "copyright-fair-use",
+        "note": "Four factors and no fixed percentage: use it to reject self-serving 'it is educational' claims and document a real decision."
+      },
+      {
+        "id": "creative-commons-licenses",
+        "note": "Distribution includes the licences of every layer you ship; read the deed for each asset in the release."
+      }
+    ],
+    "short-capstone": [
+      {
+        "id": "kdenlive-quick-start",
+        "note": "The assembly and render sections cover the delivery half of the capstone: project, export and review file are separate artifacts."
+      },
+      {
+        "id": "krita-storyboard",
+        "note": "Scene names, durations and ordering are the capstone's planning spine; export or transcribe them for the review package."
+      },
+      {
+        "id": "spring-production-reference",
+        "note": "Compare your capstone evidence with what a real production publishes; use the comparison to list what you have not demonstrated."
+      }
+    ]
+  }
+}

@@ -10,7 +10,11 @@
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "curriculum:export": "tsx scripts/curriculum-export.ts",
-    "curriculum:edit": "tsx scripts/curriculum-edit.ts"
+    "curriculum:edit": "tsx scripts/curriculum-edit.ts",
+    "packs:build": "tsx scripts/build-print-packs.ts",
+    "prebuild": "npm run packs:build",
+    "predev": "npm run packs:build",
+    "pretest": "npm run packs:build"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

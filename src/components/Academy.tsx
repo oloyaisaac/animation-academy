@@ -1,5 +1,10 @@
 "use client";
-import { BeginnerTeaching, BeginnerVideos } from "./BeginnerTeaching";
+import {
+  BeginnerReferences,
+  BeginnerTeaching,
+  BeginnerVideos,
+} from "./BeginnerTeaching";
+import { CraftRoute, LessonBooks, LessonFigures } from "./LessonExtras";
 import StoryLab from "./StoryLab";
 import WorkedCaseStudies from "./WorkedCaseStudies";
 import WorkedExamples from "./WorkedExamples";
@@ -112,6 +117,7 @@ import Glossary from "./Glossary";
 import PreparationCentre from "./PreparationCentre";
 import type { PreparationState } from "@/lib/preparation";
 import EvidenceReviews from "./EvidenceReviews";
+import SkillProgression from "./SkillProgression";
 import type { EvidenceReview } from "@/lib/learning-review";
 import {
   DEFAULT_THEME,
@@ -1919,9 +1925,11 @@ export default function Academy({
                           <p>{lesson.shared}</p>
                         </div>
                       </div>
-                      <h2>Watch & explore</h2>
+                      <LessonFigures lessonId={lesson.id} />
+                      <CraftRoute lessonId={lesson.id} />
+                      <h2>Watch &amp; explore</h2>
                       {lesson.beginner ? (
-                        <BeginnerVideos pack={lesson.beginner} />
+                        <BeginnerVideos pack={lesson.beginner} lessonId={lesson.id} />
                       ) : lesson.video ? (
                         <>
                           <p>
@@ -1959,23 +1967,20 @@ export default function Academy({
                           </span>
                         </div>
                       )}
-                      <a
-                        className="resource-link"
-                        href={lesson.reading}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <BookOpen size={18} />
-                        <span>
-                          Additional reading: official documentation
-                          <br />
-                          <small>
-                            Use the relevant workflow section; advanced details
-                            are optional.
-                          </small>
-                        </span>
-                        <ExternalLink size={16} />
-                      </a>
+                      <LessonBooks lessonId={lesson.id} />
+                      <BeginnerReferences lessonId={lesson.id} />
+                      <p className="caption">
+                        <a
+                          href={`/packs/stage-${lesson.stage}.html`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Open the printable pack for stage {lesson.stage}
+                        </a>{" "}
+                        — the teaching, exercises, figures and citations for this
+                        stage as one offline page you can print or save as PDF.
+                        It has no embedded video and no account features.
+                      </p>
                       <h2>Choose your tools</h2>
                       <p>
                         {lesson.stage === 8 || lesson.stage === 6
@@ -2534,6 +2539,11 @@ export default function Academy({
                   progress={progress}
                   learner={learner}
                   onOpen={openLesson}
+                />
+                <SkillProgression
+                  lessons={lessons}
+                  learner={learner}
+                  reviews={progress.evidenceReviews ?? []}
                 />
                 <div className="content-card">
                   <h2>

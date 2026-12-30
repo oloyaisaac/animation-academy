@@ -4620,6 +4620,9 @@ code {
 .workshop-figure { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; }
 .workshop-figure svg { display: block; width: 100%; max-width: 620px; height: auto; }
 .workshop-figure figcaption { font-size: .875rem; line-height: 1.6; }
+.worked-figure svg { max-width: 100%; }
+.worked-figure figcaption { color: var(--text-muted); }
+.worked-figure + p { margin-top: .5rem; }
 
 /* Review forms must shrink to narrow mobile cards, including long lesson titles. */
 .evidence-reviews { min-width: 0; overflow-wrap: anywhere; }

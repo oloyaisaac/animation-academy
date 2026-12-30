@@ -66,7 +66,7 @@ test("batch01 has three substantive, distinct packs and stable question/work tar
     assert.ok(html.includes("Expected output:"));
     assert.ok(!html.includes(p.scenario.model));
     const videoHtml = renderToStaticMarkup(
-      createElement(BeginnerVideos, { pack: p }),
+      createElement(BeginnerVideos, { pack: p, lessonId: l.id }),
     );
     assert.equal(
       (videoHtml.match(/youtube-nocookie.com\/embed/g) || []).length,

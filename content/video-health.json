@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "checked": "2026-12-30",
+  "method": "Each YouTube id was queried through YouTube's public oEmbed endpoint (https://www.youtube.com/oembed?url=<watch url>&format=json). A successful response confirms that the public page still resolves and returns the title and author recorded below. It is not a playback test, not a full watch and not a regional availability check.",
+  "videos": [
+    {
+      "id": "BarOk2p38LQ",
+      "title": "9. Timing - 12 Principles of Animation",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "v8quCbt4C-c",
+      "title": "4. Straight Ahead & Pose to Pose - 12 Principles of Animation",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "haa7n3UGyDc",
+      "title": "1. Squash & Stretch - 12 Principles of Animation",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "fQBFsTqbKhY",
+      "title": "6. Slow In & Slow Out - 12 Principles of Animation",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "9tr_9ZZ-z2g",
+      "title": "Maya Animation Tutorial for Beginners - Bouncing Balls, Heavy and Light HD",
+      "author": "Edge-CGI 3D Tutorials and more!",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "I1_tZ9LhJD4",
+      "title": "7. Arcs - 12 Principles of Animation",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "F8OtE60T8yU",
+      "title": "2. Anticipation - 12 Principles of Animation",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "4OxphYV8W3E",
+      "title": "5. Follow Through & Overlapping Action - 12 Principles of Animation",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "MjBHWw1TbP4",
+      "title": "8. Secondary Action - 12 Principles of Animation",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "u-SXLaQGg50",
+      "title": "3. Staging - 12 Principles of Animation",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "5AVplPdJPJE",
+      "title": "Character Design - Silhouette Part 1",
+      "author": "Toffer Kim",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "2y6aVz0Acx0",
+      "title": "ALAN BECKER - Animating Walk Cycles",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "-B3LDBlkFWU",
+      "title": "How To Animate in Krita for Beginners — UPDATED 2023!",
+      "author": "Jesse J. Jones",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "MVAOOeK1YQM",
+      "title": "Creating an Animatic: Making an Animated Movie (#4)",
+      "author": "Bloop Animation",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "JqwsF8YUgfY",
+      "title": "Create Consistent AI Characters with Reference Images | Adobe Firefly Boards",
+      "author": "Adobe Live",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "tVynETvms-o",
+      "title": "Tips for Drawing Backgrounds!",
+      "author": "BaM Animation",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "upxBGNcryRs",
+      "title": "Perspective Drawing in Photoshop! Grids and Tips",
+      "author": "BaM Animation",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "qDHnCFMZ9HA",
+      "title": "Introduction to DaVinci Resolve - [Full Course] for Beginners (2024)",
+      "author": "Casey Faris",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "HES2OiMCFUQ",
+      "title": "Papagayo | Getting Started (Animation Lip Sync Tutorial)",
+      "author": "TJ FREE",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "oHovD0351ys",
+      "title": "Creative Commons Kiwi (captioned)",
+      "author": "Professor Gregory Beyrer",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "jggdbxTJPG4",
+      "title": "ALAN BECKER - Animating Run Cycles",
+      "author": "AlanBeckerTutorials",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "0yqfpQ_G65c",
+      "title": "Animating Lip Sync for Dialogue Scenes",
+      "author": "Animation Mentor",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "Kux_LvRl57U",
+      "title": "How To Make Sound Effects For Games",
+      "author": "Jonas Tyroller",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "xACMr9nFELU",
+      "title": "The Basics of Animation & Keyframes in Blender (Complete Beginner Tutorial)",
+      "author": "Ryan King Art",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "dPZTh2NKTm4",
+      "title": "What is Creative Commons?",
+      "author": "Wikipedia",
+      "status": "live-confirmed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "khan-wants",
+      "title": "Wants vs. needs",
+      "author": "Khan Academy / Pixar in a Box",
+      "status": "earlier-record",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "khan-spine",
+      "title": "Story spine",
+      "author": "Khan Academy / Pixar in a Box",
+      "status": "earlier-record",
+      "checked": "2026-12-14"
+    }
+  ]
+}
