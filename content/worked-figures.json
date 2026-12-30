@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "authored": "2026-12-30",
+  "policy": "Original authored geometry only: no frame from a film, textbook, tutorial or another artist is traced, scanned or embedded. Each figure is schematic and is paired with a caption that states what to look for. A figure is a drawn aid, never evidence that a learner can perform the skill.",
+  "figures": [
+    {
+      "id": "ball-spacing",
+      "title": "Equal time, unequal distance",
+      "caption": "Eight numbered drawings of one ball across equal time steps, with the gaps small near the top of the arc and large near the ground. Squash at contact is drawn, not implied by speed.",
+      "note": "Trace the numbers, not the ball: if the marks are equally spaced in time but unequally spaced in space, the movement reads as gravity rather than as a slide."
+    },
+    {
+      "id": "arc-easing",
+      "title": "Pendulum with easing ticks",
+      "caption": "A pendulum swinging on a dashed arc, with dense position ticks at each end and wide gaps through the middle of the swing. The slow-in and slow-out are visible as spacing, not as a code setting.",
+      "note": "Draw this on paper with a coin on a string and a pencil mark every count; the ticks you make will be crowded at the ends."
+    },
+    {
+      "id": "jump-arc",
+      "title": "Jump phases and volume",
+      "caption": "Five moments of a jump: anticipation crouch, launch, flight, landing absorb and settle, with the ground line fixed and the body keeping its volume throughout.",
+      "note": "Copy the phase order and the fixed ground line; change only the timing, and describe which phase you shortened."
+    },
+    {
+      "id": "overlap-lag",
+      "title": "Follow-through and overlap",
+      "caption": "A body moving left to right across five drawings while a loose ribbon and its tip arrive one or two drawings later. Same time, different arrival.",
+      "note": "If the loose part stops exactly with the body, the drawing looks stiff; delay it by one drawing and compare the two versions."
+    },
+    {
+      "id": "walk-cycle",
+      "title": "Four key poses of one step",
+      "caption": "Contact, down, passing and up poses of a walking figure on a fixed ground line, with the supporting leg vertical at passing and the free foot clearing the ground.",
+      "note": "Label which foot carries the weight in each pose. A complete cycle repeats these four poses for the other foot."
+    },
+    {
+      "id": "staging-values",
+      "title": "Cluttered versus staged",
+      "caption": "Two boxes of the same size: the left one scatters many equal shapes, the right one presents a single dark silhouette with clear space around it. Squint at both to test which reads first.",
+      "note": "Staging is a value decision before it is a detail decision; remove shapes until one idea survives a squint."
+    },
+    {
+      "id": "shot-sizes",
+      "title": "Wide, medium and close on one figure",
+      "caption": "The same character framed three ways inside equal boxes, with rule-of-thirds guides. Distance changes what the audience can read, not only how big the drawing is.",
+      "note": "Ask what information each framing removes; a close-up that hides the hands cannot show a prop action."
+    },
+    {
+      "id": "light-direction",
+      "title": "Three light directions on one sphere",
+      "caption": "A sphere lit from the left, from above and from behind, with the highlight, core shadow and cast shadow moving together as one set of decisions.",
+      "note": "Pick one light direction per scene and keep the cast shadow consistent; a second light is a new decision, not a fix."
+    },
+    {
+      "id": "mouth-chart",
+      "title": "Grouped mouth shapes",
+      "caption": "Eight schematic mouth shapes for A, E, I, O, U, closed M/B/P, F/V and rest. Animation charts group visible shapes by sound, rather than spelling letters one by one.",
+      "note": "Chart from the heard performance: read the line aloud, mark where the jaw drops, then choose a shape from the chart."
+    }
+  ],
+  "lessons": {
+    "day-1": ["ball-spacing"],
+    "day-2": ["ball-spacing"],
+    "foundation-weight": ["ball-spacing", "jump-arc"],
+    "foundation-pendulum": ["arc-easing"],
+    "foundation-jump": ["jump-arc"],
+    "foundation-overlap": ["overlap-lag"],
+    "foundation-staging": ["staging-values"],
+    "foundation-walk": ["walk-cycle"],
+    "day-9": ["shot-sizes"],
+    "day-12": ["shot-sizes"],
+    "day-18": ["mouth-chart"],
+    "movement-mechanics": ["arc-easing"],
+    "movement-cycles": ["walk-cycle"],
+    "cartoon-action": ["overlap-lag"],
+    "character-performance": ["staging-values"],
+    "boards-camera": ["shot-sizes"],
+    "environment-light": ["light-direction"],
+    "lip-sync-chart": ["mouth-chart"],
+    "lip-sync-repair": ["mouth-chart"],
+    "short-capstone": ["shot-sizes"]
+  }
+}

@@ -59,4 +59,32 @@ Failures the validator rejects on purpose: `http://` URLs, URLs with embedded cr
 - Coverage is uneven by design: stage-6 to stage-9 (AI image, consistency, AI video, acting/audio) lean on eligibility pages and the Pixar in a Box units because no official, lesson-level documentation exists for those commercial tools. Those lessons still rely on their paper alternatives.
 - No book is linked. Publisher pages are slow, often region-locked, and a "look inside" is not a readable chapter, so book references stay as prose suggestions rather than links.
 - Python/Blender/editor menu labels change between versions; notes avoid exact button names for that reason.
-- The two broad "additional reading" URLs still attached to the legacy lesson objects (Krita animation page, Blender animation index, Flow help) are now redundant beside this layer and could be retired in a later editorial pass.
+- The legacy broad "additional reading" URL attached to each lesson object (Krita animation page, Blender animation index, Flow help) is **no longer surfaced in the reader**. The field is kept because the frozen database export and seed round-trip it; retiring the data would mean re-issuing a reviewed seed for a field the UI no longer shows.
+
+## Companion layers (added 2026-12-30)
+
+The reading layer is now one of five optional layers on a day. None of them completes a day.
+
+| Layer | Content | Honesty limit |
+| --- | --- | --- |
+| Further reading | `content/reference-library.json` (32) + `content/lesson-references.json` (80 packs) | agent retrieval only; human re-check pending |
+| Book citations | `content/book-references.json` (8 books, 33 days) | **no URLs at all**; editions and page numbers vary |
+| Worked figures | `content/worked-figures.json` (9 original SVGs, 21 days) | authored geometry, not traced frames; not a substitute for drawing |
+| Craft route | `content/craft-routes.json` (4 units, 32 stage 6–9 days) | practice evidence, never mastery |
+| Video link health | `content/video-health.json` (27 ids) | oEmbed proves existence/title/author only — never playback, captions or region |
+
+Printable stage packs (`npm run packs:build`, served from `/packs/stage-N.html`) reproduce the teaching, exercises, figures, book citations and dated addresses in one offline page with no script, no embed and no gated model answer.
+
+## Book-citation procedure
+
+1. Cite a book you have actually opened. Record title, authors, publisher, why it is worth reading, 2–4 topics to look at, and a caution that names the real risk (edition drift, price, region, adult-only examples).
+2. Never add a publisher URL, a scan, a "look inside" link or a page count you cannot verify.
+3. Attach it to a lesson with one note (40–300 characters) saying what that day should look for.
+4. Keep at most two books per day; `validateBookReferences` throws at import if a note or count breaks the rule.
+
+## Video link-health procedure
+
+1. `https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D<ID>&format=json` returning the expected title and author is a *liveness* check only.
+2. Record `status: "live-confirmed"`, the check date and the resolved title/author. If the id cannot be checked (synthetic Khan ids), record `earlier-record` with the original date.
+3. Never upgrade a status to "watched", "reviewed" or "works in Uganda" from that call. Those stay in `docs/review/video-full-watch-ledger.csv` for a human.
+4. Learner problem reports (`animation-academy-video-reports` in local storage) are private notes, not evidence about other learners or a moderation queue.

@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "decided": "2026-12-30",
+  "decision": "Stage 6 to 9 keep AI as an adult-operated, optional tool and never as the only route. Every day in those stages now carries a craft-only route that reaches the same criteria with pencil, paper, a phone camera or a household object: no account, no credits, no age claim and no generation. The craft route is not a downgrade; it is the part of the lesson the tool cannot teach, such as deciding what to test, reading spacing, or judging a take. A learner who cannot or will not use a generator must still be able to finish every exercise in these stages.",
+  "units": [
+    {
+      "id": "image-craft",
+      "stage": 6,
+      "title": "Make the reference image yourself",
+      "claim": "A prompt and a drawing brief are the same document: what to show, what must not change, what is being tested, and how the result will be judged.",
+      "principles": [
+        "Write the brief before making any image; one test variable per version.",
+        "Decide value (dark/light) before detail, because a thumbnail reads as a shape before it reads as a face.",
+        "Keep identity invariants in a list you can point at in a review."
+      ],
+      "steps": [
+        "Write six lines: subject, single action or state, framing, light direction, fixed identity features, what this version is testing.",
+        "Draw four thumbnails smaller than 6 cm wide. Do not erase; number them.",
+        "Choose one thumbnail, enlarge it, and add only value: three tones, no texture.",
+        "Photograph the page with the brief beside it and label the file with the test variable."
+      ],
+      "checks": [
+        "A partner can say what you were testing without reading your notes.",
+        "You can name one constraint the drawing respects and one it deliberately breaks.",
+        "The thumbnail you chose is justified by the brief, not by which looked nicest."
+      ],
+      "adult": "Use this route for any exercise that names a generation tool. The tool becomes an optional second attempt after the drawn version, not a shortcut past it.",
+      "young": "This is the complete route: paper, pencil, phone photo. Nobody needs an account, a paid plan or a fake age to finish the day."
+    },
+    {
+      "id": "consistency-by-construction",
+      "stage": 7,
+      "title": "Consistency without a model",
+      "claim": "Consistency is a written standard plus a construction system, not a lucky seed.",
+      "principles": [
+        "List invariants: proportions, landmarks, clothing, palette, silhouette shape.",
+        "Build from simple solids (spheres, boxes, cylinders) so a new pose is a new arrangement of the same parts.",
+        "Compare against a fixed standard sheet, from the same distance and angle each time."
+      ],
+      "steps": [
+        "Draw a standard sheet: front and three-quarter view, plus one landmark you can measure with a ruler (for example head height to body height).",
+        "Make six varied poses or expressions from the same construction; number them.",
+        "Lay the standard beside each one and mark pass or fail on three invariants only.",
+        "Repair the worst failure on the same page in a different pencil, then re-check."
+      ],
+      "checks": [
+        "Two people measure the same landmark and get the same proportion.",
+        "Every variant fails and passes against written invariants, not against taste.",
+        "The repair is visible beside the original, not hidden in a new drawing."
+      ],
+      "adult": "Use this as the comparison standard before any generated variant batch; the invariants transfer directly to a written brief.",
+      "young": "A ruler and a pencil are enough. Draw the same character in three moods and check the landmarks."
+    },
+    {
+      "id": "motion-craft",
+      "stage": 8,
+      "title": "Direct one movement with drawings",
+      "claim": "A motion brief is only testable if it names a start state, one action and an end state that another person could check.",
+      "principles": [
+        "One action per test; a second action hides the first mistake.",
+        "Fixed camera first, so a change in framing is not mistaken for a change in performance.",
+        "Spacing chart before playback: positions, not adjectives."
+      ],
+      "steps": [
+        "Write the brief: start pose, one action with a reason, end pose, camera, duration in frames.",
+        "Draw the start and end poses, then the extremes, then fill the between positions on a spacing chart.",
+        "Number the drawings in order and photograph them as a strip; flip or scroll them at the intended rate.",
+        "Record one defect (sliding, pop, missing anticipation) and redo only that section."
+      ],
+      "checks": [
+        "Someone else can read the strip and describe the action without your explanation.",
+        "The camera never moves unless the brief said it would.",
+        "The repair is a re-drawn section, not a new idea."
+      ],
+      "adult": "Any image-to-video attempt comes after this strip, and is compared against it rather than replacing it.",
+      "young": "A flipbook or a photographed strip is the full exercise; ask an adult to help with the phone only."
+    },
+    {
+      "id": "performance-craft",
+      "stage": 9,
+      "title": "Acting and sound without a service",
+      "claim": "Performance is an intention made visible and audible: you can record and draw it yourself, and you need no synthetic voice.",
+      "principles": [
+        "Decide what the character wants from the other person before choosing a face.",
+        "Chart the mouth from a heard take, not from spelling.",
+        "Build sound from named sources, each with a story job and a recorded rights note."
+      ],
+      "steps": [
+        "Record a 6–10 second take twice with different intentions; keep both, labelled.",
+        "Mark three moments on the waveform or a paper time bar: where the listener reacts, where the speaker pauses, where the emphasis lands.",
+        "Draw four mouth shapes from the heard syllables and time them against those marks.",
+        "Add one household sound effect and one ambience, and write where you got each."
+      ],
+      "checks": [
+        "The two takes are honestly different in intention, not only in volume.",
+        "Mouth shapes follow the recording, including the pauses.",
+        "Every sound layer has a source note and a rights note."
+      ],
+      "adult": "Use your own recorded voice; never clone or imitate a real person's voice, including a celebrity impression released publicly.",
+      "young": "Ask an adult to record you, or perform silently to a partner who describes what they saw."
+    }
+  ],
+  "lessons": {
+    "day-11": [
+      "image-craft"
+    ],
+    "day-12": [
+      "image-craft"
+    ],
+    "day-13": [
+      "consistency-by-construction"
+    ],
+    "day-14": [
+      "consistency-by-construction"
+    ],
+    "day-15": [
+      "motion-craft"
+    ],
+    "day-16": [
+      "motion-craft"
+    ],
+    "day-17": [
+      "performance-craft"
+    ],
+    "day-18": [
+      "performance-craft"
+    ],
+    "image-production": [
+      "image-craft"
+    ],
+    "image-refinement": [
+      "image-craft"
+    ],
+    "image-diagnosis": [
+      "image-craft"
+    ],
+    "environment-space": [
+      "image-craft"
+    ],
+    "environment-light": [
+      "image-craft"
+    ],
+    "identity-master": [
+      "consistency-by-construction"
+    ],
+    "identity-review": [
+      "consistency-by-construction"
+    ],
+    "world-continuity": [
+      "consistency-by-construction"
+    ],
+    "motion-direction": [
+      "motion-craft"
+    ],
+    "temporal-diagnosis": [
+      "motion-craft"
+    ],
+    "video-plan": [
+      "motion-craft"
+    ],
+    "video-selection": [
+      "motion-craft"
+    ],
+    "motion-multishot": [
+      "motion-craft"
+    ],
+    "voice-profiles": [
+      "performance-craft"
+    ],
+    "voice-recording": [
+      "performance-craft"
+    ],
+    "lip-sync-chart": [
+      "performance-craft"
+    ],
+    "lip-sync-repair": [
+      "performance-craft"
+    ],
+    "sound-palette": [
+      "performance-craft"
+    ],
+    "sound-mix": [
+      "performance-craft"
+    ],
+    "movement-mechanics": [
+      "motion-craft"
+    ],
+    "movement-cycles": [
+      "motion-craft"
+    ],
+    "cartoon-action": [
+      "motion-craft"
+    ],
+    "emotion-timing": [
+      "performance-craft"
+    ],
+    "cartoon-chase": [
+      "motion-craft"
+    ]
+  }
+}

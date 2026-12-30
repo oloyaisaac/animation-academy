@@ -425,12 +425,14 @@ const introductoryLessons = units.map((u, i) => ({
   ],
   research: `Find a second example of ${u[0].toLowerCase()} in an official production breakdown. Record the source and what it demonstrates.`,
   submission: `In Personal workspace, create a project called Day ${i + 1} — ${u[0]}. Save your output, decision note and reflection. Submit it only after checking the criteria.`,
-  reading:
-    Math.floor(i / 2) === 0
-      ? "https://docs.krita.org/en/user_manual/animation.html"
-      : Math.floor(i / 2) === 7
-        ? "https://support.google.com/flow/answer/16353333?hl=en"
-        : "https://docs.blender.org/manual/en/latest/animation/index.html",
+  // Retained for stored-curriculum round-trip compatibility. The reader no longer
+  // surfaces this generic link: each day lists its own verified references with
+  // a checked date, and book citations carry no links at all.
+  reading: Math.floor(i / 2) === 0
+    ? "https://docs.krita.org/en/user_manual/animation.html"
+    : Math.floor(i / 2) === 7
+      ? "https://support.google.com/flow/answer/16353333?hl=en"
+      : "https://docs.blender.org/manual/en/latest/animation/index.html",
   video: i < 2 ? "uDqjIdI4bF4" : null,
   next: i < units.length - 1 ? `day-${i + 2}` : null,
 }));

@@ -69,7 +69,7 @@ test("80 study days have substantive rendering, 160 verified-video placements, 4
     assert.ok(html.includes("Meaning:"));
     assert.ok(!html.includes(p.scenario.model));
     const video = renderToStaticMarkup(
-      createElement(BeginnerVideos, { pack: p }),
+      createElement(BeginnerVideos, { pack: p, lessonId: l.id }),
     );
     for (const v of p.videos)
       assert.ok(video.includes(v.url.replaceAll("&", "&amp;")));

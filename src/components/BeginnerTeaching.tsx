@@ -1,5 +1,22 @@
+"use client";
+import { useEffect, useState } from "react";
 import type { BeginnerLesson } from "../lib/curriculum/beginner";
 import { referenceChecked, referencesFor } from "../lib/curriculum/references";
+import {
+  videoHealthChecked,
+  videoHealthFor,
+  videoHealthMethod,
+} from "../lib/video-health";
+import {
+  createVideoReport,
+  loadVideoReports,
+  reportsAsText,
+  reportsForVideo,
+  saveVideoReports,
+  videoProblems,
+  type VideoProblem,
+  type VideoReport,
+} from "../lib/video-reports";
 
 export function BeginnerTeaching({ pack }: { pack: BeginnerLesson }) {
   const hasTranscriptCases = pack.worked.some((w) =>
@@ -121,7 +138,114 @@ export function BeginnerTeaching({ pack }: { pack: BeginnerLesson }) {
     </section>
   );
 }
-export function BeginnerVideos({ pack }: { pack: BeginnerLesson }) {
+function VideoReportForm({
+  videoId,
+  lessonId,
+}: {
+  videoId: string;
+  lessonId: string;
+}) {
+  const [reports, setReports] = useState<VideoReport[]>([]);
+  const [problem, setProblem] = useState<VideoProblem>(videoProblems[0]);
+  const [detail, setDetail] = useState("");
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    setReports(loadVideoReports(window.localStorage));
+  }, []);
+  const mine = reportsForVideo(reports, videoId);
+  return (
+    <details>
+      <summary>
+        Something wrong with this video? Record it for yourself
+        {mine.length ? ` (${mine.length} saved)` : ""}
+      </summary>
+      <p className="caption">
+        This note stays in this browser. Nothing is sent to YouTube, to this
+        Academy or to anyone else, and it does not verify the problem for another
+        learner. Use it to remember what failed here, then try the paper
+        demonstration above.
+      </p>
+      <label className="form-label">
+        What went wrong here
+        <select
+          value={problem}
+          onChange={(event) => setProblem(event.target.value as VideoProblem)}
+        >
+          {videoProblems.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+      </label>
+      <label className="form-label">
+        What you saw
+        <textarea
+          value={detail}
+          onChange={(event) => setDetail(event.target.value)}
+          rows={2}
+          placeholder="For example: the page opened but the player stayed black."
+        />
+      </label>
+      <button
+        className="btn outline"
+        onClick={() => {
+          try {
+            const report = createVideoReport({
+              videoId,
+              lessonId,
+              problem,
+              detail,
+            });
+            const next = [...reports, report];
+            saveVideoReports(window.localStorage, next);
+            setReports(next);
+            setDetail("");
+            setMessage("Saved in this browser. The lesson is unchanged.");
+          } catch (error) {
+            setMessage(
+              error instanceof Error ? error.message : "Could not save that.",
+            );
+          }
+        }}
+      >
+        Save this video problem
+      </button>
+      <button
+        className="btn outline"
+        onClick={() => {
+          const text = reportsAsText(reports);
+          void navigator.clipboard?.writeText(text).then(
+            () => setMessage("All saved reports copied as text."),
+            () => setMessage("Copy failed; select the text below instead."),
+          );
+        }}
+      >
+        Copy all my video reports
+      </button>
+      {message && <p role="status">{message}</p>}
+      {mine.length > 0 && (
+        <ul>
+          {mine.map((report) => (
+            <li key={report.id}>
+              {report.created.slice(0, 10)} · {report.problem} ·{" "}
+              {report.detail}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="caption">
+        Link-health method: {videoHealthMethod}
+      </p>
+    </details>
+  );
+}
+
+export function BeginnerVideos({
+  pack,
+  lessonId,
+}: {
+  pack: BeginnerLesson;
+  lessonId: string;
+}) {
   return (
     <div aria-label="Verified daily video selections">
       <p>
@@ -163,6 +287,11 @@ export function BeginnerVideos({ pack }: { pack: BeginnerLesson }) {
           >
             Open {v.title} on its host
           </a>
+          <p className="caption">
+            {videoHealthFor(v.id)?.status === "live-confirmed"
+              ? `Public link re-checked ${videoHealthChecked}: the host still returns this title by ${videoHealthFor(v.id)?.author}. That is not a playback test, a full watch or a regional availability check.`
+              : `Link recorded ${videoHealthFor(v.id)?.checked ?? v.verified}; not re-checked in the 2026-12-30 pass. Treat this video as unconfirmed until watched.`}
+          </p>
           <p>
             <strong>Watch for:</strong> {v.observe}
           </p>
@@ -172,6 +301,7 @@ export function BeginnerVideos({ pack }: { pack: BeginnerLesson }) {
           <p className="caption">
             {v.caution} Verification scope: {v.scope}
           </p>
+          <VideoReportForm videoId={v.id} lessonId={lessonId} />
         </article>
       ))}
     </div>

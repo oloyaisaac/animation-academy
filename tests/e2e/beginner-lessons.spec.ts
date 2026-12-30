@@ -32,7 +32,11 @@ test("three expanded lessons render on mobile with two relevant video links, dis
     await expect(
       group.locator('a[href^="https://www.youtube.com/watch?v="]'),
     ).toHaveCount(2);
-    await expect(group.locator("details")).toHaveCount(2);
+    // Two videos, each with a "why this video" panel and a learner problem form.
+    await expect(group.locator("details")).toHaveCount(4);
+    await expect(
+      group.locator("details").filter({ hasText: "Something wrong with this video?" }),
+    ).toHaveCount(2);
     await expect(
       page
         .getByRole("region", { name: "Daily knowledge practice" })
