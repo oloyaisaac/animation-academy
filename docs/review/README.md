@@ -18,6 +18,10 @@ Review all 80 revision situations against realistic saved weak-rubric fixtures a
 
 Decision per row: ACCEPT / CHANGES REQUIRED / BLOCKED. Every non-acceptance needs an actionable finding, location, severity and retest criterion. Final signed statement names the exact runtime/catalog, all reviewed rows, dates, unresolved issues and an explicit accept/reject decision. No overall acceptance while blocking rows remain. Return findings before recording approval; corrections must be rechecked against the new revision.
 
+## Further-reading link re-check
+
+Use `further-reading-ledger.csv` (32 rows, added 2026-12-30). Each row names a public page attached to lessons in `content/lesson-references.json`. The recorded dates are retrieval checks made by an agent tool, not human review. A reviewer should reopen each URL in a normal browser and confirm: the page still loads, its contents still match the published note, its stated scope/caveats are still accurate, and any age/account/region or reuse dependency is still described honestly. Record the reviewer, date and decision (ACCEPT / CHANGES REQUIRED / BLOCKED) with a concrete correction. Do not accept a row because a link preview loaded or a search result described the site.
+
 ## What is already proven, and what is not
 
 Local structural/server-render/integration tests and hosted SQL preservation checks are documented in ../DAILY_LESSON_EXPANSION.md. They do not fill these human-review columns. A SQL authenticated-role retrieval proves database access under that role, not a fresh browser login. Keep signed-in production session acceptance separate.

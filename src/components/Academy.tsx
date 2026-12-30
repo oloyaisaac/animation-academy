@@ -1,5 +1,9 @@
 "use client";
-import { BeginnerTeaching, BeginnerVideos } from "./BeginnerTeaching";
+import {
+  BeginnerReferences,
+  BeginnerTeaching,
+  BeginnerVideos,
+} from "./BeginnerTeaching";
 import StoryLab from "./StoryLab";
 import WorkedCaseStudies from "./WorkedCaseStudies";
 import WorkedExamples from "./WorkedExamples";
@@ -1976,6 +1980,7 @@ export default function Academy({
                         </span>
                         <ExternalLink size={16} />
                       </a>
+                      <BeginnerReferences lessonId={lesson.id} />
                       <h2>Choose your tools</h2>
                       <p>
                         {lesson.stage === 8 || lesson.stage === 6

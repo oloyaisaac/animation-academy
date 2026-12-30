@@ -497,3 +497,15 @@ New workshops require an appropriate Submitted workspace record before self-asse
 **Deployment:** exact implementation `04a94234c29c0eea7d5c122f0a26cb4656c332b7`, Vercel `dpl_7LXJQGW76N6Fe4UUopgGw1No2yn4`, READY/PROMOTED, alias `https://animation-academy-phi.vercel.app`. Authenticated hosted visual/readiness/recovery/second-device acceptance remains unverified here.
 
 **Next, not implemented:** CURR-EXP-02 database-backed published lesson delivery using existing curriculum tables (reader still bundles reusable content), full evidence-based skill/assignment/shared milestone review; then preparation/tool verification, deeper core, prompt centre, environments, movement/action, acting/lip-sync/audio, video, substantial post/manual/feature/business courses and categorized saved glossary. No new stage placeholders or live schema changes were made. No claim that the fifteen-course beginner-to-professional programme is complete.
+
+## 2026-12-30 — Lesson further reading (verified link layer) — implemented locally, not human-reviewed
+
+Requested increment: "add links into those lessons so they clarify more". Implemented as an optional further-reading layer; no new lesson, assessment, project, schema or permission.
+
+- Data: `content/reference-library.json` — 32 sources from 15 hosts, each with kind, https URL, check date, a `what` description of the page and a `scope` statement of what the check did not establish. `content/lesson-references.json` — 167 attachments across **all 80 study packs** (30 core + 50 advanced), 2–4 per pack, each with a lesson-specific note.
+- Code: `src/lib/curriculum/references.ts` validates at import and exposes `referencesFor(lessonId)`; `BeginnerReferences` in `src/components/BeginnerTeaching.tsx` renders the block (daily reader + advanced learning days, keyed by the advanced study id); `VerifiedResources.tsx` gained a searchable "Further-reading directory".
+- Verification: 6 new unit tests (library integrity/https only, 80/80 coverage, unique specific notes, defensive lookups, negative validation) and 2 new browser tests (advanced-day links; resource-library directory). Full local suite **145/145 PASS**, typecheck PASS, production build PASS; mobile dark screenshots checked, no horizontal overflow.
+- Dates: 16 sources retrieved 2026-12-30 for this increment; 16 reused from existing 2026-12-14 records and kept that date. No source is implied to be freshly re-read when it was not.
+- Human re-check is **PENDING**: `docs/review/further-reading-ledger.csv` (32 rows) plus the routine in `docs/review/README.md`. No claim of independent pedagogical review, audiovisual/regional playback acceptance or hosted signed-in acceptance. No price, region, installation or reuse right is claimed from any link.
+- Docs: `docs/LESSON_REFERENCES.md` (policy, coverage, add/repair procedure, known gaps), CHANGELOG/CURRICULUM_STRUCTURE/README updated.
+- Known editorial follow-ups: retire the now-redundant broad `reading` URLs on legacy lesson objects; deepen stage 6–9 sources where official lesson-level documentation does not exist; consider book references as prose rather than links.

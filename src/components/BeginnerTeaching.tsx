@@ -1,4 +1,5 @@
 import type { BeginnerLesson } from "../lib/curriculum/beginner";
+import { referenceChecked, referencesFor } from "../lib/curriculum/references";
 
 export function BeginnerTeaching({ pack }: { pack: BeginnerLesson }) {
   const hasTranscriptCases = pack.worked.some((w) =>
@@ -174,5 +175,56 @@ export function BeginnerVideos({ pack }: { pack: BeginnerLesson }) {
         </article>
       ))}
     </div>
+  );
+}
+
+/**
+ * Optional further reading for one stable lesson or advanced-study id.
+ * Renders nothing when no verified links exist, so old ids keep working.
+ */
+export function BeginnerReferences({ lessonId }: { lessonId: string }) {
+  const references = referencesFor(lessonId);
+  if (!references.length) return null;
+  return (
+    <section
+      className="lesson-references"
+      aria-label="Further reading for this lesson"
+    >
+      <h2>Further reading for this lesson</h2>
+      <p>
+        Two or three optional outside pages, each labelled with what it
+        clarifies here. They are not required: the paper demonstration above
+        works without any link, and opening a page never completes the lesson or
+        awards a skill. Every page was checked on the date shown; outside sites
+        can move or change afterwards.
+      </p>
+      {references.map(({ link, note }) => (
+        <article key={link.id}>
+          <h3>{link.title}</h3>
+          <p>
+            {link.publisher} · {link.kind} · page checked {link.verified}
+          </p>
+          <a
+            className="resource-link"
+            href={link.url}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            Open {link.title} in a new tab
+          </a>
+          <p>
+            <strong>How it clarifies this lesson:</strong> {note}
+          </p>
+          <p className="caption">
+            What the page contains: {link.what} Check scope: {link.scope}
+          </p>
+        </article>
+      ))}
+      <p className="caption">
+        Further-reading links last reviewed {referenceChecked}. A listed link
+        does not prove installation, streaming, account access, current pricing
+        or permission to reuse someone else&apos;s asset.
+      </p>
+    </section>
   );
 }

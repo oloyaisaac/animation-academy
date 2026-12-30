@@ -11,6 +11,7 @@ A working **browser-local first release** (available in the Arena live preview),
 - Search and project/status filters; uploads and media previews; downloads; revision snapshots; locked approved records; new draft versions.
 - Task Kanban and deadline ordering, episode quality gate, publication records (no automatic publishing), storyboard plan export.
 - One verified educational YouTube resource, official tool sources, original worksheets and original SVG illustration.
+- Optional further reading inside every study pack: 32 checked outside pages from 15 official/educational hosts, 167 lesson attachments with a per-lesson note, plus a searchable directory in the resource library. Links never count toward completion. See `docs/LESSON_REFERENCES.md`.
 
 Hosted builds deliberately show a private-setup lockout until real authentication is implemented. This avoids exposing the Academy through an unprotected production alias. See `docs/COMPLETION_REPORT.md`.
 

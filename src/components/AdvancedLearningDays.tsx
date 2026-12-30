@@ -6,6 +6,7 @@ import type { LearningSystem } from "@/lib/learning-system";
 import { advancedDayLesson, advancedDays } from "@/lib/advanced-days";
 import { casesForStudy } from "@/lib/bespoke-daily-cases";
 import { useDraftState } from "./FormDrafts";
+import { BeginnerReferences } from "./BeginnerTeaching";
 import DailyKnowledge from "./DailyKnowledge";
 import DailyWorkflows from "./DailyWorkflows";
 export default function AdvancedLearningDays({
@@ -115,6 +116,7 @@ export default function AdvancedLearningDays({
         <p>{study.example}</p>
         <h2>Your differentiated practice brief</h2>
         <p>{learner === "adult" ? study.adult : study.young}</p>
+        <BeginnerReferences lessonId={study.id} />
         <h2>Common mistake to detect</h2>
         <p>
           Do not claim that the output demonstrates the skill until you can show

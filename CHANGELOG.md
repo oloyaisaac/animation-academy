@@ -1,3 +1,18 @@
+## Lesson further reading — verified link layer (2026-12-30)
+
+Requested increment: add clarifying links inside the lessons. Implemented as a new **optional further-reading layer**, not new curriculum, assessment or permission.
+
+- `content/reference-library.json`: 32 checked sources from 15 hosts (Krita, Blender manual/licence/requirements, Kdenlive, Audacity support, Pixar in a Box, OpenStax, U.S. Copyright Office, Creative Commons, WIPO, Blender Studio, Google Flow help, Gemini regions, OpenAI under-18 guidance, Krita licence). Each record states what the page contains and what the check did **not** establish.
+- `content/lesson-references.json`: 167 attachments covering **all 80 study packs** (30 core + 50 advanced), two to four per pack, each with a lesson-specific note saying how that page clarifies that day.
+- Rendered in the daily reader, on each advanced learning day (the study's own links, not the parent's), and as a searchable "Further-reading directory" in the resource library.
+- 16 sources were retrieved on 2026-12-30 for this increment; 16 were already recorded as retrieved on 2026-12-14 and keep that date instead of being re-dated.
+- `docs/review/further-reading-ledger.csv` (32 rows, all human-review columns PENDING) and `docs/LESSON_REFERENCES.md` (policy, add/repair procedure, known gaps) added.
+- Opening a link never completes a lesson; the paper demonstration still stands alone; no price, region, installation, playback or rights permission is claimed from a link.
+
+Verification: new `tests/lesson-references.test.ts` (6 tests: library integrity, 80/80 coverage, note quality/uniqueness, defensive lookups, and negative validation cases) plus two new browser tests (advanced-day links, resource-library directory). Full local suite **145/145 unit/integration PASS**, `npm run typecheck` PASS, `npm run build` PASS, targeted mobile novice tests PASS in dark mode with no horizontal overflow.
+
+Not claimed: human re-check of any source, full audiovisual review, regional playback, hosted signed-in acceptance. No new lesson content, no database/schema change, no learner record touched.
+
 ## Final full-browser regression and merge reconciliation
 
 Full Playwright suite against the production-mode latest functional build on port3009: **59/59 PASS in6.5minutes**, exit0. No assertion changes or runtime modifications in this run. Includes desktop/mobile dark surfaces, browser-local persistence/profile isolation, exercise/scenario gating, actual local media playback, evidence/history, auth-route protection, mocked cloud transport/failure/conflict paths. This is not a fresh signed-in hosted production session, third-party audiovisual review or Uganda playback test.
